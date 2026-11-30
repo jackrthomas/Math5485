@@ -91,7 +91,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../assignments/A01.html" rel="next">
-<link href="../lectures/L14.html" rel="prev">
+<link href="../lectures/L15.html" rel="prev">
 <link href="../images/pi.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -368,6 +368,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pivoted LU decomposition</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Linear least squares</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -519,6 +525,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-11-29">Lecture 15: Linear least squares online</span>
 
           <span class="banner-item" data-date="2026-11-24">Assignment 5 online</span>
 
@@ -2253,7 +2261,7 @@ Code
 <div class="exercise-solution" style="display:none;">
 <p><a href="https://jack.thomaslabs.co.uk/teaching/Math5485-Fall-2025/A3%20Solutions.html">Solution</a></p>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -2790,7 +2798,7 @@ p(x) &amp;= e\,\frac{x(x-1)}{2} + (1-x^2) + e^{-1}\frac{x(x+1)}{2} \nonumber\\
 \]</span> So Part 3 holds with <span class="math inline">\(c = 2\sqrt\pi/e\approx1.30\)</span>.</p>
 <p>Parts 2 and 3 together show that <span class="math inline">\(\max|\ell_X|\)</span> decays like <span class="math inline">\((2/e)^n\approx(0.736)^n\)</span>, up to a factor between <span class="math inline">\(1/n\)</span> and <span class="math inline">\(1/\sqrt n\)</span>.</p>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -2856,7 +2864,7 @@ f^{(n)}(x) = \frac{(-1)^n\,n!\,\sin\big((n+1)\theta\big)}{\sqrt\alpha\;r^{n+1}} 
 \end{align}
 \]</span> If <span class="math inline">\(\alpha \leq e^2/4\)</span> then <span class="math inline">\(\max_{x\in[-1,1]}|f(x)-I_Xf(x)|\to0\)</span> (and this error bound blows up for <span class="math inline">\(\alpha&gt;e^2/4\)</span>).</p>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3306,7 +3314,7 @@ w'(x) = x T_n'(x) + n^2 T_n(x).
 <li>The barycentric formula is unchanged if every <span class="math inline">\(\lambda_j\)</span> is multiplied by the same constant <span class="math inline">\(c \not= 0\)</span> (the factor <span class="math inline">\(c\)</span> cancels between the numerator and the denominator). Taking <span class="math inline">\(c = \frac{2n}{2^n}\)</span> gives the weights <span class="math inline">\((-1)^j\)</span>, halved for <span class="math inline">\(j = 0, n\)</span>. For large <span class="math inline">\(n\)</span>, <span class="math inline">\(2^n\)</span> overflows in floating point arithmetic (for example, <code>2.0^1024 == Inf</code>) whereas the rescaled weights are all of size <span class="math inline">\(1\)</span> or <span class="math inline">\(\frac12\)</span>.</li>
 </ol>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3492,7 +3500,7 @@ r(x) = (x - z_0)^{m_0} (x - z_1)^{m_1} \cdots (x - z_k)^{m_k} s(x)
 <li><p>Differentiation and evaluation are linear and so <span class="math inline">\(L\)</span> is linear. If <span class="math inline">\(L p = 0\)</span>, then <span class="math inline">\(p = 0\)</span> by 2, and so <span class="math inline">\(L\)</span> is injective. Since <span class="math inline">\(\dim \mathcal P_n = n + 1 = \dim \mathbb R^{n+1}\)</span>, the rank-nullity theorem shows that <span class="math inline">\(L\)</span> is also surjective. In particular, there exists <span class="math inline">\(p \in \mathcal P_n\)</span> with <span class="math inline">\(L p = \big( f^{(l)}(z_j) \big)_{j,l}\)</span>, which is exactly a solution to the Hermite interpolation problem. By 3, this solution is unique.</p></li>
 </ol>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3529,7 +3537,7 @@ g(t) := f(t) - p(t) - \big[ f(x) - p(x) \big] \frac{\ell_X(t)}{\ell_X(x)}.
 \]</span> Rearranging gives the result.</p></li>
 </ol>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3594,7 +3602,7 @@ f[x_0, x_0 + h, \dots, x_0 + nh] \to \frac{f^{(n)}(x_0)}{n!}
 <li><p>By 1, <span class="math inline">\(f[x_0, x_0 + h, \dots, x_0 + nh] = \frac{f^{(n)}(\xi_h)}{n!}\)</span> for some <span class="math inline">\(\xi_h\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x_0 + nh\)</span>. As <span class="math inline">\(h \to 0\)</span>, <span class="math inline">\(\xi_h \to x_0\)</span> and, since <span class="math inline">\(f^{(n)}\)</span> is continuous, <span class="math inline">\(f^{(n)}(\xi_h) \to f^{(n)}(x_0)\)</span>. So the divided difference on <span class="math inline">\(n+1\)</span> nearby nodes converges to <span class="math inline">\(\frac{f^{(n)}(x_0)}{n!}\)</span> as the nodes merge. Defining <span class="math inline">\(f[x_0, \dots, x_0] := \frac{f^{(n)}(x_0)}{n!}\)</span> makes the divided difference continuous in the nodes, and Hermite interpolation is the limit of Lagrange interpolation as nodes come together.</p></li>
 </ol>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3952,7 +3960,7 @@ w_{n-j} &amp;= \int_a^b \ell_j(a+b-x) \,\mathrm{d}x \nonumber\\
 \]</span></p></li>
 </ol>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -4321,7 +4329,7 @@ Code
 </details>
 <p><img loading="lazy" src="bank-media/b5f72dc99d7149a6.png" style="max-width:100%;height:auto;display:block;margin:.5em 0;"></p>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -5289,6 +5297,47 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 <li>Show that <span class="math inline">\(\kappa(A) \geq 1\)</span> and that <span class="math inline">\(\kappa(\alpha A) = \kappa(A)\)</span> for all <span class="math inline">\(\alpha \not= 0\)</span>,</li>
 <li>Show that, if <span class="math inline">\(A\)</span> is symmetric with eigenvalues <span class="math inline">\((\lambda_i)\)</span>, then <span class="math inline">\(\kappa(A) = \max_i |\lambda_i| / \min_i |\lambda_i|\)</span>,</li>
 <li>Compute <span class="math inline">\(\kappa(A)\)</span> for <span class="math inline">\(A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}\)</span> and check your answer with <code>cond(A)</code>.</li>
+</ol>
+</div>
+</section>
+<section id="lecture-15" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-15">Lecture 15</h2>
+<!-- L15 -->
+<div id="bank-exr-l14-residual" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-residual" class="quarto-xref">Exercise&nbsp;<span>15.1</span></a></strong></p>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(b\)</span> be as in <a href="../lectures/L15.html#exm-l14-overdetermined" class="quarto-xref">Example&nbsp;<span>15.1</span></a> and <span class="math inline">\(x = (\frac23, \frac23)^\top\)</span>. Compute the residual <span class="math inline">\(r := A x - b\)</span>, show that <span class="math inline">\(|r| = \frac{\sqrt3}{3}\)</span>, and check that <span class="math inline">\(r\)</span> is orthogonal to both columns of <span class="math inline">\(A\)</span> (i.e.&nbsp;<span class="math inline">\(A^\top r = 0\)</span>).</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-gradient" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-gradient" class="quarto-xref">Exercise&nbsp;<span>15.2</span></a></strong></p>
+<p>Fill in the details in <a href="../lectures/L15.html#rem-l14-normal-equations" class="quarto-xref">Remark&nbsp;<span>15.1</span></a>: for <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and <span class="math inline">\(b \in \mathbb R^m\)</span>, show that <span class="math inline">\(\frac{\partial}{\partial x_k} |Ax - b|^2 = 2\big(A^\top(Ax - b)\big)_k\)</span>.</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-qr" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-qr" class="quarto-xref">Exercise&nbsp;<span>15.3</span></a></strong></p>
+<p>Suppose <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> (<span class="math inline">\(m \geq n\)</span>) has linearly independent columns and <span class="math inline">\(A = QR\)</span> as above. Show that <span class="math inline">\(R\)</span> is invertible and that <span class="math inline">\(A^\top Ax = A^\top b\)</span> if and only if <span class="math inline">\(Rx = Q^\top b\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>If <span class="math inline">\(Rv = 0\)</span>, what is <span class="math inline">\(Av\)</span>?</p>
+</div>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-line-fit" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-line-fit" class="quarto-xref">Exercise&nbsp;<span>15.4</span></a></strong></p>
+<p>Use the normal equations to find the straight line <span class="math inline">\(p(t) = c_1 + c_2 t\)</span> which best fits (in the least squares sense) the data <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((1,3)\)</span>, <span class="math inline">\((2,4)\)</span>, <span class="math inline">\((3,4)\)</span>. Compute the residual and check that it is orthogonal to the columns of <span class="math inline">\(A\)</span>. Check your answer using <code>A \ b</code> in Julia.</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-unique" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-unique" class="quarto-xref">Exercise&nbsp;<span>15.5</span></a></strong></p>
+<p>Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span>. Show that <span class="math inline">\(A^\top A\)</span> is invertible if and only if <span class="math inline">\(A\)</span> has linearly independent columns. Deduce that, in this case, the least squares problem <span class="math inline">\(\min_{x} |Ax - b|\)</span> has a unique solution.</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-cond-normal" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-cond-normal" class="quarto-xref">Exercise&nbsp;<span>15.6</span></a></strong></p>
+<p>Let <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> be invertible.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(\|A^\top A\| = \|A\|^2\)</span>,</li>
+<li>Show that <span class="math inline">\(\|A^\top \| = \|A\|\)</span>,</li>
+<li>Deduce that <span class="math inline">\(\kappa(A^\top A) = \kappa(A)^2\)</span> and check this numerically in Julia for a matrix of your choice (using <code>cond</code>).</li>
 </ol>
 </div>
 </section>
@@ -7483,8 +7532,8 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
   </script>
 <nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../lectures/L14.html" class="pagination-link" aria-label="Pivoted LU decomposition">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pivoted LU decomposition</span></span>
+      <a href="../lectures/L15.html" class="pagination-link" aria-label="Linear least squares">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Linear least squares</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
