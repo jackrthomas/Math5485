@@ -91,7 +91,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../assignments/A01.html" rel="next">
-<link href="../lectures/L15.html" rel="prev">
+<link href="../lectures/L16.html" rel="prev">
 <link href="../images/pi.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -374,6 +374,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Linear least squares</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -525,6 +531,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-01">Lecture 16: QR factorisation online</span>
 
           <span class="banner-item" data-date="2026-11-29">Lecture 15: Linear least squares online</span>
 
@@ -2261,7 +2269,7 @@ Code
 <div class="exercise-solution" style="display:none;">
 <p><a href="https://jack.thomaslabs.co.uk/teaching/Math5485-Fall-2025/A3%20Solutions.html">Solution</a></p>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -2798,7 +2806,7 @@ p(x) &amp;= e\,\frac{x(x-1)}{2} + (1-x^2) + e^{-1}\frac{x(x+1)}{2} \nonumber\\
 \]</span> So Part 3 holds with <span class="math inline">\(c = 2\sqrt\pi/e\approx1.30\)</span>.</p>
 <p>Parts 2 and 3 together show that <span class="math inline">\(\max|\ell_X|\)</span> decays like <span class="math inline">\((2/e)^n\approx(0.736)^n\)</span>, up to a factor between <span class="math inline">\(1/n\)</span> and <span class="math inline">\(1/\sqrt n\)</span>.</p>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -2864,7 +2872,7 @@ f^{(n)}(x) = \frac{(-1)^n\,n!\,\sin\big((n+1)\theta\big)}{\sqrt\alpha\;r^{n+1}} 
 \end{align}
 \]</span> If <span class="math inline">\(\alpha \leq e^2/4\)</span> then <span class="math inline">\(\max_{x\in[-1,1]}|f(x)-I_Xf(x)|\to0\)</span> (and this error bound blows up for <span class="math inline">\(\alpha&gt;e^2/4\)</span>).</p>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3314,7 +3322,7 @@ w'(x) = x T_n'(x) + n^2 T_n(x).
 <li>The barycentric formula is unchanged if every <span class="math inline">\(\lambda_j\)</span> is multiplied by the same constant <span class="math inline">\(c \not= 0\)</span> (the factor <span class="math inline">\(c\)</span> cancels between the numerator and the denominator). Taking <span class="math inline">\(c = \frac{2n}{2^n}\)</span> gives the weights <span class="math inline">\((-1)^j\)</span>, halved for <span class="math inline">\(j = 0, n\)</span>. For large <span class="math inline">\(n\)</span>, <span class="math inline">\(2^n\)</span> overflows in floating point arithmetic (for example, <code>2.0^1024 == Inf</code>) whereas the rescaled weights are all of size <span class="math inline">\(1\)</span> or <span class="math inline">\(\frac12\)</span>.</li>
 </ol>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3500,7 +3508,7 @@ r(x) = (x - z_0)^{m_0} (x - z_1)^{m_1} \cdots (x - z_k)^{m_k} s(x)
 <li><p>Differentiation and evaluation are linear and so <span class="math inline">\(L\)</span> is linear. If <span class="math inline">\(L p = 0\)</span>, then <span class="math inline">\(p = 0\)</span> by 2, and so <span class="math inline">\(L\)</span> is injective. Since <span class="math inline">\(\dim \mathcal P_n = n + 1 = \dim \mathbb R^{n+1}\)</span>, the rank-nullity theorem shows that <span class="math inline">\(L\)</span> is also surjective. In particular, there exists <span class="math inline">\(p \in \mathcal P_n\)</span> with <span class="math inline">\(L p = \big( f^{(l)}(z_j) \big)_{j,l}\)</span>, which is exactly a solution to the Hermite interpolation problem. By 3, this solution is unique.</p></li>
 </ol>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3537,7 +3545,7 @@ g(t) := f(t) - p(t) - \big[ f(x) - p(x) \big] \frac{\ell_X(t)}{\ell_X(x)}.
 \]</span> Rearranging gives the result.</p></li>
 </ol>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3602,7 +3610,7 @@ f[x_0, x_0 + h, \dots, x_0 + nh] \to \frac{f^{(n)}(x_0)}{n!}
 <li><p>By 1, <span class="math inline">\(f[x_0, x_0 + h, \dots, x_0 + nh] = \frac{f^{(n)}(\xi_h)}{n!}\)</span> for some <span class="math inline">\(\xi_h\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x_0 + nh\)</span>. As <span class="math inline">\(h \to 0\)</span>, <span class="math inline">\(\xi_h \to x_0\)</span> and, since <span class="math inline">\(f^{(n)}\)</span> is continuous, <span class="math inline">\(f^{(n)}(\xi_h) \to f^{(n)}(x_0)\)</span>. So the divided difference on <span class="math inline">\(n+1\)</span> nearby nodes converges to <span class="math inline">\(\frac{f^{(n)}(x_0)}{n!}\)</span> as the nodes merge. Defining <span class="math inline">\(f[x_0, \dots, x_0] := \frac{f^{(n)}(x_0)}{n!}\)</span> makes the divided difference continuous in the nodes, and Hermite interpolation is the limit of Lagrange interpolation as nodes come together.</p></li>
 </ol>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -3960,7 +3968,7 @@ w_{n-j} &amp;= \int_a^b \ell_j(a+b-x) \,\mathrm{d}x \nonumber\\
 \]</span></p></li>
 </ol>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -4329,7 +4337,7 @@ Code
 </details>
 <p><img loading="lazy" src="bank-media/b5f72dc99d7149a6.png" style="max-width:100%;height:auto;display:block;margin:.5em 0;"></p>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -5338,6 +5346,86 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 <li>Show that <span class="math inline">\(\|A^\top A\| = \|A\|^2\)</span>,</li>
 <li>Show that <span class="math inline">\(\|A^\top \| = \|A\|\)</span>,</li>
 <li>Deduce that <span class="math inline">\(\kappa(A^\top A) = \kappa(A)^2\)</span> and check this numerically in Julia for a matrix of your choice (using <code>cond</code>).</li>
+</ol>
+</div>
+</section>
+<section id="lecture-16" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-16">Lecture 16</h2>
+<!-- L16 -->
+<div id="bank-exr-l15-QR-columns" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a></strong></p>
+<p>Let <span class="math inline">\(A = \begin{pmatrix} a_1 | \cdots | a_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span>, <span class="math inline">\(Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span> and let <span class="math inline">\(R \in \mathbb R^{n\times n}\)</span> be upper triangular. Show that <span class="math inline">\(A = QR\)</span> if and only if <span class="math display">\[
+\begin{align}
+    a_j = \sum_{k=1}^j R_{kj} q_{k}
+\end{align}
+\]</span> for all <span class="math inline">\(j = 1,...,n\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-QtQ" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a></strong></p>
+<p>Let <span class="math inline">\(Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span>. Show that <span class="math inline">\((Q^\top Q)_{ij} = q_i \cdot q_j\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-qdota" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-qdota" class="quarto-xref">Exercise&nbsp;<span>16.3</span></a></strong></p>
+<p>Suppose that <span class="math inline">\(A = QR\)</span> where <span class="math inline">\(Q \in \mathbb R^{m\times n}\)</span> has orthonormal columns and <span class="math inline">\(R \in \mathbb R^{n\times n}\)</span> is upper triangular. Show that <span class="math display">\[
+\begin{align}
+    R_{ij} = q_i \cdot a_j
+\end{align}
+\]</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-multiply-Q" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-multiply-Q" class="quarto-xref">Exercise&nbsp;<span>16.4</span></a></strong></p>
+<p>Let <span class="math inline">\(Q \in \mathbb R^{n\times n}\)</span> be orthogonal. Show that <span class="math inline">\(\kappa(Q) = 1\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-reflection" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-reflection" class="quarto-xref">Exercise&nbsp;<span>16.5</span></a></strong></p>
+<p>Let <span class="math inline">\(v \in \mathbb R^m\)</span> with <span class="math inline">\(|v| = 1\)</span> and <span class="math inline">\(P := I - 2vv^\top\)</span>.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(P\)</span> is symmetric and orthogonal, and that <span class="math inline">\(P^2 = I\)</span>,</li>
+<li>Show that <span class="math inline">\(Pv = -v\)</span> and that <span class="math inline">\(Pw = w\)</span> for all <span class="math inline">\(w \in v^\perp\)</span> (i.e.&nbsp;with <span class="math inline">\(v \cdot w = 0\)</span>).</li>
+</ol>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-vector" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-vector" class="quarto-xref">Exercise&nbsp;<span>16.6</span></a></strong></p>
+<p>Let <span class="math inline">\(a, z \in \mathbb R^m\)</span> with <span class="math inline">\(|a| = |z|\)</span> and <span class="math inline">\(a \not= z\)</span>, and let <span class="math inline">\(P := I - 2vv^\top\)</span> with <span class="math inline">\(v := (a - z)/|a - z|\)</span>. Show that <span class="math inline">\(Pa = z\)</span>. Deduce that, for every <span class="math inline">\(a \not= 0\)</span>, there is a Householder reflection <span class="math inline">\(P\)</span> with <span class="math inline">\(Pa = |a| e_1\)</span> or <span class="math inline">\(Pa = -|a| e_1\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-iterate" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-iterate" class="quarto-xref">Exercise&nbsp;<span>16.7</span></a></strong></p>
+<ol type="1">
+<li>Let <span class="math inline">\(\hat P \in \mathbb R^{(m-1)\times(m-1)}\)</span> be orthogonal and <span class="math inline">\(P := \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; \hat P \end{pmatrix}\)</span>. Show that <span class="math inline">\(P\)</span> is orthogonal and that <span class="math display">\[
+\begin{align}
+P \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix} = \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; \hat P B \end{pmatrix}
+\end{align}
+\]</span> for all <span class="math inline">\(\alpha \in \mathbb R\)</span>, <span class="math inline">\(b \in \mathbb R^{n-1}\)</span> and <span class="math inline">\(B \in \mathbb R^{(m-1)\times(n-1)}\)</span>,</li>
+<li>Show that, if <span class="math inline">\(P_1, \dots, P_n\)</span> are orthogonal, then so is <span class="math inline">\(P_n \cdots P_1\)</span>,</li>
+<li>Deduce that the process described above gives <span class="math inline">\(Q^\top = P_n \cdots P_1\)</span> orthogonal and <span class="math inline">\(R = Q^\top A\)</span> upper triangular.</li>
+</ol>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-sign" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-sign" class="quarto-xref">Exercise&nbsp;<span>16.8</span></a></strong></p>
+<p>Which sign should you choose in <span class="math inline">\(z = \pm|a| e_1\)</span>?</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-qr-iteration" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-qr-iteration" class="quarto-xref">Exercise&nbsp;<span>16.9</span></a></strong></p>
+<p>Suppose that <span class="math inline">\(Q\in \mathbb R^{m\times m}\)</span> is orthogonal. Show that <span class="math inline">\(B = Q^\top A Q\)</span> has the same eigenvalues as <span class="math inline">\(A\)</span>. Show that, if <span class="math inline">\(A\)</span> is symmetric, then so is <span class="math inline">\(B\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-mgs-augmented" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-mgs-augmented" class="quarto-xref">Exercise&nbsp;<span>16.10</span></a></strong></p>
+<p>Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and <span class="math inline">\(b \in \mathbb R^m\)</span> be such that the columns of <span class="math inline">\(\begin{pmatrix} A \,|\, b\end{pmatrix} \in \mathbb R^{m\times(n+1)}\)</span> are linearly independent, and suppose that Gram–Schmidt applied to <span class="math inline">\(\begin{pmatrix} A \,|\, b\end{pmatrix}\)</span> gives <span class="math display">\[
+\begin{pmatrix} A \,|\, b\end{pmatrix} = \begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix} \begin{pmatrix} R &amp; z \\ 0 &amp; \rho \end{pmatrix}
+\]</span> with <span class="math inline">\(Q \in \mathbb R^{m\times n}\)</span>, <span class="math inline">\(q_{n+1} \in \mathbb R^m\)</span>, <span class="math inline">\(R \in \mathbb R^{n\times n}\)</span>, <span class="math inline">\(z \in \mathbb R^n\)</span> and <span class="math inline">\(\rho \in \mathbb R\)</span>.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(A = QR\)</span>, <span class="math inline">\(z = Q^\top b\)</span> and <span class="math inline">\(b = Qz + \rho q_{n+1}\)</span>,</li>
+<li>Deduce that the solution <span class="math inline">\(x\)</span> of the least squares problem <span class="math inline">\(\min|Ax - b|\)</span> solves <span class="math inline">\(Rx = z\)</span>, and that <span class="math inline">\(|Ax - b| = \rho\)</span>,</li>
+<li><em>Modified Gram–Schmidt</em> is <code>gram_schmidt</code> with <code>R[i, j] = Q[:, i]' * v</code> in place of <code>R[i, j] = Q[:, i]' * A[:, j]</code> (that is, we remove the component along <span class="math inline">\(q_i\)</span> from the updated vector <span class="math inline">\(v\)</span> rather than from <span class="math inline">\(a_j\)</span>). Write a function <code>modified_gram_schmidt</code>, apply it to <code>[V b]</code> with <span class="math inline">\(V\)</span> and <span class="math inline">\(b\)</span> as in <a href="../lectures/L16.html#exm-l15-gs-unstable" class="quarto-xref">Example&nbsp;<span>16.2</span></a> (<span class="math inline">\(d = 10\)</span>) and solve <span class="math inline">\(Rx = z\)</span> by backwards substitution. Compare the error <span class="math inline">\(|x - c_{\rm exact}|\)</span> with the methods above. What do you notice?</li>
 </ol>
 </div>
 </section>
@@ -7532,8 +7620,8 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
   </script>
 <nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../lectures/L15.html" class="pagination-link" aria-label="Linear least squares">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Linear least squares</span></span>
+      <a href="../lectures/L16.html" class="pagination-link" aria-label="QR factorisations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

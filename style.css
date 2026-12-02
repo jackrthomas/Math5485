@@ -422,3 +422,59 @@ div.cell-output-stdout pre {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* ── Sidebar: lecture numbers in circles, coloured by course chapter ──────── */
+/* (add each new lecture's file name to the rule for its chapter) */
+#quarto-sidebar a[href*="lectures/"] .chapter-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  background: var(--ch, #6c757d);
+}
+
+/* current page: a ring in the chapter colour */
+#quarto-sidebar a.active[href*="lectures/"] .chapter-number {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ch, #6c757d);
+}
+
+/* Chapter 1: introduction and floating point arithmetic */
+#quarto-sidebar a[href$="L01.html"],
+#quarto-sidebar a[href$="L02.html"],
+#quarto-sidebar a[href$="L03.html"] { --ch: #2563eb; }
+
+/* Chapter 2: nonlinear equations in 1d */
+#quarto-sidebar a[href$="L04.html"],
+#quarto-sidebar a[href$="L05.html"] { --ch: #b45309; }
+
+/* L03 is half Chapter 1, half Chapter 2: top half blue, bottom half amber (its ring stays blue) */
+#quarto-sidebar a[href$="L03.html"] .chapter-number {
+  background: linear-gradient(to bottom, #2563eb 50%, #b45309 50%);
+}
+
+/* Chapter 3: polynomial interpolation */
+#quarto-sidebar a[href$="L06.html"],
+#quarto-sidebar a[href$="L07.html"],
+#quarto-sidebar a[href$="L08.html"],
+#quarto-sidebar a[href$="L09.html"] { --ch: #047857; }
+
+/* Chapter 4: numerical integration */
+#quarto-sidebar a[href$="L10.html"],
+#quarto-sidebar a[href$="L11.html"],
+#quarto-sidebar a[href$="L12.html"] { --ch: #7c3aed; }
+
+/* Chapter 5: linear systems of equations (including the private L16–L19) */
+#quarto-sidebar a[href$="L13.html"],
+#quarto-sidebar a[href$="L14.html"],
+#quarto-sidebar a[href$="L15.html"],
+#quarto-sidebar a[href$="L16.html"],
+#quarto-sidebar a[href$="L17.html"],
+#quarto-sidebar a[href$="L18-nn.html"],
+#quarto-sidebar a[href$="L19-nn.html"] { --ch: #dc2626; }
