@@ -5900,3 +5900,387 @@ Let $A$ be invertible.
 :::
 :::
 
+## Lecture 15
+
+<!-- L15 -->
+::: {.exercise-box #bank-exr-l14-residual}
+**@exr-l14-residual**
+
+Let $A$ and $b$ be as in @exm-l14-overdetermined and $x = (\frac23, \frac23)^\top$. Compute the residual $r := A x - b$, show that $|r| = \frac{\sqrt3}{3}$, and check that $r$ is orthogonal to both columns of $A$ (i.e. $A^\top r = 0$).
+
+::: {.exercise-solution .draft style="display: none;"}
+
+We have
+$$
+r = Ax - b = \begin{pmatrix} \tfrac23 \\ \tfrac23 \\ \tfrac43\end{pmatrix} - \begin{pmatrix} 1\\1\\1\end{pmatrix} = \begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix},
+\qquad |r| = \sqrt{3\cdot\tfrac19} = \frac{1}{\sqrt3} = \frac{\sqrt3}{3}.
+$$
+Moreover,
+$$
+A^\top r = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}\begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix} = \begin{pmatrix} -\tfrac13 + \tfrac13\\ -\tfrac13+\tfrac13\end{pmatrix} = 0 .
+$$
+That is, $x$ solves $A^\top A x = A^\topb$ (here $A^\top A = \begin{pmatrix} 2 & 1\\ 1 & 2\end{pmatrix}$ and $A^\top b = (2, 2)^\intercal$): these are the normal equations of @thm-normal-equations.
+
+:::
+:::
+
+<!-- L15 -->
+::: {.exercise-box #bank-exr-l14-gradient}
+**@exr-l14-gradient**
+
+Fill in the details in @rem-l14-normal-equations: for $A \in \mathbb R^{m\times n}$ and $b \in \mathbb R^m$, show that $\frac{\partial}{\partial x_k} |Ax - b|^2 = 2\big(A^\top(Ax - b)\big)_k$.
+
+::: {.exercise-hint .draft style="display: none;"}
+
+Write $r_i := (Ax - b)_i = \sum_{j=1}^n A_{ij} x_j - b_i$ and notice that $\frac{\partial r_i}{\partial x_k} = A_{ik}$.
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+With $r_i = \sum_{j=1}^n A_{ij}x_j - b_i$ for $i = 1,\dots,m$, we have $\frac{\partial r_i}{\partial x_k} = A_{ik}$ and so, by the chain rule,
+$$
+\frac{\partial}{\partial x_k}\sum_{i=1}^{m} r_i^2 = \sum_{i=1}^{m} 2r_i\frac{\partial r_i}{\partial x_k} = 2\sum_{i=1}^{m} A_{ik}\,(A x - b)_i = 2\sum_{i=1}^m (A^\top)_{ki}(A x-b)_i = 2\big(A^\top(A x - b)\big)_k .
+$$
+That is, $\nabla |Ax - b|^2 = 2A^\top (Ax - b)$, and the critical points are exactly the solutions of the normal equations $A^\top Ax = A^\top b$. By @thm-normal-equations, every critical point is a global minimiser.
+
+:::
+:::
+
+<!-- L15 -->
+::: {.exercise-box #bank-exr-l14-qr}
+**@exr-l14-qr**
+
+Suppose $A \in \mathbb R^{m\times n}$ ($m \geq n$) has linearly independent columns and $A = QR$ as above. Show that $R$ is invertible and that $A^\top Ax = A^\top b$ if and only if $Rx = Q^\top b$.
+
+::: {.exercise-hint style="display: none;"}
+
+If $Rv = 0$, what is $Av$?
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+If $Rv = 0$ then $Av = QRv = 0$. Since the columns of $A$ are linearly independent, $v = 0$. Therefore $R$ (and hence $R^\top$) is invertible (equivalently, all of the diagonal entries of $R$ are non-zero). By the calculation above, $A^\top A = R^\top R$ and $A^\top b = R^\top Q^\top b$, so multiplying by $(R^\top)^{-1}$ (or by $R^\top$) gives
+$$
+A^\top Ax = A^\top b \iff R^\top Rx = R^\top Q^\top b \iff Rx = Q^\top b .
+$$
+This is an upper triangular $n\times n$ system which we can solve by backwards substitution, and we never have to form $A^\top A$. In Julia, `F = qr(A)` computes such a factorisation (`Matrix(F.Q)` is the $m\times n$ matrix $Q$ and `F.R` is $R$).
+
+:::
+:::
+
+<!-- L15 -->
+::: {.exercise-box #bank-exr-l14-line-fit}
+**@exr-l14-line-fit**
+
+Use the normal equations to find the straight line $p(t) = c_1 + c_2 t$ which best fits (in the least squares sense) the data $(0,1)$, $(1,3)$, $(2,4)$, $(3,4)$. Compute the residual and check that it is orthogonal to the columns of $A$. Check your answer using `A \ b` in Julia.
+
+::: {.exercise-solution .draft style="display: none;"}
+
+We have
+$$
+A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}, \quad b = \begin{pmatrix} 1 \\ 3 \\ 4 \\ 4 \end{pmatrix}, \quad
+A^\top A = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}, \quad A^\top b = \begin{pmatrix} 12 \\ 23 \end{pmatrix}.
+$$
+Since $\det A^\top A = 20$,
+$$
+\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = \frac{1}{20}\begin{pmatrix} 14 & -6 \\ -6 & 4 \end{pmatrix}\begin{pmatrix} 12 \\ 23 \end{pmatrix} = \frac{1}{20}\begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} \frac32 \\ 1 \end{pmatrix},
+$$
+i.e. $p(t) = \frac32 + t$. The residual is $Ac - b = (\frac12, -\frac12, -\frac12, \frac12)^\intercal$ with $|Ac - b| = 1$, and $A^\top (Ac-b) = (0, 0)^\intercal$. In Julia, `[1 0; 1 1; 1 2; 1 3] \ [1, 3, 4, 4]` returns `[1.5, 1.0]` (up to rounding).
+
+:::
+:::
+
+<!-- L15 -->
+::: {.exercise-box #bank-exr-l14-unique}
+**@exr-l14-unique**
+
+Let $A \in \mathbb R^{m\times n}$. Show that $A^\top A$ is invertible if and only if $A$ has linearly independent columns. Deduce that, in this case, the least squares problem $\min_{x} |Ax - b|$ has a unique solution.
+
+::: {.exercise-hint .draft style="display: none;"}
+
+If $A^\top Av = 0$ then $v^\top A^\top Av = |Av|^2 = 0$.
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+If $A^\top Av = 0$ then $0 = v^\top A^\top Av = |Av|^2$ and so $Av = 0$. Conversely, $Av = 0$ implies $A^\top Av = 0$. Therefore $\ker(A^\top A) = \ker A$, and so the square matrix $A^\top A$ is invertible if and only if $\ker A = \{0\}$, i.e. if and only if the columns of $A$ are linearly independent.
+
+In this case, the normal equations have exactly one solution $x$, which is a minimiser by @thm-normal-equations. Moreover, the proof of @thm-normal-equations shows that $|A(x + \delta x) - b|^2 = |Ax - b|^2 + |A\delta x|^2$, which is strictly larger than $|Ax-b|^2$ whenever $\delta x \not= 0$ (because then $A \delta x \not= 0$). Hence the minimiser is unique.
+
+:::
+:::
+
+<!-- L15 -->
+::: {.exercise-box #bank-exr-l14-cond-normal}
+**@exr-l14-cond-normal**
+
+Let $A \in \mathbb R^{n\times n}$ be invertible.
+
+1. Show that $\|A^\top A\| = \|A\|^2$,
+2. Show that $\|A^\top \| = \|A\|$,
+3. Deduce that $\kappa(A^\top A) = \kappa(A)^2$ and check this numerically in Julia for a matrix of your choice (using `cond`).
+
+::: {.exercise-hint .draft style="display: none;"}
+
+For 1, use $|Ax|^2 = x^\top A^\top Ax \leq |x| \, |A^\top Ax|$ (Cauchy–Schwarz).
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+1. Since $\|AB\| \leq \|A\| \|B\|$, we have $\|A^\top A\| \leq \|A^\top \| \|A\|$. On the other hand, by Cauchy–Schwarz, $|Ax|^2 = x^\top A^\top Ax \leq |x|\,|A^\top Ax| \leq \|A^\top A\| \, |x|^2$ and so $\|A\|^2 \leq \|A^\top A\|$. (The upper bound $\|A^\top A\| \leq \|A\|^2$ follows once we know 2.)
+
+2. From 1, $\|A\|^2 \leq \|A^\top A\| \leq \|A^\top \| \|A\|$ and so $\|A\| \leq \|A^\top \|$. Applying this to $A^\top$ gives $\|A^\top \| \leq \|A\|$. Therefore $\|A^\top \| = \|A\|$ and $\|A^\top A\| = \|A\|^2$.
+
+3. Let $C := A^{-1}$. Then $(A^\top A)^{-1} = C C^\top  = (C^\top )^\top  C^\top$ and so, by 1 and 2 applied to $C^\top$, $\|(A^\top A)^{-1}\| = \|C^\top \|^2 = \|A^{-1}\|^2$. Therefore
+$$
+\kappa(A^\top A) = \|A^\top A\| \, \|(A^\top A)^{-1}\| = \|A\|^2 \|A^{-1}\|^2 = \kappa(A)^2.
+$$
+For example, with `B = [1 2; 3 4.0]`, `cond(B'B)` and `cond(B)^2` both give $\approx 223.0$.
+
+:::
+:::
+
+## Lecture 16
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-QR-columns}
+**@exr-l15-QR-columns**
+
+Let $A = \begin{pmatrix} a_1 | \cdots | a_n\end{pmatrix} \in \mathbb R^{m\times n}$, $Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}$ and let $R \in \mathbb R^{n\times n}$ be upper triangular. Show that $A = QR$ if and only if 
+$$
+\begin{align}
+    a_j = \sum_{k=1}^j R_{kj} q_{k}
+\end{align}
+$$
+for all $j = 1,...,n$.
+
+::: {.exercise-hint .draft style="display: none;"}
+
+Compare the $i$-th entries of the $j$-th columns of $A$ and $QR$.
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+Since $Q_{ik} = (q_k)_i$ and $R_{kj} = 0$ for $k > j$, the $(i,j)$ entry of $QR$ is
+$$
+(QR)_{ij} = \sum_{k=1}^n Q_{ik} R_{kj} = \sum_{k=1}^j (q_k)_i R_{kj}.
+$$
+That is, the $j$-th column of $QR$ is $\sum_{k=1}^j R_{kj} q_k$: a linear combination of the columns of $Q$ with coefficients given by the $j$-th column of $R$. Two matrices are equal if and only if all of their columns are equal and so $A = QR$ if and only if $a_j = \sum_{k=1}^j R_{kj} q_k$ for all $j$.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-QtQ}
+**@exr-l15-QtQ**
+
+Let $Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}$. Show that $(Q^\top Q)_{ij} = q_i \cdot q_j$.
+
+::: {.exercise-solution .draft style="display: none;"}
+
+We have
+$$
+(Q^\top Q)_{ij} = \sum_{k=1}^m (Q^\top)_{ik} Q_{kj} = \sum_{k=1}^m Q_{ki} Q_{kj} = \sum_{k=1}^m (q_i)_k (q_j)_k = q_i \cdot q_j.
+$$
+Since $I_{ij} = \delta_{ij}$, we have $Q^\top Q = I$ if and only if $q_i \cdot q_j = \delta_{ij}$ for all $i, j$. That is, $|q_i| = 1$ for all $i$ and $q_i \cdot q_j = 0$ for $i \not= j$.
+
+(Notice that, if $m > n$, then $QQ^\top \not= I$ since $QQ^\top$ has rank at most $n < m$.)
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-qdota}
+**@exr-l15-qdota**
+
+Suppose that $A = QR$ where $Q \in \mathbb R^{m\times n}$ has orthonormal columns and $R \in \mathbb R^{n\times n}$ is upper triangular. Show that
+$$
+\begin{align}
+    R_{ij} = q_i \cdot a_j
+\end{align}
+$$
+for all $i$ and $j$.
+
+::: {.exercise-hint .draft style="display: none;"}
+
+Use @exr-l15-QR-columns and @exr-l15-QtQ.
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+By @exr-l15-QR-columns and since $q_i \cdot q_k = \delta_{ik}$ (@exr-l15-QtQ), we have
+$$
+q_i \cdot a_j = q_i \cdot \sum_{k=1}^j R_{kj} q_k = \sum_{k=1}^j R_{kj}\, q_i \cdot q_k = \sum_{k=1}^j R_{kj} \delta_{ik} = \begin{cases} R_{ij} & \text{if } i \leq j \\ 0 & \text{if } i > j \end{cases} = R_{ij},
+$$
+because $R_{ij} = 0$ for $i > j$.
+
+In matrix form: $(Q^\top A)_{ij} = q_i \cdot a_j$ (as in @exr-l15-QtQ) and so this says that $R = Q^\top A$. Indeed, $Q^\top A = Q^\top Q R = R$.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-multiply-Q}
+**@exr-multiply-Q**
+
+Let $Q \in \mathbb R^{n\times n}$ be orthogonal. Show that $\kappa(Q) = 1$.
+
+::: {.exercise-solution .draft style="display: none;"}
+
+Let $Q \in \mathbb R^{n\times n}$ with $Q^\top Q = I$. For all $x$, we have
+$$
+|Qx|^2 = (Qx)^\top Qx = x^\top Q^\top Q x = x^\top x = |x|^2,
+$$
+and so $|Qx| = |x|$ and $\|Q\| = \max_{x\not=0} \frac{|Qx|}{|x|} = 1$. Since $Q$ is square and $Q^\top Q = I$, we have $Q^{-1} = Q^\top$ and so $QQ^\top = I$. That is, $Q^{-1} = Q^\top$ is also orthogonal and, by the same argument, $\|Q^{-1}\| = 1$. Therefore $\kappa(Q) = \|Q\|\,\|Q^{-1}\| = 1$.
+
+In particular, $|Q(x + \delta x) - Qx| = |Q \delta x| = |\delta x|$: multiplying by an orthogonal matrix does not amplify errors.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-householder-reflection}
+**@exr-l15-householder-reflection**
+
+Let $v \in \mathbb R^m$ with $|v| = 1$ and $P := I - 2vv^\top$.
+
+1. Show that $P$ is symmetric and orthogonal, and that $P^2 = I$,
+2. Show that $Pv = -v$ and that $Pw = w$ for all $w \in v^\perp$ (i.e. with $v \cdot w = 0$).
+
+::: {.exercise-solution .draft style="display: none;"}
+
+1. Since $(vv^\top)^\top = vv^\top$, we have $P^\top = P$. Moreover, since $v^\top v = |v|^2 = 1$,
+$$
+P^\top P = P^2 = I - 4vv^\top + 4v(v^\top v)v^\top = I.
+$$
+2. $Pv = v - 2v(v^\top v) = -v$ and, if $v \cdot w = 0$, then $Pw = w - 2v(v^\top w) = w$. That is, $P$ is the reflection across the hyperplane perpendicular to $v$ (and reflecting twice gives $P^2 = I$).
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-householder-vector}
+**@exr-l15-householder-vector**
+
+Let $a, z \in \mathbb R^m$ with $|a| = |z|$ and $a \not= z$, and let $P := I - 2vv^\top$ with $v := (a - z)/|a - z|$. Show that $Pa = z$. Deduce that, for every $a \not= 0$, there is a Householder reflection $P$ with $Pa = |a| e_1$ or $Pa = -|a| e_1$.
+
+::: {.exercise-hint .draft style="display: none;"}
+
+Compute $(a + z) \cdot (a - z)$ and write $a = \frac12(a + z) + \frac12(a - z)$.
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+Since $|a| = |z|$, we have $(a + z) \cdot (a - z) = |a|^2 - |z|^2 = 0$ and so $(a + z) \cdot v = 0$. By @exr-l15-householder-reflection, $P(a + z) = a + z$ and, since $a - z = |a - z|\, v$, $P(a - z) = -(a - z)$. Therefore
+$$
+Pa = \tfrac12 P(a + z) + \tfrac12 P(a - z) = \tfrac12 (a + z) - \tfrac12 (a - z) = z.
+$$
+For $a \not= 0$, the vectors $z_\pm := \pm|a| e_1$ have the same length as $a$, and $a$ cannot be equal to both of them. So we can apply the above with $z = z_+$ or $z = z_-$.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-householder-iterate}
+**@exr-l15-householder-iterate**
+
+1. Let $\hat P \in \mathbb R^{(m-1)\times(m-1)}$ be orthogonal and $P := \begin{pmatrix} 1 & 0 \\ 0 & \hat P \end{pmatrix}$. Show that $P$ is orthogonal and that
+$$
+\begin{align}
+P \begin{pmatrix} \alpha & b^\top \\ 0 & B \end{pmatrix} = \begin{pmatrix} \alpha & b^\top \\ 0 & \hat P B \end{pmatrix}
+\end{align}
+$$
+for all $\alpha \in \mathbb R$, $b \in \mathbb R^{n-1}$ and $B \in \mathbb R^{(m-1)\times(n-1)}$,
+2. Show that, if $P_1, \dots, P_n$ are orthogonal, then so is $P_n \cdots P_1$,
+3. Deduce that the process described above gives $Q^\top = P_n \cdots P_1$ orthogonal and $R = Q^\top A$ upper triangular.
+
+::: {.exercise-solution .draft style="display: none;"}
+
+1. By block multiplication, $P^\top P = \begin{pmatrix} 1 & 0 \\ 0 & \hat P^\top \hat P \end{pmatrix} = I$ and
+$$
+\begin{pmatrix} 1 & 0 \\ 0 & \hat P \end{pmatrix} \begin{pmatrix} \alpha & b^\top \\ 0 & B \end{pmatrix} = \begin{pmatrix} \alpha & b^\top \\ \hat P\, 0 & \hat P B \end{pmatrix} = \begin{pmatrix} \alpha & b^\top \\ 0 & \hat P B \end{pmatrix}.
+$$
+2. If $P, P'$ are orthogonal, then $(PP')^\top PP' = P'^\top P^\top P P' = P'^\top P' = I$. The general case follows by induction.
+3. At step $k$, we use $P_k = \begin{pmatrix} I_{k-1} & 0 \\ 0 & \hat P_k \end{pmatrix}$ where $\hat P_k$ maps the first column of $A^{(k)}$ to a multiple of $e_1$. Applying 1 (with $I_{k-1}$ in place of $1$) shows that $P_k$ is orthogonal and does not change the first $k - 1$ rows, or the zeros below the diagonal in the first $k - 1$ columns, while it creates zeros below the diagonal in column $k$. So, after $n$ steps, $P_n \cdots P_1 A$ is upper triangular and, by 2, $P_n \cdots P_1$ is orthogonal.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-householder-sign}
+**@exr-l15-householder-sign**
+
+Which sign should you choose in $z = \pm|a| e_1$?
+
+::: {.exercise-hint .draft style="display: none;"}
+
+Only the first entry of $a - z$ depends on the choice. What happens to it when $a$ is almost a multiple of $e_1$?
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+We have $(a - z)_1 = a_1 \mp |a|$, and all of the other entries of $a - z$ are equal to those of $a$. If $z$ has the same sign as $a_1$, then $(a - z)_1 = a_1 - \mathrm{sign}(a_1) |a|$ is the difference of two numbers with the same sign. When $a$ is almost a multiple of $e_1$ (that is, $|a| \approx |a_1|$), this suffers from cancellation, $|a - z|$ is tiny, and $v = (a - z)/|a - z|$ is inaccurate (if $a = |a| e_1$ exactly, then $a - z = 0$ and $v$ is not defined).
+
+Instead, choose $z := -\mathrm{sign}(a_1) |a| e_1$ (with $\mathrm{sign}(0) := 1$). Then $(a - z)_1 = \mathrm{sign}(a_1)\big(|a_1| + |a|\big)$, there is no cancellation, and $|a - z| \geq |a| > 0$. This is what LAPACK (and therefore `qr`) does: for $A$ above, the first column $(2, 1, 0)^\top$ has positive first entry and so `qr(A).R` has $R_{11} = -\sqrt5 \approx -2.236$.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-qr-iteration}
+**@exr-l15-qr-iteration**
+
+Suppose that $Q\in \mathbb R^{m\times m}$ is orthogonal. Show that $B = Q^\top A Q$ has the same eigenvalues as $A$. Show that, if $A$ is symmetric, then so is $B$.
+
+::: {.exercise-solution .draft style="display: none;"}
+
+Since $Q_k^\top Q_k = I$, we have $R_k = Q_k^\top Q_k R_k = Q_k^\top A_k$ and so $A_{k+1} = R_k Q_k = Q_k^\top A_k Q_k$. Since $Q_k$ is square and orthogonal, $Q_k^\top = Q_k^{-1}$ and so $A_{k+1} = Q_k^{-1} A_k Q_k$ is similar to $A_k$: if $A_k v = \lambda v$ with $v \not= 0$, then $A_{k+1} (Q_k^\top v) = Q_k^\top A_k v = \lambda\, Q_k^\top v$ and $Q_k^\top v \not= 0$. Therefore $A_k$ and $A_{k+1}$ have the same eigenvalues and, by induction, so do $A_k$ and $A$. Finally, if $A_k^\top = A_k$, then $A_{k+1}^\top = Q_k^\top A_k^\top Q_k = A_{k+1}$ and so, by induction, every $A_k$ is symmetric if $A$ is.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-mgs-augmented}
+**@exr-l15-mgs-augmented**
+
+Let $A \in \mathbb R^{m\times n}$ and $b \in \mathbb R^m$ be such that the columns of $\begin{pmatrix} A \,|\, b\end{pmatrix} \in \mathbb R^{m\times(n+1)}$ are linearly independent, and suppose that Gram–Schmidt applied to $\begin{pmatrix} A \,|\, b\end{pmatrix}$ gives
+$$
+\begin{pmatrix} A \,|\, b\end{pmatrix} = \begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix} \begin{pmatrix} R & z \\ 0 & \rho \end{pmatrix}
+$$
+with $Q \in \mathbb R^{m\times n}$, $q_{n+1} \in \mathbb R^m$, $R \in \mathbb R^{n\times n}$, $z \in \mathbb R^n$ and $\rho \in \mathbb R$.
+
+1. Show that $A = QR$, $z = Q^\top b$ and $b = Qz + \rho q_{n+1}$,
+2. Deduce that the solution $x$ of the least squares problem $\min|Ax - b|$ solves $Rx = z$, and that $|Ax - b| = \rho$,
+3. *Modified Gram–Schmidt* is `gram_schmidt` with `R[i, j] = Q[:, i]' * v` in place of `R[i, j] = Q[:, i]' * A[:, j]` (that is, we remove the component along $q_i$ from the updated vector $v$ rather than from $a_j$). Write a function `modified_gram_schmidt`, apply it to `[V b]` with $V$ and $b$ as in @exm-l15-gs-unstable ($d = 10$) and solve $Rx = z$ by backwards substitution. Compare the error $|x - c_{\rm exact}|$ with the methods above. What do you notice?
+
+::: {.exercise-hint .draft style="display: none;"}
+
+For 1, use @exr-l15-QR-columns and @exr-l15-qdota. For 2, use @exr-l14-qr.
+
+:::
+
+::: {.exercise-solution .draft style="display: none;"}
+
+1. By @exr-l15-QR-columns, the first $n$ columns say that $a_j = \sum_{k=1}^j R_{kj} q_k$ for $j = 1, \dots, n$, that is, $A = QR$, and the last column says that $b = \sum_{k=1}^n z_k q_k + \rho q_{n+1} = Qz + \rho q_{n+1}$. Since the columns of $\begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix}$ are orthonormal (@thm-QR), @exr-l15-qdota gives $z_k = q_k \cdot b$, that is, $z = Q^\top b$.
+
+2. The columns of $A$ are linearly independent and so, by @exr-l14-qr, $x$ solves the normal equations if and only if $Rx = Q^\top b = z$. Then $Ax - b = QRx - Qz - \rho q_{n+1} = -\rho q_{n+1}$ and so $|Ax - b| = |\rho|\,|q_{n+1}| = \rho$ (since $\rho = R_{n+1, n+1} > 0$).
+
+3. For example:
+```julia
+Q̃, R̃ = modified_gram_schmidt([V b])
+x = UpperTriangular(R̃[1:end-1, 1:end-1]) \ R̃[1:end-1, end]
+norm(x - c)
+```
+gives an error of about $10^{-10}$, which is as good as `qr` (compared to about $10^{-2}$ for modified Gram–Schmidt with $Rx = Q^\top b$, and for the normal equations). The vector $z$ is computed by the same process as $R$, so the errors from the loss of orthogonality of $Q$ cancel, and we never use $Q$ at all (Björck, 1967). Here $b = Vc$ is in the range of $V$, so the last column of $\begin{pmatrix} V \,|\, b\end{pmatrix}$ is linearly dependent on the others in exact arithmetic ($\rho = 0$); in floating point arithmetic, $\rho$ is tiny but non-zero, and $q_{n+1}$ is never used.
+
+:::
+:::
+

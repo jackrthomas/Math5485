@@ -50,6 +50,8 @@ book:
       - lectures/L12.ipynb
       - lectures/L13.ipynb
       - lectures/L14.ipynb
+      - lectures/L15.ipynb
+      - lectures/L16.ipynb
       
     - exercises/bank.ipynb
 

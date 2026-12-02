@@ -310,5 +310,35 @@
   },
   "assignments/A05.ipynb": {
     "A05.html": "7580b3bf"
+  },
+  "lectures/L15.ipynb": {
+    "L15.html": "9c54578f"
+  },
+  "private/lectures/L17.ipynb": {
+    "L17.html": "abefca4f"
+  },
+  "private/lectures/L18-nn.ipynb": {
+    "L18-nn.html": "2da56799"
+  },
+  "private/lectures/L19-nn.ipynb": {
+    "L19-nn.html": "7ae1f3cd"
+  },
+  "private/lectures/approx-1.ipynb": {
+    "approx-1.html": "a6932ebf"
+  },
+  "private/lectures/approx-2.ipynb": {
+    "approx-2.html": "189deaf6"
+  },
+  "private/lectures/approx-3.ipynb": {
+    "approx-3.html": "246fdbed"
+  },
+  "private/lectures/linalg-1.ipynb": {
+    "linalg-1.html": "5f81aaa8"
+  },
+  "private/lectures/linalg-2.ipynb": {
+    "linalg-2.html": "e1f3f653"
+  },
+  "lectures/L16.ipynb": {
+    "L16.html": "6b4db3b1"
   }
 }

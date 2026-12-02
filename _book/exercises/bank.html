@@ -91,7 +91,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../assignments/A01.html" rel="next">
-<link href="../lectures/L14.html" rel="prev">
+<link href="../lectures/L16.html" rel="prev">
 <link href="../images/pi.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -368,6 +368,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pivoted LU decomposition</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Linear least squares</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -519,6 +531,10 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-01">Lecture 16: QR factorisation online</span>
+
+          <span class="banner-item" data-date="2026-11-29">Lecture 15: Linear least squares online</span>
 
           <span class="banner-item" data-date="2026-11-24">Assignment 5 online</span>
 
@@ -5292,6 +5308,127 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 </ol>
 </div>
 </section>
+<section id="lecture-15" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-15">Lecture 15</h2>
+<!-- L15 -->
+<div id="bank-exr-l14-residual" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-residual" class="quarto-xref">Exercise&nbsp;<span>15.1</span></a></strong></p>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(b\)</span> be as in <a href="../lectures/L15.html#exm-l14-overdetermined" class="quarto-xref">Example&nbsp;<span>15.1</span></a> and <span class="math inline">\(x = (\frac23, \frac23)^\top\)</span>. Compute the residual <span class="math inline">\(r := A x - b\)</span>, show that <span class="math inline">\(|r| = \frac{\sqrt3}{3}\)</span>, and check that <span class="math inline">\(r\)</span> is orthogonal to both columns of <span class="math inline">\(A\)</span> (i.e.&nbsp;<span class="math inline">\(A^\top r = 0\)</span>).</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-gradient" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-gradient" class="quarto-xref">Exercise&nbsp;<span>15.2</span></a></strong></p>
+<p>Fill in the details in <a href="../lectures/L15.html#rem-l14-normal-equations" class="quarto-xref">Remark&nbsp;<span>15.1</span></a>: for <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and <span class="math inline">\(b \in \mathbb R^m\)</span>, show that <span class="math inline">\(\frac{\partial}{\partial x_k} |Ax - b|^2 = 2\big(A^\top(Ax - b)\big)_k\)</span>.</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-qr" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-qr" class="quarto-xref">Exercise&nbsp;<span>15.3</span></a></strong></p>
+<p>Suppose <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> (<span class="math inline">\(m \geq n\)</span>) has linearly independent columns and <span class="math inline">\(A = QR\)</span> as above. Show that <span class="math inline">\(R\)</span> is invertible and that <span class="math inline">\(A^\top Ax = A^\top b\)</span> if and only if <span class="math inline">\(Rx = Q^\top b\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>If <span class="math inline">\(Rv = 0\)</span>, what is <span class="math inline">\(Av\)</span>?</p>
+</div>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-line-fit" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-line-fit" class="quarto-xref">Exercise&nbsp;<span>15.4</span></a></strong></p>
+<p>Use the normal equations to find the straight line <span class="math inline">\(p(t) = c_1 + c_2 t\)</span> which best fits (in the least squares sense) the data <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((1,3)\)</span>, <span class="math inline">\((2,4)\)</span>, <span class="math inline">\((3,4)\)</span>. Compute the residual and check that it is orthogonal to the columns of <span class="math inline">\(A\)</span>. Check your answer using <code>A \ b</code> in Julia.</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-unique" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-unique" class="quarto-xref">Exercise&nbsp;<span>15.5</span></a></strong></p>
+<p>Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span>. Show that <span class="math inline">\(A^\top A\)</span> is invertible if and only if <span class="math inline">\(A\)</span> has linearly independent columns. Deduce that, in this case, the least squares problem <span class="math inline">\(\min_{x} |Ax - b|\)</span> has a unique solution.</p>
+</div>
+<!-- L15 -->
+<div id="bank-exr-l14-cond-normal" class="exercise-box">
+<p><strong><a href="../lectures/L15.html#exr-l14-cond-normal" class="quarto-xref">Exercise&nbsp;<span>15.6</span></a></strong></p>
+<p>Let <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> be invertible.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(\|A^\top A\| = \|A\|^2\)</span>,</li>
+<li>Show that <span class="math inline">\(\|A^\top \| = \|A\|\)</span>,</li>
+<li>Deduce that <span class="math inline">\(\kappa(A^\top A) = \kappa(A)^2\)</span> and check this numerically in Julia for a matrix of your choice (using <code>cond</code>).</li>
+</ol>
+</div>
+</section>
+<section id="lecture-16" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-16">Lecture 16</h2>
+<!-- L16 -->
+<div id="bank-exr-l15-QR-columns" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a></strong></p>
+<p>Let <span class="math inline">\(A = \begin{pmatrix} a_1 | \cdots | a_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span>, <span class="math inline">\(Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span> and let <span class="math inline">\(R \in \mathbb R^{n\times n}\)</span> be upper triangular. Show that <span class="math inline">\(A = QR\)</span> if and only if <span class="math display">\[
+\begin{align}
+    a_j = \sum_{k=1}^j R_{kj} q_{k}
+\end{align}
+\]</span> for all <span class="math inline">\(j = 1,...,n\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-QtQ" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a></strong></p>
+<p>Let <span class="math inline">\(Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span>. Show that <span class="math inline">\((Q^\top Q)_{ij} = q_i \cdot q_j\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-qdota" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-qdota" class="quarto-xref">Exercise&nbsp;<span>16.3</span></a></strong></p>
+<p>Suppose that <span class="math inline">\(A = QR\)</span> where <span class="math inline">\(Q \in \mathbb R^{m\times n}\)</span> has orthonormal columns and <span class="math inline">\(R \in \mathbb R^{n\times n}\)</span> is upper triangular. Show that <span class="math display">\[
+\begin{align}
+    R_{ij} = q_i \cdot a_j
+\end{align}
+\]</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-multiply-Q" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-multiply-Q" class="quarto-xref">Exercise&nbsp;<span>16.4</span></a></strong></p>
+<p>Let <span class="math inline">\(Q \in \mathbb R^{n\times n}\)</span> be orthogonal. Show that <span class="math inline">\(\kappa(Q) = 1\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-reflection" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-reflection" class="quarto-xref">Exercise&nbsp;<span>16.5</span></a></strong></p>
+<p>Let <span class="math inline">\(v \in \mathbb R^m\)</span> with <span class="math inline">\(|v| = 1\)</span> and <span class="math inline">\(P := I - 2vv^\top\)</span>.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(P\)</span> is symmetric and orthogonal, and that <span class="math inline">\(P^2 = I\)</span>,</li>
+<li>Show that <span class="math inline">\(Pv = -v\)</span> and that <span class="math inline">\(Pw = w\)</span> for all <span class="math inline">\(w \in v^\perp\)</span> (i.e.&nbsp;with <span class="math inline">\(v \cdot w = 0\)</span>).</li>
+</ol>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-vector" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-vector" class="quarto-xref">Exercise&nbsp;<span>16.6</span></a></strong></p>
+<p>Let <span class="math inline">\(a, z \in \mathbb R^m\)</span> with <span class="math inline">\(|a| = |z|\)</span> and <span class="math inline">\(a \not= z\)</span>, and let <span class="math inline">\(P := I - 2vv^\top\)</span> with <span class="math inline">\(v := (a - z)/|a - z|\)</span>. Show that <span class="math inline">\(Pa = z\)</span>. Deduce that, for every <span class="math inline">\(a \not= 0\)</span>, there is a Householder reflection <span class="math inline">\(P\)</span> with <span class="math inline">\(Pa = |a| e_1\)</span> or <span class="math inline">\(Pa = -|a| e_1\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-iterate" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-iterate" class="quarto-xref">Exercise&nbsp;<span>16.7</span></a></strong></p>
+<ol type="1">
+<li>Let <span class="math inline">\(\hat P \in \mathbb R^{(m-1)\times(m-1)}\)</span> be orthogonal and <span class="math inline">\(P := \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; \hat P \end{pmatrix}\)</span>. Show that <span class="math inline">\(P\)</span> is orthogonal and that <span class="math display">\[
+\begin{align}
+P \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix} = \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; \hat P B \end{pmatrix}
+\end{align}
+\]</span> for all <span class="math inline">\(\alpha \in \mathbb R\)</span>, <span class="math inline">\(b \in \mathbb R^{n-1}\)</span> and <span class="math inline">\(B \in \mathbb R^{(m-1)\times(n-1)}\)</span>,</li>
+<li>Show that, if <span class="math inline">\(P_1, \dots, P_n\)</span> are orthogonal, then so is <span class="math inline">\(P_n \cdots P_1\)</span>,</li>
+<li>Deduce that the process described above gives <span class="math inline">\(Q^\top = P_n \cdots P_1\)</span> orthogonal and <span class="math inline">\(R = Q^\top A\)</span> upper triangular.</li>
+</ol>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-householder-sign" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-sign" class="quarto-xref">Exercise&nbsp;<span>16.8</span></a></strong></p>
+<p>Which sign should you choose in <span class="math inline">\(z = \pm|a| e_1\)</span>?</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-qr-iteration" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-qr-iteration" class="quarto-xref">Exercise&nbsp;<span>16.9</span></a></strong></p>
+<p>Suppose that <span class="math inline">\(Q\in \mathbb R^{m\times m}\)</span> is orthogonal. Show that <span class="math inline">\(B = Q^\top A Q\)</span> has the same eigenvalues as <span class="math inline">\(A\)</span>. Show that, if <span class="math inline">\(A\)</span> is symmetric, then so is <span class="math inline">\(B\)</span>.</p>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-mgs-augmented" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-mgs-augmented" class="quarto-xref">Exercise&nbsp;<span>16.10</span></a></strong></p>
+<p>Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and <span class="math inline">\(b \in \mathbb R^m\)</span> be such that the columns of <span class="math inline">\(\begin{pmatrix} A \,|\, b\end{pmatrix} \in \mathbb R^{m\times(n+1)}\)</span> are linearly independent, and suppose that Gram–Schmidt applied to <span class="math inline">\(\begin{pmatrix} A \,|\, b\end{pmatrix}\)</span> gives <span class="math display">\[
+\begin{pmatrix} A \,|\, b\end{pmatrix} = \begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix} \begin{pmatrix} R &amp; z \\ 0 &amp; \rho \end{pmatrix}
+\]</span> with <span class="math inline">\(Q \in \mathbb R^{m\times n}\)</span>, <span class="math inline">\(q_{n+1} \in \mathbb R^m\)</span>, <span class="math inline">\(R \in \mathbb R^{n\times n}\)</span>, <span class="math inline">\(z \in \mathbb R^n\)</span> and <span class="math inline">\(\rho \in \mathbb R\)</span>.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(A = QR\)</span>, <span class="math inline">\(z = Q^\top b\)</span> and <span class="math inline">\(b = Qz + \rho q_{n+1}\)</span>,</li>
+<li>Deduce that the solution <span class="math inline">\(x\)</span> of the least squares problem <span class="math inline">\(\min|Ax - b|\)</span> solves <span class="math inline">\(Rx = z\)</span>, and that <span class="math inline">\(|Ax - b| = \rho\)</span>,</li>
+<li><em>Modified Gram–Schmidt</em> is <code>gram_schmidt</code> with <code>R[i, j] = Q[:, i]' * v</code> in place of <code>R[i, j] = Q[:, i]' * A[:, j]</code> (that is, we remove the component along <span class="math inline">\(q_i\)</span> from the updated vector <span class="math inline">\(v\)</span> rather than from <span class="math inline">\(a_j\)</span>). Write a function <code>modified_gram_schmidt</code>, apply it to <code>[V b]</code> with <span class="math inline">\(V\)</span> and <span class="math inline">\(b\)</span> as in <a href="../lectures/L16.html#exm-l15-gs-unstable" class="quarto-xref">Example&nbsp;<span>16.2</span></a> (<span class="math inline">\(d = 10\)</span>) and solve <span class="math inline">\(Rx = z\)</span> by backwards substitution. Compare the error <span class="math inline">\(|x - c_{\rm exact}|\)</span> with the methods above. What do you notice?</li>
+</ol>
+</div>
+</section>
 </div>
 <div id="exercise-app-root" class="my-4">
 
@@ -7483,8 +7620,8 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
   </script>
 <nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../lectures/L14.html" class="pagination-link" aria-label="Pivoted LU decomposition">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pivoted LU decomposition</span></span>
+      <a href="../lectures/L16.html" class="pagination-link" aria-label="QR factorisations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
