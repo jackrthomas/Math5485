@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Singular value decomposition – Math5485</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lectures/L18.html" rel="next">
+<link href="../lectures/L16.html" rel="prev">
+<link href="../images/pi.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-22a1e29afbd1cde91731f67dab52aa81.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://hypothes.is/embed.js"></script>
+<script>
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    document.body.classList.add('hypothesis-enabled');
+  });
+</script>
+<script>
+
+// Local fallback for CDN files (MathJax, jQuery, require.js, highlight.js, DSEG clock font) when the
+
+// internet is down. Copies live in vendor/ (project `resources`). Runs after the page load, so it does
+
+// nothing when the CDN copies loaded fine.
+
+window.addEventListener('load', function () {
+
+  var s = document.querySelector('script[src*="site_libs/"]');
+
+  if (!s) return;   // not served from the built site
+
+  var base = new URL(s.getAttribute('src').replace(/site_libs\/.*$/, 'vendor/'), location.href).href;
+
+  var load = function (src) { return new Promise(function (ok, no) {
+
+    var e = document.createElement('script'); e.src = base + src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); };
+
+
+
+  if (!(window.MathJax && MathJax.version) && document.querySelector('.math')) {
+
+    load('mathjax/tex-chtml-full.js').catch(function () {});   // typesets the page itself on startup
+
+  }
+
+  var chain = Promise.resolve();
+
+  if (!window.jQuery && document.querySelector('script[src*="jquery"]')) chain = chain.then(function () { return load('jquery.min.js'); });
+
+  if (!window.require && document.querySelector('script[src*="require"]')) chain = chain.then(function () { return load('require.min.js'); });
+
+  if (!window.hljs && document.querySelector('script[src*="highlight.js"]')) {
+
+    chain.then(function () { return load('highlight/highlight.min.js'); })
+
+         .then(function () { return load('highlight/languages/julia.min.js'); })
+
+         .then(function () {
+
+           var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'highlight/styles/github.min.css';
+
+           document.head.appendChild(l); hljs.highlightAll();
+
+         }).catch(function () {});
+
+  }
+
+  if (window.FontFace && document.fonts && !document.fonts.check('700 16px "DSEG7 Classic"')) {
+
+    var f = new FontFace('DSEG7 Classic', 'url(' + base + 'dseg/DSEG7Classic-Bold.woff2)', { weight: '700' });
+
+    f.load().then(function (ff) { document.fonts.add(ff); }).catch(function () {});
+
+  }
+
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L01.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L17.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Math5485</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/jackrthomas/Math5485/issues/new?template=question.md" title="Ask a Question" class="quarto-navigation-tool px-1" aria-label="Ask a Question"><i class="bi bi-question-circle"></i></a>
+    <a href="../#timer" title="Timer" class="quarto-navigation-tool px-1" aria-label="Timer"><i class="bi bi-stopwatch"></i></a>
+    <a href="https://github.com/jackrthomas/Math5485" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome!</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lectures</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">How computers add</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Conditioning &amp; stability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Simple iterations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Relaxation, Newton, secant</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Polynomial interpolation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chebyshev polynomials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Barycentric formula and divided differences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Hermite interpolation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Newton–Cotes quadrature</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simpson’s rule</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Gaussian quadrature</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear systems of equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pivoted LU decomposition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Linear least squares</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L17.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">SVD examples</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise bank</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Assignments</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../assignments/A01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A1: Notebooks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../assignments/A02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A2: Stability &amp; simple iterations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../assignments/A03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A3: Newton, secant &amp; interpolation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../assignments/A04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A4: Integrating differential equations (group project)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../assignments/A05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A5: Poisson’s equation and Gauss quadrature</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendix</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calculus</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Bonus content</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/presentation-topics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentation topics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/trapezoid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The superalgebraic trapezoid rule</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Exams</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/studyguide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Midterm study guide</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Admin</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/schedule.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schedule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/installing-julia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installing Julia &amp; Jupyter</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#previously.." id="toc-previously.." class="nav-link active" data-scroll-target="#previously.."><span class="header-section-number">17.1</span> Previously…..</a></li>
+  <li><a href="#eigenvalue-decomposition" id="toc-eigenvalue-decomposition" class="nav-link" data-scroll-target="#eigenvalue-decomposition"><span class="header-section-number">17.2</span> Eigenvalue decomposition</a></li>
+  <li><a href="#singular-value-decomposition-svd" id="toc-singular-value-decomposition-svd" class="nav-link" data-scroll-target="#singular-value-decomposition-svd"><span class="header-section-number">17.3</span> Singular value decomposition (SVD)</a></li>
+  <li><a href="#next-time." id="toc-next-time." class="nav-link" data-scroll-target="#next-time."><span class="header-section-number">17.4</span> Next time….</a></li>
+  <li><a href="#extra-exercises" id="toc-extra-exercises" class="nav-link" data-scroll-target="#extra-exercises"><span class="header-section-number">17.5</span> Extra exercises</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/jackrthomas/Math5485/blob/main/lectures/L17.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+    <div id="course-announcement-banner" class="announcement-banner" role="region" aria-label="Course updates">
+
+      <span class="banner-label">📢 <strong>Updates</strong></span>
+
+      <div class="banner-ticker">
+
+        <div class="banner-ticker-track">
+
+          <!-- ── Add updates here: one <span> per update with its date as data-date="YYYY-MM-DD".
+
+                 * Order doesn't matter: updates are sorted by date (newest first).
+
+                 * Updates dated in the future are hidden until that day (so you can schedule them).
+
+                 * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
+
+          <span class="banner-item" data-date="2026-12-01">Lecture 16: QR factorisation online</span>
+
+          <span class="banner-item" data-date="2026-11-29">Lecture 15: Linear least squares online</span>
+
+          <span class="banner-item" data-date="2026-11-24">Assignment 5 online</span>
+
+          <span class="banner-item" data-date="2026-11-23">Lecture 14 (Pivoted LU decomposition) online</span>
+
+          <span class="banner-item" data-date="2026-11-11">Lecture 13 (Linear systems of equations) online</span>
+
+          <span class="banner-item" data-date="2026-11-09">Lecture 12 (Gaussian quadrature) online</span>
+
+          <span class="banner-item" data-date="2026-11-01">A4 online</span>
+
+          <span class="banner-item" data-date="2026-10-23">Typos in L1-11 fixed, Quiz 3 in the exercise bank, solutions published, study guide available</span>
+
+          <span class="banner-item" data-date="2026-10-18">Lecture 10/11: Newton-Cotes quadrature</span>
+
+          <span class="banner-item" data-date="2026-10-13">Lecture 9: Hermite interpolation available</span>
+
+          <span class="banner-item" data-date="2026-10-04">Assignment 3 available</span>
+
+          <span class="banner-item" data-date="2026-10-06">Lecture 8 online</span>
+
+          <span class="banner-item" data-date="2026-10-04">Lecture 7 online</span>
+
+          <span class="banner-item" data-date="2026-10-04">Schedule now available in "Admin"</span>
+
+          <span class="banner-item" data-date="2026-09-29">Problem class exercises now online</span>
+
+          <span class="banner-item" data-date="2026-09-27">Lecture 6 online</span>
+
+          <span class="banner-item" data-date="2026-09-24">Quiz 1 solutions online</span>
+
+          <span class="banner-item" data-date="2026-09-24">Lectures 2-3 exercises have solutions!</span>
+
+          <span class="banner-item" data-date="2026-09-23">Lecture 1 exercises have solutions!</span>
+
+        </div>
+
+      </div>
+
+      <button class="banner-more-btn" type="button" aria-expanded="false" aria-controls="banner-all-updates" hidden="">All updates</button>
+
+      <button class="banner-close-btn" onclick="closeBanner()" aria-label="Close updates">×</button>
+
+      <div id="banner-all-updates" class="banner-all" hidden="">
+
+        <div class="banner-all-title">All updates</div>
+
+        <ul class="banner-all-list"></ul>
+
+      </div>
+
+    </div>
+
+    <style>
+
+      .announcement-banner {
+
+        background-color: #007bff;
+
+        color: white;
+
+        padding: 8px 12px;
+
+        position: relative;
+
+        font-size: 0.95rem;
+
+        z-index: 1000;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin-bottom: 0.75rem;   /* space between the banner and the page below */
+
+      }
+
+      .banner-label {
+
+        flex-shrink: 0;
+
+        white-space: nowrap;
+
+      }
+
+      /* scrolling area: fades out at both ends */
+
+      .banner-ticker {
+
+        flex-grow: 1;
+
+        overflow: hidden;
+
+        white-space: nowrap;
+
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+
+                mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+
+      }
+
+      .banner-ticker-track {
+
+        display: inline-flex;
+
+        white-space: nowrap;
+
+        will-change: transform;
+
+      }
+
+      .banner-ticker.scrolling .banner-ticker-track {
+
+        animation: banner-scroll var(--banner-duration, 30s) linear infinite;
+
+      }
+
+      /* pause while the mouse is over the text, so it can be read */
+
+      .banner-ticker:hover .banner-ticker-track {
+
+        animation-play-state: paused;
+
+      }
+
+      .banner-item {
+
+        padding: 0 1.5rem;
+
+      }
+
+      .banner-date {
+
+        display: inline-block;
+
+        font-size: 0.8em;
+
+        font-weight: 600;
+
+        background: rgba(255, 255, 255, 0.2);
+
+        border-radius: 4px;
+
+        padding: 0 6px;
+
+        margin-right: 6px;
+
+      }
+
+      .banner-item::before {
+
+        content: "•";
+
+        margin-right: 1.5rem;
+
+        opacity: 0.7;
+
+      }
+
+      @keyframes banner-scroll {
+
+        from { transform: translateX(0); }
+
+        to   { transform: translateX(-50%); }   /* the track holds two identical halves */
+
+      }
+
+      /* visitors who prefer reduced motion: no scrolling, show the updates as a static list */
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .banner-ticker { -webkit-mask-image: none; mask-image: none; white-space: normal; }
+
+        .banner-ticker-track { display: flex; flex-wrap: wrap; animation: none !important; }
+
+      }
+
+      /* "All updates" button and drop-down list */
+
+      .banner-more-btn {
+
+        flex-shrink: 0;
+
+        background: rgba(255, 255, 255, 0.15);
+
+        border: 1px solid rgba(255, 255, 255, 0.6);
+
+        color: white;
+
+        border-radius: 999px;
+
+        font-size: 0.8rem;
+
+        padding: 2px 10px;
+
+        cursor: pointer;
+
+        white-space: nowrap;
+
+      }
+
+      .banner-more-btn:hover,
+
+      .banner-more-btn[aria-expanded="true"] {
+
+        background: white;
+
+        color: #007bff;
+
+      }
+
+      .banner-all {
+
+        position: absolute;
+
+        top: 100%;
+
+        right: 12px;
+
+        margin-top: 6px;
+
+        width: min(420px, calc(100vw - 24px));
+
+        max-height: 60vh;
+
+        overflow-y: auto;
+
+        background: white;
+
+        color: #212529;
+
+        border: 1px solid #dee2e6;
+
+        border-radius: 8px;
+
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+        padding: 10px 14px;
+
+        text-align: left;
+
+        z-index: 1001;
+
+      }
+
+      .banner-all[hidden] { display: none; }
+
+      .banner-all-title {
+
+        font-weight: 600;
+
+        margin-bottom: 6px;
+
+      }
+
+      .banner-all-list {
+
+        list-style: none;
+
+        margin: 0;
+
+        padding: 0;
+
+      }
+
+      .banner-all-list li {
+
+        padding: 5px 0;
+
+        border-top: 1px solid #f1f3f5;
+
+      }
+
+      .banner-all-list li:first-child { border-top: none; }
+
+      .banner-all-list li.banner-all-date {
+
+        font-size: 0.78rem;
+
+        font-weight: 600;
+
+        color: #6c757d;
+
+        border-top: none;
+
+        padding: 8px 0 2px;
+
+      }
+
+      .banner-all-list li.banner-all-date:first-child { padding-top: 0; }
+
+      .banner-close-btn {
+
+        flex-shrink: 0;
+
+        background: none;
+
+        border: none;
+
+        color: white;
+
+        font-size: 1.4rem;
+
+        cursor: pointer;
+
+        line-height: 1;
+
+        padding: 0 8px;
+
+        opacity: 0.8;
+
+      }
+
+      .banner-close-btn:hover {
+
+        opacity: 1;
+
+      }
+
+    </style>
+
+    <script>
+
+      // Hide immediately if already dismissed in this browser session
+
+      if (sessionStorage.getItem('hideCourseBanner') === 'true') {
+
+        document.write('<style>#course-announcement-banner { display: none !important; }</style>');
+
+      }
+
+
+
+      function closeBanner() {
+
+        var banner = document.getElementById('course-announcement-banner');
+
+        if (banner) {
+
+          banner.style.display = 'none';
+
+        }
+
+        // Remember that the user closed it during this browser session
+
+        sessionStorage.setItem('hideCourseBanner', 'true');
+
+      }
+
+
+
+      // Scrolling ticker: repeat the updates until they fill the banner, then duplicate
+
+      // the whole set so the animation (which moves the track by half its width) loops seamlessly.
+
+      (function () {
+
+        var SPEED = 60;          // pixels per second
+
+        var MAX_SCROLLING = 3;   // how many of the newest updates scroll; the rest are under "All updates"
+
+
+
+        // Dates: "YYYY-MM-DD" → local date (no timezone shift); shown as Today / Yesterday / "Wed, Sep 23"
+
+        function parseDate(str) {
+
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((str || '').trim());
+
+          return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+
+        }
+
+        function dateLabel(d) {
+
+          var today = new Date(); today.setHours(0, 0, 0, 0);
+
+          var days = Math.round((today - d) / 86400000);
+
+          if (days === 0) return 'Today';
+
+          if (days === 1) return 'Yesterday';
+
+          var opts = { weekday: 'short', month: 'short', day: 'numeric' };
+
+          if (d.getFullYear() !== today.getFullYear()) opts.year = 'numeric';
+
+          return d.toLocaleDateString('en-US', opts);
+
+        }
+
+
+
+        // Sort the updates by date, hide future ones, keep the newest few in the ticker
+
+        // (with a date label) and list all of them, grouped by date, under "All updates".
+
+        function setupUpdates(track) {
+
+          var banner = document.getElementById('course-announcement-banner');
+
+          var btn = banner.querySelector('.banner-more-btn');
+
+          var panel = banner.querySelector('.banner-all');
+
+          var list = panel.querySelector('.banner-all-list');
+
+          var today = new Date(); today.setHours(0, 0, 0, 0);
+
+
+
+          var updates = Array.prototype.slice.call(track.querySelectorAll('.banner-item')).map(function (el, i) {
+
+            return { html: el.innerHTML, date: parseDate(el.getAttribute('data-date')), order: i };
+
+          }).filter(function (u) {
+
+            return !u.date || u.date <= today;                       // scheduled updates stay hidden
+
+          }).sort(function (a, b) {
+
+            if (a.date && b.date && +a.date !== +b.date) return b.date - a.date;   // newest first
+
+            if (!a.date !== !b.date) return a.date ? -1 : 1;                       // undated last
+
+            return a.order - b.order;                                              // same day: file order
+
+          });
+
+
+
+          // ticker: the newest MAX_SCROLLING updates, each with its date
+
+          track.innerHTML = '';
+
+          updates.slice(0, MAX_SCROLLING).forEach(function (u) {
+
+            var span = document.createElement('span');
+
+            span.className = 'banner-item';
+
+            span.innerHTML = (u.date ? '<span class="banner-date">' + dateLabel(u.date) + '</span>' : '') + u.html;
+
+            track.appendChild(span);
+
+          });
+
+          if (updates.length === 0) { banner.style.display = 'none'; return; }
+
+
+
+          // drop-down: everything, grouped by date
+
+          var lastLabel = null;
+
+          updates.forEach(function (u) {
+
+            var label = u.date ? dateLabel(u.date) : 'Other';
+
+            if (label !== lastLabel) {
+
+              var h = document.createElement('li');
+
+              h.className = 'banner-all-date';
+
+              h.textContent = label;
+
+              list.appendChild(h);
+
+              lastLabel = label;
+
+            }
+
+            var li = document.createElement('li');
+
+            li.innerHTML = u.html;
+
+            list.appendChild(li);
+
+          });
+
+          if (updates.length <= MAX_SCROLLING) return;   // everything already scrolls: no button needed
+
+
+
+          btn.textContent = 'All updates (' + updates.length + ')';
+
+          btn.hidden = false;
+
+
+
+          function setOpen(open) {
+
+            panel.hidden = !open;
+
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+          }
+
+          btn.addEventListener('click', function (e) {
+
+            e.stopPropagation();
+
+            setOpen(panel.hidden);
+
+          });
+
+          panel.addEventListener('click', function (e) { e.stopPropagation(); });
+
+          document.addEventListener('click', function () { setOpen(false); });
+
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
+        }
+
+
+
+        function startTicker() {
+
+          var ticker = document.querySelector('#course-announcement-banner .banner-ticker');
+
+          if (!ticker) return;
+
+          var track = ticker.querySelector('.banner-ticker-track');
+
+          setupUpdates(track);
+
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+
+
+          var items = Array.prototype.slice.call(track.querySelectorAll('.banner-item'));
+
+          if (items.length === 0) return;
+
+
+
+          // one "half": the updates repeated until they are at least as wide as the banner
+
+          var guard = 0;
+
+          while (track.scrollWidth < ticker.clientWidth && guard++ < 50) {
+
+            items.forEach(function (item) {
+
+              var copy = item.cloneNode(true);
+
+              copy.setAttribute('aria-hidden', 'true');
+
+              track.appendChild(copy);
+
+            });
+
+          }
+
+          // second half: an exact copy of the first
+
+          Array.prototype.slice.call(track.children).forEach(function (el) {
+
+            var copy = el.cloneNode(true);
+
+            copy.setAttribute('aria-hidden', 'true');
+
+            track.appendChild(copy);
+
+          });
+
+
+
+          var halfWidth = track.scrollWidth / 2;
+
+          ticker.style.setProperty('--banner-duration', (halfWidth / SPEED) + 's');
+
+          ticker.classList.add('scrolling');
+
+        }
+
+
+
+        if (document.readyState === 'complete') startTicker();
+
+        else window.addEventListener('load', startTicker);
+
+      })();
+
+    </script>
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L01.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L17.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
+<p class="subtitle lead">Lecture 17: Chapter 5: Numerical Linear Algebra</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-warning callout-titled" style="margin-bottom: 0.25rem; margin-top: 0.0rem;">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>These lecture notes are mainly a record of what we discussed in class. They should not be used as a replacement for attending lectures or reading books. Please let me know if you find any errors or have any questions about the material.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" style="margin-top: 0.25rem; margin-bottom: 0.25rem;">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hypothesis
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>You can use the Hypothesis commenting system available on the right side panel (you can login with your U/Google account). This allows you annotate the notes (private) and leave comments or reply to other people’s comments (public).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" style="margin-top: 0.25rem;">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>I encourage you to download the lecture notes and play around with the Julia code.</p>
+</div>
+</div>
+</div>
+<div class="custom-lecture-buttons my-3 d-flex gap-2">
+<p><a href="#" class="btn-download-ipynb btn btn-outline-primary btn-sm" target="_blank"> <i class="bi bi-journal-code"></i> Download (.ipynb) </a> <a href="#" class="btn-ask-question btn btn-outline-secondary btn-sm" target="_blank"> <i class="bi bi-question-circle"></i> Ask a Question </a> <a href="https://chimein.cla.umn.edu/join/330276" class="btn btn-outline-success btn-sm" target="_blank" rel="noopener noreferrer"> <i class="bi bi-asterisk me-1" aria-hidden="true"></i> ChimeIn <span class="visually-hidden">(opens in a new tab)</span> </a></p>
+</div>
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'});" class="btn btn-dark btn-sm rounded-circle shadow position-fixed bottom-0 end-0 m-4 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; z-index: 1050;" title="Go to Top">
+<i class="bi bi-arrow-up fs-5"></i>
+</button>
+<script>
+(function() {
+  // Extract notebook file name from current page
+  var path = window.location.pathname.replace(/\/$/, "");
+  var page = path.split("/").pop().replace(/\.html$/, "") || "L01";
+  
+  // 1. Set Raw Notebook Download URL
+  var rawNotebookUrl = "https://raw.githubusercontent.com/jackrthomas/Math5485/main/lectures/" + page + ".ipynb";
+  var downloadBtn = document.querySelector(".btn-download-ipynb");
+  if (downloadBtn) {
+    downloadBtn.setAttribute("href", rawNotebookUrl);
+  }
+
+  // 2. Set Ask a Question URL with current page title & URL pre-filled
+  var pageTitle = encodeURIComponent("[Question] " + (document.title || page));
+  var currentUrl = encodeURIComponent(window.location.href);
+  var issueBody = encodeURIComponent("**Reference Page:** " + decodeURIComponent(currentUrl) + "\n\n**Question/comment:**\n[Your question/query/suggestion/comment here]");
+  
+  var issueUrl = "https://github.com/jackrthomas/Math5485/issues/new?template=question.md&title=" + pageTitle + "&body=" + issueBody;
+  
+  var questionBtn = document.querySelector(".btn-ask-question");
+  if (questionBtn) {
+    questionBtn.setAttribute("href", issueUrl);
+  }
+})();
+</script>
+<section id="previously.." class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="previously.."><span class="header-section-number">17.1</span> Previously…..</h2>
+<p><em>Least squares</em>: If <span class="math inline">\(x\)</span> solves the normal equations <span class="math inline">\(A^\top A x = A^\top b\)</span>, then <span class="math inline">\(x\)</span> is a least squares minimiser <span class="math inline">\(\min |Ax - b|^2\)</span>. Solving the normal equations directly can be unstable (<span class="math inline">\(\kappa(A^\top A)=\kappa(A)^2\)</span>). Instead, we can solve the normal equations by finding the QR factorisation and solving <span class="math inline">\(Rx = Q^\top b\)</span>. Gram–Schmidt is the first way we looked at to find such a decomposition.</p>
+<p><em>Gram–Schmidt:</em> For <span class="math inline">\(A = \begin{pmatrix} a_1 | \cdots | a_n \end{pmatrix}\)</span> with linearly independent columns, - set <span class="math inline">\(R_{ij} := q_i \cdot a_j\)</span> (<span class="math inline">\(i &lt; j\)</span>), - define <span class="math inline">\(v_j := a_j - \sum_{k&lt;j} R_{kj} q_k\)</span> (i.e.&nbsp;remove from <span class="math inline">\(a_j\)</span> its components along <span class="math inline">\(q_1, \dots, q_{j-1}\)</span>), - set <span class="math inline">\(R_{jj} := |v_j|\)</span> and <span class="math inline">\(q_j := v_j / R_{jj}\)</span>.</p>
+<p>This gives the (reduced) QR factorisation <span class="math inline">\(A = QR\)</span> with <span class="math inline">\(Q^\top Q = I\)</span> and <span class="math inline">\(R\)</span> upper triangular with positive diagonal (<a href="L16.html#thm-QR" class="quarto-xref">Theorem&nbsp;<span>16.1</span></a>).</p>
+<p><em>Example:</em> For example, for <span class="math inline">\(A = \Big(\begin{smallmatrix} 1 &amp; 1 \\ 1 &amp; 0 \\ 0 &amp; 1 \end{smallmatrix}\Big) \in \mathbb R^{3\times 2}\)</span>, we have <span class="math display">\[
+\begin{align}
+    v_1 = a_1 = \begin{pmatrix}1 \\ 1 \\ 0\end{pmatrix}&amp;:
+    %
+    \quad R_{11} = \sqrt{2}, \quad q_1 = \frac{v_1}{\sqrt2}, \nonumber\\
+    %
+    &amp;\qquad R_{12} = q_1 \cdot a_2 = \frac{1}{\sqrt2}, \nonumber\\
+    %
+    v_2 = a_2 - R_{12} q_1 = \begin{pmatrix}1/2 \\ -1/2 \\ 1\end{pmatrix} &amp;:
+    %
+    \quad R_{22} = \sqrt{\frac32}, \quad q_2 = \sqrt{\frac23} v_2.  
+\end{align}
+\]</span> Thus, we have <span class="math inline">\(Q = \frac{1}{\sqrt6}\Big(\begin{smallmatrix}
+        \sqrt3 &amp; 1 \\
+        \sqrt3 &amp; -1 \\
+        0        &amp; 2
+    \end{smallmatrix}\Big)\)</span> and <span class="math inline">\(R = \frac{1}{\sqrt2} \Big(\begin{smallmatrix}
+        2 &amp; 1 \\
+        0 &amp; \sqrt3
+    \end{smallmatrix}\Big)\)</span>.</p>
+<p><em>Householder reflections:</em> We saw that Gram-Schmidt becomes unstable when the columns of <span class="math inline">\(A\)</span> are approximately linearly dependent. The built-in <code>qr</code> function instead uses Householder reflections. For <span class="math inline">\(|v|=1\)</span>, the map <span class="math inline">\(P_v = I - 2vv^\top\)</span> is symmetric and orthogonal. Choosing <span class="math inline">\(v := \frac{a - z}{|a-z|}\)</span>, we have <span class="math inline">\(P_v : a \mapsto z\)</span>. We choose <span class="math inline">\(z = -\mathrm{sign}(a_1)|a|e_1\)</span> (the sign avoids cancellation). Applying these reflections to each column in turn gives <span class="math inline">\(P_n \cdots P_1 A = R\)</span> and thus <span class="math inline">\(A = QR\)</span> with <span class="math inline">\(Q^\top = P_n \cdots P_1\)</span>. This is stable (orthogonal matrices do not amplify errors: <span class="math inline">\(\kappa(Q) = 1\)</span>) and it is what Julia’s <code>qr</code> does,</p>
+<p><em>The QR algorithm:</em> we then briefly saw that QR factorisation can be used to compute eigenvalues. If <span class="math inline">\(A_k = Q_kR_k\)</span>, then <span class="math inline">\(A_{k+1} := R_kQ_k = Q_k^\top A_k Q_k\)</span> has the same eigenvalues and, under some conditions on <span class="math inline">\(A_0 := A\)</span>, it turns out that <span class="math inline">\((A_k)\)</span> converges to a diagonal matrix of eigenvalues.</p>
+</section>
+<section id="eigenvalue-decomposition" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="eigenvalue-decomposition"><span class="header-section-number">17.2</span> Eigenvalue decomposition</h2>
+<p>You have probably seen the following in a linear algebra course. Recall that <span class="math inline">\((\lambda, v)\)</span> is an eigenpair of <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> if <span class="math inline">\(Av = \lambda v\)</span> and <span class="math inline">\(v\not=0\)</span>.</p>
+<p>Suppose that <span class="math inline">\(A\)</span> has <span class="math inline">\(n\)</span> linearly independent eigenvectors <span class="math inline">\(v_1, \dots, v_n\)</span> with eigenvalues <span class="math inline">\(\lambda_1, \dots, \lambda_n\)</span>, and let <span class="math inline">\(S := \begin{pmatrix} v_1 | \cdots | v_n \end{pmatrix}\)</span> and <span class="math inline">\(\Lambda := \mathrm{diag}(\lambda_1, \dots, \lambda_n)\)</span>. Then <span class="math inline">\(AS = S\Lambda\)</span> and since the columns of <span class="math inline">\(S\)</span> are linearly independent, <span class="math inline">\(S\)</span> is invertible and <span id="eq-eig"><span class="math display">\[
+\begin{align}
+    A = S \Lambda S^{-1}.
+\end{align}
+\tag{17.1}\]</span></span> This is an <em>eigenvalue decomposition</em> (or <em>diagonalisation</em>) of <span class="math inline">\(A\)</span>. On writing <span class="math inline">\(x = \sum_i \alpha_i v_i\)</span> in the basis of eigenvectors, then <span class="math inline">\(A\)</span> simply stretches the <span class="math inline">\(i\)</span>-th coordinate by <span class="math inline">\(\lambda_i\)</span>: <span class="math display">\[
+\begin{align}\nonumber
+    Ax = \sum_{i=1}^n \lambda_i \alpha_i v_i.
+\end{align}
+\]</span> and thus <span class="math inline">\(A^k = S\Lambda^k S^{-1}\)</span> is easy to compute.</p>
+<p>When <span class="math inline">\(A\)</span> is symmetric, we then we can choose <span class="math inline">\(S\)</span> to be orthogonal:</p>
+<div id="thm-l16-spectral" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17.1 (Spectral theorem)</strong></span> If <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> is symmetric (<span class="math inline">\(A^\top = A\)</span>), then there exist an orthogonal <span class="math inline">\(P \in \mathbb R^{n\times n}\)</span> (<span class="math inline">\(P^{-1} = P^\top\)</span>) and a real diagonal <span class="math inline">\(\Lambda\)</span> such that <span class="math display">\[
+\begin{align}\nonumber
+    A = P \Lambda P^\top
+\end{align}
+\]</span> where the <span class="math inline">\(i\)</span>-th column of <span class="math inline">\(P\)</span> is an eigenvector of <span class="math inline">\(A\)</span> with eigenvalue <span class="math inline">\(\lambda_i = \Lambda_{ii}\)</span>.</p>
+</div>
+<p>One can show that, for symmetric <span class="math inline">\(A\)</span>, we have <span class="math inline">\(\|A\| = \max_i |\lambda_i|\)</span> and <span class="math inline">\(\kappa(A) = \frac{\max_i|\lambda_i|}{\min_i |\lambda_i|}\)</span> (<a href="L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, <a href="L14.html#exr-l13-cond-properties" class="quarto-xref">Exercise&nbsp;<span>14.7</span></a>).</p>
+<p>The results are true for <em>normal</em> matrices (<span class="math inline">\(A^\top A = AA^\top\)</span>) if we allow <span class="math inline">\(\Lambda\)</span> and <span class="math inline">\(P\)</span> to be complex, with <span class="math inline">\(P\)</span> unitary (<span class="math inline">\(P^{-1} = P^*\)</span>, where <span class="math inline">\(P^*\)</span> is the conjugate transpose).</p>
+<p>However,</p>
+<ul>
+<li>Not every square matrix has an eigenvalue decomposition: <span class="math inline">\(A = \big(\begin{smallmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{smallmatrix}\big)\)</span> has only the eigenvalue <span class="math inline">\(0\)</span> with eigenspace <span class="math inline">\(\mathrm{span}\{e_1\}\)</span> (there are not two linearly independent eigenvectors; see <a href="#exr-l16-eig-defective" class="quarto-xref">Exercise&nbsp;<span>17.1</span></a>). In this case, the best you can hope for is the <em>Jordan normal form</em>; we will not discuss this here.</li>
+<li>For non-symmetric <span class="math inline">\(A\)</span>, the eigenvectors need not be orthogonal: <span class="math inline">\(S\)</span> can be ill-conditioned, and the eigenvalues need not say much about the size of <span class="math inline">\(A\)</span>. For example, <span class="math inline">\(\big(\begin{smallmatrix} 1 &amp; 100 \\ 0 &amp; 2 \end{smallmatrix}\big)\)</span> has eigenvalues <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span> but its norm is <span class="math inline">\(\geq |Ae_2| &gt; 100\)</span>. If you want to choose <span class="math inline">\(S\)</span> to be orthogonal, the best you can hope for is the <em>Schur form</em>; we will not discuss this here.</li>
+<li>If only makes sense for square matrices.</li>
+</ul>
+<div id="exr-l16-eig-defective" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.1</strong></span> &nbsp;</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(A = \big(\begin{smallmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{smallmatrix}\big)\)</span> does not have an eigenvalue decomposition,</li>
+<li>Let <span class="math inline">\(\epsilon &gt; 0\)</span>. Find an eigenvalue decomposition <span class="math inline">\(A_\epsilon = S\Lambda S^{-1}\)</span> of <span class="math inline">\(A_\epsilon = \big(\begin{smallmatrix} 0 &amp; 1 \\ 0 &amp; \epsilon \end{smallmatrix}\big)\)</span>. What happens to <span class="math inline">\(\kappa(S)\)</span> as <span class="math inline">\(\epsilon \to 0\)</span>?</li>
+</ol>
+</div>
+</section>
+<section id="singular-value-decomposition-svd" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="singular-value-decomposition-svd"><span class="header-section-number">17.3</span> Singular value decomposition (SVD)</h2>
+<p>For <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span>, instead of looking for a single basis, we look for two orthonormal bases: <span class="math inline">\(v_1, \dots, v_n\)</span> of <span class="math inline">\(\mathbb R^n\)</span> (input space) and <span class="math inline">\(u_1, \dots, u_m\)</span> of <span class="math inline">\(\mathbb R^m\)</span> (output space) such that <span id="eq-svd-columns"><span class="math display">\[
+\begin{align}
+    A v_j &amp;= \sigma_j u_j \quad \text{and} \quad \sigma_j \geq 0
+\end{align}
+\tag{17.2}\]</span></span> for <span class="math inline">\(j = 1, \dots, \min\{m,n\}\)</span>. If <span class="math inline">\(n &gt; m\)</span>, we set <span class="math inline">\(Av_j = 0\)</span> for all <span class="math inline">\(j &gt; m\)</span>.</p>
+<p>Then, if <span class="math inline">\(x = \sum_j \alpha_j v_j\)</span>, then we have <span class="math display">\[
+\begin{align}
+    Ax = \sum_j \sigma_j \alpha_j u_j
+\end{align}
+\]</span> as in (<a href="#eq-eig" class="quarto-xref"><span>17.1</span></a>); <span class="math inline">\(A\)</span> stretches the coordinates. Geometrically, <span class="math inline">\(A\)</span> maps the unit sphere <span class="math inline">\(\{x : |x| = 1\}\)</span> to an ellipsoid with semi-axes <span class="math inline">\(\sigma_j u_j\)</span> (<a href="#fig-svd-ellipse" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>).</p>
+<div id="cell-fig-svd-ellipse" class="cell" data-execution_count="2">
+<div id="fig-svd-ellipse" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-svd-ellipse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="data:image/png;base64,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" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-svd-ellipse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &amp; 1 \\ -0.5 &amp; 1.5 \end{pmatrix}\)</span> maps the unit circle (left) to an ellipse (right). The orthonormal vectors <span class="math inline">\(v_1, v_2\)</span> are mapped to the semi-axes <span class="math inline">\(Av_j = \sigma_j u_j\)</span> of the ellipse, where <span class="math inline">\(u_1, u_2\)</span> are orthonormal.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>In matrix form, with <span class="math inline">\(U := \begin{pmatrix} u_1 | \cdots | u_m \end{pmatrix}\)</span>, <span class="math inline">\(V := \begin{pmatrix} v_1 | \cdots | v_n \end{pmatrix}\)</span> and <span class="math inline">\(\Sigma \in \mathbb R^{m\times n}\)</span> the diagonal matrix with <span class="math inline">\(\Sigma_{jj} = \sigma_j\)</span> (and all other entries <span class="math inline">\(0\)</span>), (<a href="#eq-svd-columns" class="quarto-xref"><span>17.2</span></a>) reads <span class="math inline">\(AV = U\Sigma\)</span> and, since <span class="math inline">\(V\)</span> is orthogonal (<span class="math inline">\(V^{-1} = V^\top\)</span>), we have <span class="math inline">\(A = U\Sigma V^\top\)</span>.</p>
+<p><em>What are <span class="math inline">\(U\)</span>, <span class="math inline">\(\Sigma\)</span>, and <span class="math inline">\(V\)</span>?</em> If <span class="math inline">\(A = U\Sigma V^\top\)</span>, then <span class="math display">\[
+\begin{align}
+    A^\top A &amp;= V \Sigma^\top U^\top U \Sigma V^\top
+    %
+    \nonumber\\&amp;
+    %
+    = V (\Sigma^\top \Sigma) V^\top
+\end{align}
+\]</span> with <span class="math inline">\(\Sigma^\top\Sigma = \mathrm{diag}(\sigma_1^2, \sigma_2^2, \dots) \in \mathbb R^{n\times n}\)</span>. This is an eigenvalue decomposition of the symmetric matrix <span class="math inline">\(A^\top A\)</span>. Therefore, by <a href="#thm-l16-spectral" class="quarto-xref">Theorem&nbsp;<span>17.1</span></a>, the <span class="math inline">\(V\)</span> should be orthonormal eigenvectors of <span class="math inline">\(A^\top A\)</span> with eigenvalues <span class="math inline">\((\sigma_j^2)\)</span>. Moreover, (<a href="#eq-svd-columns" class="quarto-xref"><span>17.2</span></a>) says <span class="math inline">\(u_j = Av_j/\sigma_j\)</span> (when <span class="math inline">\(\sigma_j &gt; 0\)</span>).</p>
+<div id="def-l16-svd" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17.1 (Singular value decomposition)</strong></span> Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span>. A <em>singular value decomposition</em> (SVD) of <span class="math inline">\(A\)</span> is a factorisation <span class="math inline">\(A = U \Sigma V^\top\)</span> where <span class="math inline">\(U \in \mathbb R^{m\times m}\)</span> and <span class="math inline">\(V \in \mathbb R^{n\times n}\)</span> are orthogonal and <span class="math inline">\(\Sigma \in \mathbb R^{m\times n}\)</span> is diagonal (<span class="math inline">\(\Sigma_{ij} = 0\)</span> for <span class="math inline">\(i \not= j\)</span>) with diagonal entries <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_{\min\{m, n\}} \geq 0\)</span>. The <span class="math inline">\(\sigma_j\)</span> are the <em>singular values</em> of <span class="math inline">\(A\)</span>, and the columns <span class="math inline">\(u_j\)</span> of <span class="math inline">\(U\)</span> and <span class="math inline">\(v_j\)</span> of <span class="math inline">\(V\)</span> are the <em>left</em> and <em>right singular vectors</em>.</p>
+</div>
+<div id="thm-l16-svd-exists" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17.2</strong></span> Every <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> has a singular value decomposition.</p>
+</div>
+<p>Let <span class="math inline">\(r \leq \min\{m, n\}\)</span> be the number of nonzero <span class="math inline">\(\sigma_j\)</span>. The <em>reduced SVD of <span class="math inline">\(A\)</span></em> is <span class="math inline">\(A = \tilde U \tilde\Sigma \tilde V^\top\)</span> where <span class="math inline">\(\tilde U \in \mathbb R^{m\times r}\)</span>, <span class="math inline">\(\tilde\Sigma\in \mathbb R^{r \times r}\)</span>, <span class="math inline">\(\tilde V\in\mathbb R^{n\times r}\)</span> and <span class="math inline">\(\tilde U\)</span> and <span class="math inline">\(\tilde V\)</span> have orthonormal columns and <span class="math inline">\(\tilde\Sigma\)</span> is the diagonal matrix with <span class="math inline">\(\tilde\Sigma_{jj} = \sigma_j\)</span> for <span class="math inline">\(1 \leq j \leq r\)</span>.</p>
+<p>Julia’s <code>svd</code> returns <code>F = svd(A)</code> with <code>F.U</code>, <code>F.S</code> (the vector of singular values) and <code>F.V</code>.</p>
+<div id="b17eb103" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [<span class="fl">1</span> <span class="fl">0</span> ; </span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>     <span class="fl">1</span> <span class="fl">0</span> ; </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>     <span class="fl">0</span> <span class="fl">1</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>U, σ, V <span class="op">=</span> <span class="fu">svd</span>(A)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Σ <span class="op">=</span> <span class="fu">diagm</span>( σ )</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>( Σ )</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># A can be written as a singular value decomposition</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>( U <span class="op">*</span> Σ <span class="op">*</span> V<span class="op">'</span> )</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># U orthogonal</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>( U<span class="op">'</span>U )</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># V orthogonal</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>( V<span class="op">'</span>V )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<pre><code>2×2 Matrix{Float64}:
+ 1.41421  0.0
+ 0.0      1.0</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>3×2 Matrix{Float64}:
+ 1.0  0.0
+ 1.0  0.0
+ 0.0  1.0</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>2×2 Matrix{Float64}:
+ 1.0  0.0
+ 0.0  1.0</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>2×2 Matrix{Float64}:
+ 1.0  0.0
+ 0.0  1.0</code></pre>
+</div>
+</div>
+<div id="exr-l16-svd-column" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.2</strong></span> Find the SVD of <span class="math inline">\(A = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\)</span>.</p>
+</div>
+<div id="thm-svd-ATA" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17.3</strong></span> The eigenvalues of <span class="math inline">\(A^\topA\)</span> are real, <span class="math inline">\(\geq 0\)</span>, and the largest <span class="math inline">\(\min\{m,n\}\)</span> of them are squares of the singular values of <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Notice that if <span class="math inline">\(A = U \Sigma V^T\)</span>, then</p>
+<p><span class="math display">\[
+\begin{align}
+    A^T A &amp;= ( U \Sigma V^T )^T ( U \Sigma V^T ) \nonumber\\
+    %
+    &amp;= V \Sigma^T U^T U \Sigma V^T  \nonumber\\
+    %
+    &amp;= V \Sigma^T \Sigma V^T \nonumber
+\end{align}
+\]</span></p>
+<p>and so (since <span class="math inline">\(V\)</span> is orthogonal and <span class="math inline">\(\Sigma^T\Sigma \in \mathbb R^{n\times n}\)</span> is diagonal) the eigenvalues of <span class="math inline">\(A^TA\)</span> are the diagonal entries of <span class="math inline">\(\Sigma^T\Sigma\)</span>. These are <span class="math inline">\(\sigma_1^2, \dots, \sigma_{\min\{m,n\}}^2\)</span> (followed by <span class="math inline">\(n - \min\{m,n\}\)</span> zeros if <span class="math inline">\(n &gt; m\)</span>), which are real and <span class="math inline">\(\geq 0\)</span>.</p>
+</div>
+<div id="e89f3be5" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>.( <span class="fu">eigen</span>( A<span class="op">'</span>A ).values )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<pre><code>2-element Vector{Float64}:
+ 1.0
+ 1.4142135623730951</code></pre>
+</div>
+</div>
+<p>So we <em>could</em> compute the singular values numerically as the square roots of the eigenvalues of <span class="math inline">\(A^\top A\)</span>. However, in practice, this is avoided for the same reason why we don’t compute the least squares solution by solving the normal equations directly (the condition number is squared). Instead, in <code>svd</code> Julia applies a variant of the QR algorithm to <span class="math inline">\(A\)</span> directly. We will not go into the details of this but we demonstrate the problem in this simple example:</p>
+<div id="exm-l17-conditioning" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17.1</strong></span> We build <span class="math inline">\(A = U\,\mathrm{diag}(\sigma_1, \dots, \sigma_{12})\,V^\top \in \mathbb R^{20\times 12}\)</span> with random orthonormal <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span> and known singular values <span class="math inline">\(\sigma_j = 10^{1-j}\)</span>. Here, <span class="math inline">\(\kappa(A) = 10^{11}\)</span> and we compare the built-in method <code>svdvals(A)</code> with solving the the square roots of the eigenvalues of <span class="math inline">\(A^\top A\)</span>:</p>
+<div id="l17-pub-02" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">12</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>σ <span class="op">=</span> <span class="fl">10.0</span> <span class="op">.^</span> (<span class="fl">0</span><span class="op">:-</span><span class="fl">1</span><span class="op">:</span><span class="fl">1</span><span class="op">-</span>n)          <span class="co"># exact singular values 1, 0.1, ..., 1e-11</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> <span class="fu">Matrix</span>(<span class="fu">qr</span>(<span class="fu">randn</span>(<span class="fl">20</span>, n)).Q)  <span class="co"># random 20 × 12 with orthonormal columns</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> <span class="fu">Matrix</span>(<span class="fu">qr</span>(<span class="fu">randn</span>(n, n)).Q)   <span class="co"># random 12 × 12 orthogonal</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> U <span class="op">*</span> <span class="fu">Diagonal</span>(σ) <span class="op">*</span> V<span class="op">'</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>σ_svd <span class="op">=</span> <span class="fu">svdvals</span>(A)              <span class="co"># computed singular values via svdvals</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>σ_ATA <span class="op">=</span> <span class="fu">sqrt</span>.(<span class="fu">abs</span>.(<span class="fu">sort</span>(<span class="fu">eigvals</span>(<span class="fu">Symmetric</span>(A<span class="op">'</span> <span class="op">*</span> A)), rev <span class="op">=</span> <span class="cn">true</span>)))   </span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                                <span class="co"># computed via eigvals(AᵀA)</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter</span>(σ;  yaxis <span class="op">=</span> <span class="op">:</span>log, label <span class="op">=</span> <span class="st">"exact"</span>, ms <span class="op">=</span> <span class="fl">6</span>, </span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            xlabel <span class="op">=</span> L<span class="st">"j"</span>, ylabel <span class="op">=</span> L<span class="st">"\sigma_j"</span>, legend <span class="op">=</span> <span class="op">:</span>bottomleft)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(σ_svd; label <span class="op">=</span> <span class="st">"svdvals(A)"</span>, m <span class="op">=</span> <span class="op">:</span>x, ms <span class="op">=</span> <span class="fl">6</span>, msw <span class="op">=</span> <span class="fl">2</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(σ_ATA; label <span class="op">=</span> L<span class="st">"\sqrt{\sigma(A^</span><span class="sc">\t</span><span class="st">op A)}"</span>, m <span class="op">=</span> <span class="op">:+</span>, ms <span class="op">=</span> <span class="fl">8</span>, msw <span class="op">=</span> <span class="fl">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<img src="data:image/png;base64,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Z6EmBeVvntiFzDSr24zdCj9OqVSq1eoPrd2xY0edOnWK34xm8eLFhw8f3rVrl7blm2++OXDggOZBUQAAFQiCUGdKZKFOUjAxMXHhwoWjRo2aN2/eixcvMjIyfv/9d+0zqTMzM3/77TfN4vXr16dMmbJkyZK8vL9i+NSpUzdu3NBu6s8//7x27RoRXbp0adasWd9+++2GDRsUCkWJPUql0rVr144fP37atGnap1isXbt28OC/n54RGxt7586d1atXb968+e+Pb2r65ZdfFm8BAKgQEIS69HcWrpmevm5WKVOQYZhWrVoplcouXbo4ODi8ePHCzs5u+fLlN2/e1HTYtWvXlStXOBzOuXPnevfuXbNmTWtr6wkTJmjWZmdnT5/+18NZ1Gr1mDFjOBwOER07dszHx6dly5YnT54MCQkpsdMpU6aEhYW1b9++Tp06T548IaKMjIxHjx4FBgZq+2zdurVXr169evXKyMi4f/++tj0oKOjMmTOf92EBANiC7xHqmKlnTftv5mSs/5Ehsus3qTRnRIuKiuLi4kaMGOHm5qZtHDJkyPbt2zWxtH379lmzZhHR0qVL58+fP3z4cM27NmzYQES9evX69ttvX7x4Ub169YsXL5qammretXz5ciLKz89v3ry5l5eXTCYTCATa7T958mT48OHdunXTtjx79szV1dXMzEyzyDDMjh07Nm3axOfzBw4cuHXrVn//vx5H7O3tHRkZ+dmfFwCAFRgR6hijkOef30cMw+Vw8q8cfu880n/J3Nx86tSp1apVa9OmzfLlyyUSCRGFhITs37+/qKgoMjIyNjb2iy++IKKoqChtGjVs2FDzwszMrHfv3jt37iSi7du3h4SEaEaEc+bMqVy5cnBw8NChQ9VqdXJycvGdfv/991OmTKlbt+706dPj4+OJqKioSCjU3vieLl68mJ+fX6lSpbdv37Zo0WL37t1SqVSzSiQSFRb+83GMAAB6D0GoS9o5onYhM8XjlpaYO/MZFi9enJKSMnr06P37948fP56IqlatWrt27WPHjm3dunXQoEGawZylpWVBwV/fYszPz9e+PSQkZMeOHXl5ecePHx86dCgRhYeH/+9//3v27Nm9e/dOnTrFMEyJOTJdunRJTk5evXp1enp6s2bN1Gq1o6NjZmamtsOWLVvMzc379+/ft2/fhQsXEtHRo0c1qzIyMpyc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">
+</div>
+</div>
+<p><code>svdvals</code> gets every singular value correct but the computed eigenvalues of <span class="math inline">\(A^\top A\)</span> have errors of size <span class="math inline">\(\approx \epsilon_{\rm mach} \| A^\top A \| = \epsilon_{\rm mach} \sigma_1^2 \approx 10^{-16}\)</span> and so each computed <span class="math inline">\(\sigma_j \lesssim 10^{-8}\)</span> is incorrect. This is analogous to the same problem for solving least squares with the normal equations (<a href="L16.html#exm-l15-gs-unstable" class="quarto-xref">Example&nbsp;<span>16.2</span></a>) directly: <span class="math inline">\(\kappa(A^\top A) = \kappa(A)^2\)</span> (<a href="#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>).</p>
+</div>
+<div id="exr-l16-svd-properties" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.3</strong></span> Let <span class="math inline">\(A = U\Sigma V^\top\)</span> be an SVD of <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span>.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(AA^\top = U(\Sigma\Sigma^\top)U^\top\)</span>. Deduce that the columns of <span class="math inline">\(V\)</span> are eigenvectors of <span class="math inline">\(A^\top A\)</span> and the columns of <span class="math inline">\(U\)</span> are eigenvectors of <span class="math inline">\(AA^\top\)</span>,</li>
+<li>Show that <span class="math inline">\(\|A\| = \sigma_1\)</span>,</li>
+<li>Suppose that <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> is invertible. Show that <span class="math inline">\(\sigma_n &gt; 0\)</span>, that <span class="math inline">\(A^{-1} = V \Sigma^{-1} U^\top\)</span> and that <span class="math inline">\(\kappa(A) = \frac{\sigma_1}{\sigma_n}\)</span>,</li>
+<li>Suppose that <span class="math inline">\(m \geq n\)</span> and that <span class="math inline">\(A\)</span> has linearly independent columns. Show that <span class="math inline">\(\kappa(A^\top A) = (\frac{\sigma_1}{\sigma_n})^2\)</span>,</li>
+<li>Show that the rank of <span class="math inline">\(A\)</span> is the number of non-zero singular values,</li>
+<li>Suppose that <span class="math inline">\(A\)</span> is symmetric with eigenvalues <span class="math inline">\(\lambda_1, \dots, \lambda_n\)</span>. Show that the singular values of <span class="math inline">\(A\)</span> are <span class="math inline">\(|\lambda_1|, \dots, |\lambda_n|\)</span> (in decreasing order).</li>
+</ol>
+<p>Check 2 and 3 with <code>opnorm</code>, <code>cond</code> and <code>svdvals</code> for <span class="math inline">\(A = \begin{pmatrix} 1 &amp; 100 \\ 0 &amp; 2 \end{pmatrix}\)</span>.</p>
+</div>
+<div id="exr-l16-svd-hand" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.4</strong></span> Compute (by hand) an SVD of <span class="math display">\[
+\begin{align}\nonumber
+    \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} \qquad \text{and} \qquad
+    \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix},
+\end{align}
+\]</span> and check your answers with <code>svd</code>. (The second one has no eigenvalue decomposition (<a href="#exr-l16-eig-defective" class="quarto-xref">Exercise&nbsp;<span>17.1</span></a>), but it does have an SVD.)</p>
+</div>
+<p>Notice that</p>
+<p><span id="eq-svd-rank-one-sum"><span class="math display">\[
+\begin{align}
+    A = U \Sigma V^T
+    %
+    = \cdots = \sum_{j=1}^r \sigma_j u_j v_j^T
+\end{align}
+\tag{17.3}\]</span></span></p>
+<p>where <span class="math inline">\(u_j\)</span> is the <span class="math inline">\(j^\text{th}\)</span> column of <span class="math inline">\(U\)</span> and <span class="math inline">\(v_j\)</span> is the <span class="math inline">\(j^\text{th}\)</span> column of <span class="math inline">\(V\)</span> (see <a href="#exr-l16-rank-one" class="quarto-xref">Exercise&nbsp;<span>17.6</span></a>). Since <span class="math inline">\((\sigma_j)\)</span> is decreasing, later terms in the sum have less importance. This fact is used for dimension reduction (principal component analysis). That is, we make the approximation</p>
+<p><span id="eq-svd-low-rank"><span class="math display">\[
+\begin{align}
+    A \approx A_k := \sum_{j=1}^k \sigma_j u_j v_j^T
+\end{align}
+\tag{17.4}\]</span></span></p>
+<p>where <span class="math inline">\(k \leq r\)</span>. Since the rank of <span class="math inline">\(A_k\)</span> is <span class="math inline">\(\leq k\)</span>, this is a low rank approximation to <span class="math inline">\(A\)</span> (when <span class="math inline">\(k \ll r\)</span>).</p>
+<p>The following result says that this is the “best” low-rank approximation to <span class="math inline">\(A\)</span>:</p>
+<div id="thm-l16-eckart-young" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17.4 (Eckart–Young)</strong></span> Let <span class="math inline">\(A = \sum_{j=1}^r \sigma_j u_j v_j^\top\)</span> be an SVD of <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and define <span class="math inline">\(A_k := \sum_{j=1}^k \sigma_j u_j v_j^\top\)</span>. Then <span class="math inline">\(\mathrm{rank}\, A_k \leq k\)</span> and <span class="math display">\[
+\begin{align}\nonumber
+    \sigma_{k+1} = \|A - A_k\| = \min_{\substack{B \in \mathbb R^{m\times n}:\\ \mathrm{rank}\, B \leq k }} \|A - B\|.
+\end{align}
+\]</span> That is, <span class="math inline">\(A_k\)</span> is a best approximation (in operator norm) of <span class="math inline">\(A\)</span> by a matrix of rank at most <span class="math inline">\(k\)</span>, and the error is given by the next largest singular value.</p>
+</div>
+<details class="proof-details"><summary>Proof <span class="proof-name">(non-examinable)</span></summary>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em> (non-examinable). </span>By <a href="#exr-l16-rank-one" class="quarto-xref">Exercise&nbsp;<span>17.6</span></a>, <span class="math inline">\(\mathrm{rank}\, A_k \leq k\)</span>. Moreover, <span class="math inline">\(A - A_k = \sum_{j = k+1}^r \sigma_j u_j v_j^\top = U\, \mathrm{diag}(0, \dots, 0, \sigma_{k+1}, \dots, \sigma_r)\, V^\top\)</span> and so, as in part 2 of <a href="#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a> we have <span class="math inline">\(\|A - A_k\| = \sigma_{k+1}\)</span>.</p>
+<p>Now let <span class="math inline">\(B \in \mathbb R^{m\times n}\)</span> with <span class="math inline">\(\mathrm{rank}\, B \leq k\)</span>. By the rank–nullity theorem, <span class="math inline">\(\mathrm{null} B \geq n - k\)</span>. The space <span class="math inline">\(W := \mathrm{span}\{v_1, \dots, v_{k+1}\}\)</span> has dimension <span class="math inline">\(k+1\)</span>. Since <span class="math inline">\((n - k) + (k + 1) &gt; n\)</span> there is <span class="math inline">\(x \in \ker B \cap W\)</span> with <span class="math inline">\(|x| = 1\)</span>. Since <span class="math inline">\(Bx = 0\)</span> and <span class="math inline">\(Av_j = \sigma_j u_j\)</span>, on writing <span class="math inline">\(x = \sum_{j=1}^{k+1} c_j v_j\)</span> with <span class="math inline">\(\sum_j c_j^2 = |x|^2 = 1\)</span>, we have<br>
+<span class="math display">\[
+\begin{align}
+    |(A - B)x|^2 &amp;= |Ax|^2
+    %
+    \nonumber\\&amp;
+    %
+    = \Big|\sum_{j=1}^{k+1} \sigma_j c_j u_j \Big|^2
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{j=1}^{k+1} \sigma_j^2 c_j^2
+    %
+    \nonumber\\&amp;
+    %
+    \geq \sigma_{k+1}^2 \sum_{j=1}^{k+1} c_j^2
+    %
+    %\nonumber\\&amp;
+    %
+    = \sigma_{k+1}^2.
+\end{align}
+\]</span> Therefore <span class="math inline">\(\|A - A_k\| = \sigma_{k+1} \leq |(A-B)x| \leq \|A - B\|\)</span>, as required.</p>
+</div>
+</details>
+<p>The same <span class="math inline">\(A_k\)</span> is also the best rank-<span class="math inline">\(k\)</span> approximation in the <em>Frobenius norm</em> <span class="math inline">\(\|A\|_F := \big(\sum_{ij} |A_{ij}|^2\big)^{1/2}\)</span>, with error <span class="math inline">\(\big(\sum_{j &gt; k} \sigma_j^2\big)^{1/2}\)</span>. Therefore, low-rank approximations are good exactly when the singular values decay quickly.</p>
+<div id="exr-l16-nearest-singular" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.5</strong></span> Suppose that <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> is invertible. Show that <span class="math display">\[
+\begin{align}
+    \sigma_n = \min_{\substack{B\in\mathbb R^{n\times n}:\\ B\text{ singular}}} \|A - B\|.
+\end{align}
+\]</span> That is, <span class="math inline">\(\sigma_n\)</span> gives the distance from <span class="math inline">\(A\)</span> to the nearest singular matrix. Deduce that <span class="math display">\[
+\begin{align}\nonumber
+    \frac{1}{\kappa(A)} = \min_{\substack{B\in\mathbb R^{n\times n}:\\ B\text{ singular}}} \frac{\|A - B\|}{\|A\|}.
+\end{align}
+\]</span> That is, ill-conditioned matrices are close to singular, relative to their size.</p>
+</div>
+</section>
+<section id="next-time." class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="next-time."><span class="header-section-number">17.4</span> Next time….</h2>
+<ul>
+<li>SVD examples.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>TO-DO
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Exercises throughout the notes,</li>
+<li>(Sign-up to office hours if you like)</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="extra-exercises" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="extra-exercises"><span class="header-section-number">17.5</span> Extra exercises</h2>
+<div id="exr-l16-rank-one" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.6</strong></span> Let <span class="math inline">\(A = U\Sigma V^T\)</span> be an SVD of <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and let <span class="math inline">\(u_j\)</span> and <span class="math inline">\(v_j\)</span> be the <span class="math inline">\(j^\text{th}\)</span> columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span>, respectively.</p>
+<ol type="1">
+<li>Fill in the “<span class="math inline">\(\cdots\)</span>” in (<a href="#eq-svd-rank-one-sum" class="quarto-xref"><span>17.3</span></a>): show that <span class="math inline">\(A = \sum_{j=1}^r \sigma_j u_j v_j^T\)</span>.</li>
+<li>Show that <span class="math inline">\(A_k\)</span> defined in (<a href="#eq-svd-low-rank" class="quarto-xref"><span>17.4</span></a>) has rank <span class="math inline">\(\leq k\)</span>.</li>
+<li>How many numbers do we need to store in order to store <span class="math inline">\(A_k\)</span>?</li>
+</ol>
+</div>
+<div id="exr-l16-svd-exists" class="difficult theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.7</strong></span> In the notes, we assumed that every <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> has an SVD. Prove this.</p>
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<span class="exr-difficult-icon" aria-hidden="true">◆</span>
+<div class="exr-difficult-tip" role="tooltip">
+<p><strong>This exercise is more difficult</strong></p>
+</div>
+</div>
+</div>
+<div id="exr-l16-pseudoinverse" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17.8</strong></span> Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> (<span class="math inline">\(m \geq n\)</span>) have linearly independent columns and reduced SVD <span class="math inline">\(A = U\Sigma V^\top\)</span> (with <span class="math inline">\(U \in \mathbb R^{m\times n}\)</span>, <span class="math inline">\(U^\top U = I\)</span> and <span class="math inline">\(\Sigma = \mathrm{diag}(\sigma_1, \dots, \sigma_n)\)</span>).</p>
+<ol type="1">
+<li>Show that the pseudoinverse (Lecture 15) is <span class="math inline">\(A^+ = (A^\top A)^{-1}A^\top = V\Sigma^{-1}U^\top\)</span>,</li>
+<li>Deduce that the solution of the least squares problem <span class="math inline">\(\min|Ax - b|\)</span> is <span class="math display">\[
+\begin{align}\nonumber
+x = \sum_{j=1}^n \frac{u_j \cdot b}{\sigma_j}\, v_j,
+\end{align}
+\]</span></li>
+<li>Suppose that <span class="math inline">\(b\)</span> is perturbed to <span class="math inline">\(b + \delta b\)</span>. Show that <span class="math inline">\(|\delta x| \leq |\delta b| / \sigma_n\)</span>. Which components of <span class="math inline">\(\delta b\)</span> are amplified the most?</li>
+</ol>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<style>
+
+  /* Change cursor on equation tags to signal interactivity */
+
+  .mjx-tag, .katex-tag, [id^="eq-"] .tag {
+
+    cursor: pointer !important;
+
+  }
+
+  .mjx-tag:hover, .katex-tag:hover {
+
+    opacity: 0.7;
+
+  }
+
+</style>
+
+
+
+<script>
+
+window.addEventListener("load", function() {
+
+  const setupEquationCopy = () => {
+
+    // Find all equation containers generated by Quarto with an 'eq-' ID
+
+    document.querySelectorAll('[id^="eq-"]').forEach(container => {
+
+      const eqId = container.getAttribute('id');
+
+      const labelText = `@${eqId}`;
+
+      
+
+      // Locate the rendered tag element inside MathJax or KaTeX
+
+      const tag = container.querySelector('.mjx-tag, .katex-tag, .tag') || container;
+
+      
+
+      // Set hover title to display the label name
+
+      tag.setAttribute('title', `📋 ${labelText}`);
+
+      
+
+      // Copy label to clipboard on click
+
+      tag.addEventListener('click', (e) => {
+
+        e.stopPropagation();
+
+        navigator.clipboard.writeText(labelText).then(() => {
+
+          showToast(`Copied ${labelText} to clipboard!`);
+
+        });
+
+      });
+
+    });
+
+  };
+
+
+
+  // Wait for MathJax/KaTeX rendering before attaching listeners
+
+  if (window.MathJax && window.MathJax.startup) {
+
+    window.MathJax.startup.promise.then(setupEquationCopy);
+
+  } else {
+
+    setupEquationCopy();
+
+  }
+
+
+
+  function showToast(message) {
+
+    let toast = document.getElementById('eq-copy-toast');
+
+    if (!toast) {
+
+      toast = document.createElement('div');
+
+      toast.id = 'eq-copy-toast';
+
+      toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:#1e293b; color:#ffffff; padding:8px 14px; border-radius:6px; font-family:sans-serif; font-size:13px; z-index:9999; transition:opacity 0.3s; opacity:0; pointer-events:none; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);';
+
+      document.body.appendChild(toast);
+
+    }
+
+    toast.textContent = message;
+
+    toast.style.opacity = '1';
+
+    setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+
+  }
+
+});
+
+</script>
+<style>
+
+  /* seven-segment "digital clock" font (DSEG, SIL Open Font License) */
+
+  @font-face {
+
+    font-family: "DSEG7 Classic";
+
+    src: url("https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2") format("woff2");
+
+    font-weight: 700;
+
+    font-display: swap;
+
+  }
+
+  /* Floating, draggable, resizable timer (toggled by the stopwatch icon in the sidebar tools) */
+
+  #float-timer {
+
+    position: fixed;
+
+    top: 80px;
+
+    right: 24px;
+
+    z-index: 2000;
+
+    display: none;
+
+    flex-direction: column;
+
+    width: 390px;
+
+    height: 230px;
+
+    min-width: 280px;
+
+    max-width: calc(100vw - 16px);   /* keep it on small screens */
+
+    min-height: 190px;
+
+    resize: both;                /* drag the bottom-right corner to resize */
+
+    container: ft / inline-size; /* lets the contents react to the timer's own width */
+
+    overflow: hidden;
+
+    background: var(--bs-body-bg, #fff);
+
+    color: var(--bs-body-color, #212529);
+
+    border: 2px solid #2780e3;
+
+    border-radius: 8px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+
+    user-select: none;
+
+    font-family: inherit;
+
+  }
+
+  #float-timer.visible { display: flex; }
+
+  #float-timer .ft-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 4px 8px;
+
+    background: #2780e3;
+
+    color: #fff;
+
+    cursor: move;
+
+    font-size: .95rem;
+
+    touch-action: none;
+
+  }
+
+  #float-timer .ft-modes button {
+
+    background: none;
+
+    border: 1px solid rgba(255, 255, 255, .6);
+
+    color: #fff;
+
+    border-radius: 4px;
+
+    font-size: .8rem;
+
+    padding: 0 6px;
+
+    cursor: pointer;
+
+  }
+
+  #float-timer .ft-modes button.active { background: #fff; color: #2780e3; }
+
+  #float-timer .ft-close {
+
+    background: none;
+
+    border: none;
+
+    color: #fff;
+
+    font-size: 1.3rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+  }
+
+  #float-timer .ft-display {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-family: "DSEG7 Classic", "Courier New", monospace;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+  }
+
+  #float-timer .ft-controls {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 4px 10px 10px 10px;
+
+  }
+
+  #float-timer .ft-controls .btn { font-size: 1rem; }
+
+  #float-timer .ft-minutes { width: 4em; font-size: 1rem; text-align: center; }
+
+  #float-timer:not(.countdown) .ft-countdown-only { display: none; }
+
+  /* no room for the preset buttons on small screens (Bootstrap's "sm" breakpoint) */
+
+  /* drop the preset buttons and the title when the timer is too narrow for them */
+
+  @container ft (max-width: 382px) {
+
+    [data-preset] { display: none; }
+
+  }
+
+  @container ft (max-width: 290px) {
+
+    .ft-title { display: none; }
+
+  }
+
+  @media (max-width: 575.98px) {
+
+    #float-timer { right: 8px; }
+
+  }
+
+  #float-timer.times-up .ft-display { color: #ff0039; animation: ft-flash 1s steps(2, start) infinite; }
+
+  @keyframes ft-flash { to { visibility: hidden; } }
+
+</style>
+
+
+
+<div id="float-timer" aria-label="Timer">
+
+  <div class="ft-header">
+
+    <span><i class="bi bi-stopwatch"></i> <span class="ft-title">Timer</span></span>
+
+    <span class="ft-modes">
+
+      <button data-mode="up" title="Count up">Stopwatch</button>
+
+      <button data-mode="down" title="Count down">Countdown</button>
+
+    </span>
+
+    <button class="ft-close" title="Hide timer" aria-label="Hide timer">×</button>
+
+  </div>
+
+  <div class="ft-display"><span class="ft-digits">00:00</span></div>
+
+  <div class="ft-controls">
+
+    <button class="btn btn-primary ft-toggle">Start</button>
+
+    <button class="btn btn-outline-secondary ft-reset">Reset</button>
+
+    <input class="form-control form-control-sm ft-minutes ft-countdown-only" type="number" min="0" step="1" title="Minutes" aria-label="Countdown minutes">
+
+    <span class="ft-countdown-only">min</span>
+
+    <button class="btn btn-sm btn-outline-primary ft-countdown-only" data-preset="5">5</button>
+
+    <button class="btn btn-sm btn-outline-primary ft-countdown-only" data-preset="10">10</button>
+
+    <button class="btn btn-sm btn-outline-primary ft-countdown-only" data-preset="15">15</button>
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+(function () {
+
+  const KEY = "math5485-timer";
+
+  const box = document.getElementById("float-timer");
+
+  const display = box.querySelector(".ft-display");
+
+  const digits = box.querySelector(".ft-digits");
+
+  const toggleBtn = box.querySelector(".ft-toggle");
+
+  const minutesInput = box.querySelector(".ft-minutes");
+
+
+
+  // elapsed: ms before the current run; startedAt: start of the current run (null if stopped)
+
+  // mode: "up" (stopwatch) or "down" (countdown from `minutes`)
+
+  let state = {
+
+    visible: false, elapsed: 0, startedAt: null, mode: "up", minutes: 15,
+
+    left: null, top: null, width: null, height: null
+
+  };
+
+  try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+
+
+  const elapsed = () => state.elapsed + (state.startedAt ? Date.now() - state.startedAt : 0);
+
+  const pad = n => String(n).padStart(2, "0");
+
+  const fmt = ms => {
+
+    const s = Math.ceil(ms / 1000);
+
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+
+    return (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(sec);
+
+  };
+
+
+
+  function render() {
+
+    let shown = elapsed(), timesUp = false;
+
+    if (state.mode === "down") {
+
+      const remaining = state.minutes * 60000 - shown;
+
+      if (remaining <= 0 && state.startedAt) {
+
+        // stop exactly at zero
+
+        state.elapsed = state.minutes * 60000; state.startedAt = null; save();
+
+      }
+
+      shown = Math.max(0, state.minutes * 60000 - elapsed());
+
+      timesUp = shown === 0 && state.minutes > 0;
+
+    } else {
+
+      shown = Math.floor(shown / 1000) * 1000;
+
+    }
+
+    digits.textContent = fmt(shown);
+
+    toggleBtn.textContent = state.startedAt ? "Stop" : "Start";
+
+    box.classList.toggle("visible", state.visible);
+
+    box.classList.toggle("countdown", state.mode === "down");
+
+    box.classList.toggle("times-up", timesUp);
+
+    box.querySelectorAll(".ft-modes button").forEach(b =>
+
+      b.classList.toggle("active", b.dataset.mode === state.mode));
+
+    if (document.activeElement !== minutesInput) minutesInput.value = state.minutes;
+
+    if (state.left !== null) {
+
+      box.style.left = state.left + "px";
+
+      box.style.top = state.top + "px";
+
+      box.style.right = "auto";
+
+    }
+
+    if (state.width) {
+
+      box.style.width = state.width + "px";
+
+      box.style.height = state.height + "px";
+
+    }
+
+    fitText();
+
+  }
+
+
+
+  // scale the digits to fill the display area
+
+  function fitText() {
+
+    if (!state.visible) return;
+
+    // start from the available height, then shrink until the digits fit the width
+
+    const w = display.clientWidth - 16, h = display.clientHeight;
+
+    let size = h * 0.8;
+
+    display.style.fontSize = size + "px";
+
+    for (let i = 0; i < 3 && digits.offsetWidth > w; i++) {
+
+      size *= w / digits.offsetWidth;
+
+      display.style.fontSize = size + "px";
+
+    }
+
+    display.style.fontSize = Math.max(16, size) + "px";
+
+  }
+
+
+
+  function reset() {
+
+    state.elapsed = 0;
+
+    state.startedAt = state.startedAt ? Date.now() : null;
+
+  }
+
+
+
+  toggleBtn.addEventListener("click", () => {
+
+    if (state.startedAt) { state.elapsed = elapsed(); state.startedAt = null; }
+
+    else {
+
+      if (state.mode === "down" && elapsed() >= state.minutes * 60000) state.elapsed = 0;
+
+      state.startedAt = Date.now();
+
+    }
+
+    save(); render();
+
+  });
+
+  box.querySelector(".ft-reset").addEventListener("click", () => { reset(); save(); render(); });
+
+  box.querySelector(".ft-close").addEventListener("click", () => {
+
+    state.visible = false; save(); render();
+
+  });
+
+  box.querySelectorAll(".ft-modes button").forEach(b => b.addEventListener("click", () => {
+
+    if (state.mode !== b.dataset.mode) {
+
+      state.mode = b.dataset.mode; state.elapsed = 0; state.startedAt = null;
+
+      save(); render();
+
+    }
+
+  }));
+
+  const setMinutes = m => {
+
+    state.minutes = Math.max(0, m); state.elapsed = 0; state.startedAt = null;
+
+    save(); render();
+
+  };
+
+  minutesInput.addEventListener("change", () => setMinutes(parseFloat(minutesInput.value) || 0));
+
+  box.querySelectorAll("[data-preset]").forEach(b =>
+
+    b.addEventListener("click", () => setMinutes(+b.dataset.preset)));
+
+
+
+  // show/hide from the sidebar tool (Quarto rewrites its href to e.g. "./#timer" or "../#timer")
+
+  document.addEventListener("click", e => {
+
+    if (e.target.closest('a[href$="#timer"]')) {
+
+      e.preventDefault();
+
+      state.visible = !state.visible;
+
+      save(); render();
+
+    }
+
+  });
+
+
+
+  // dragging by the header (mouse and touch)
+
+  const header = box.querySelector(".ft-header");
+
+  header.addEventListener("pointerdown", e => {
+
+    if (e.target.closest("button")) return;
+
+    const r = box.getBoundingClientRect();
+
+    const dx = e.clientX - r.left, dy = e.clientY - r.top;
+
+    header.setPointerCapture(e.pointerId);
+
+    const move = ev => {
+
+      state.left = Math.min(Math.max(0, ev.clientX - dx), window.innerWidth - r.width);
+
+      state.top = Math.min(Math.max(0, ev.clientY - dy), window.innerHeight - r.height);
+
+      render();
+
+    };
+
+    const up = () => {
+
+      header.removeEventListener("pointermove", move);
+
+      header.removeEventListener("pointerup", up);
+
+      save();
+
+    };
+
+    header.addEventListener("pointermove", move);
+
+    header.addEventListener("pointerup", up);
+
+  });
+
+
+
+  // remember the size after resizing (via the bottom-right corner) and rescale the digits
+
+  new ResizeObserver(() => {
+
+    if (!state.visible) return;
+
+    state.width = box.offsetWidth; state.height = box.offsetHeight;
+
+    fitText(); save();
+
+  }).observe(box);
+
+
+
+  // the digital font loads asynchronously: refit once it arrives
+
+  if (document.fonts) {
+
+    document.fonts.ready.then(fitText);
+
+    document.fonts.addEventListener("loadingdone", fitText);
+
+  }
+
+
+
+  render();
+
+  setInterval(() => { if (state.startedAt) render(); }, 200);
+
+})();
+
+</script>
+
+<script>
+
+// Remarks render as "*Remark 1.1* (Name). " — drop the trailing ". " so the title matches examples
+
+document.querySelectorAll('.remark > p:first-child > .proof-title').forEach(function (t) {
+
+  var last = t.lastChild;
+
+  if (last && last.nodeType === Node.TEXT_NODE) last.textContent = last.textContent.replace(/\.\s*$/, '');
+
+});
+
+
+
+// Exercises/theorems that start straight with a list render the title alone in a paragraph
+
+// ("Exercise 9.8 &nbsp;"): mark it so the CSS can remove the gap before the list
+
+document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(function (t) {
+
+  var p = t.parentNode, rest = '';
+
+  for (var n = t.nextSibling; n; n = n.nextSibling) rest += n.textContent;
+
+  if (rest.replace(/[\s\u00a0]/g, '') === '') p.classList.add('title-only');
+
+});
+
+</script>
+
+<style>
+  .visitor-digits canvas { height: 1.6em; vertical-align: middle; }
+</style>
+<script>
+// Visitor counter in the sidebar, under "Edit this page": the number of browsers that have opened
+// this website, written with handwritten digits drawn by the class at https://thomaslabs.co.uk/digits
+// (the server side is visit.php in the input-digits project). Each browser is counted once: it
+// remembers this in localStorage. The server stores only the number.
+(function () {
+  const URL = 'https://thomaslabs.co.uk/digits/visit.php';
+  const KEY = 'math5485-visitor-counted';
+  const lists = document.querySelectorAll('.toc-actions ul');
+  if (!lists.length) return;
+
+  let isNew = false;
+  try { isNew = !localStorage.getItem(KEY); } catch (e) { /* no localStorage: only read */ }
+
+  // a 28x28 handwritten digit (0 = background, 255 = ink), in the colour of the text, side margins trimmed
+  function glyph(px, color) {
+    let j0 = 28, j1 = -1;
+    for (let i = 0; i < 28; i++) for (let j = 0; j < 28; j++)
+      if (px[28 * i + j] > 0) { if (j < j0) j0 = j; if (j > j1) j1 = j; }
+    if (j1 < 0) { j0 = 0; j1 = 27; }
+    j0 = Math.max(0, j0 - 2); j1 = Math.min(27, j1 + 2);
+    const w = j1 - j0 + 1, c = document.createElement('canvas');
+    c.width = w; c.height = 28;
+    const g = c.getContext('2d'), im = g.createImageData(w, 28);
+    const rgb = (color.match(/\d+/g) || [0, 0, 0]).map(Number);
+    for (let i = 0; i < 28; i++) for (let j = 0; j < w; j++) {
+      const k = 4 * (w * i + j);
+      im.data[k] = rgb[0]; im.data[k + 1] = rgb[1]; im.data[k + 2] = rgb[2];
+      im.data[k + 3] = px[28 * i + j0 + j];
+    }
+    g.putImageData(im, 0, 0);
+    return c;
+  }
+
+  fetch(URL, { method: isNew ? 'POST' : 'GET', cache: 'no-store' })
+    .then(r => r.json())
+    .then(res => {
+      if (typeof res.count !== 'number') return;
+      if (isNew) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+      lists.forEach(ul => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'toc-action'; a.href = 'https://thomaslabs.co.uk/digits/';
+        a.title = 'Visitors to this website, written with digits drawn by the class. Draw some more!';
+        a.innerHTML = '<i class="bi bi-people"></i>Visitors: ';
+        li.appendChild(a); ul.appendChild(li);
+        const span = document.createElement('span'); span.className = 'visitor-digits';
+        const color = getComputedStyle(a).color;
+        String(res.count).split('').forEach((ch, i) => {
+          const px = res.glyphs && res.glyphs[i];
+          span.appendChild(px ? glyph(px, color) : document.createTextNode(ch));
+        });
+        a.appendChild(span);
+      });
+    })
+    .catch(() => { /* offline or server down: no counter */ });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../lectures/L16.html" class="pagination-link" aria-label="QR factorisations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lectures/L18.html" class="pagination-link" aria-label="SVD examples">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">SVD examples</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/jackrthomas/Math5485/blob/main/lectures/L17.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>
