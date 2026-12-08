@@ -1295,6 +1295,20 @@ Note
 <li>Show that <span class="math inline">\(A = \big(\begin{smallmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{smallmatrix}\big)\)</span> does not have an eigenvalue decomposition,</li>
 <li>Let <span class="math inline">\(\epsilon &gt; 0\)</span>. Find an eigenvalue decomposition <span class="math inline">\(A_\epsilon = S\Lambda S^{-1}\)</span> of <span class="math inline">\(A_\epsilon = \big(\begin{smallmatrix} 0 &amp; 1 \\ 0 &amp; \epsilon \end{smallmatrix}\big)\)</span>. What happens to <span class="math inline">\(\kappa(S)\)</span> as <span class="math inline">\(\epsilon \to 0\)</span>?</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>Since <span class="math inline">\(A\)</span> is upper triangular, its only eigenvalue is <span class="math inline">\(0\)</span> (twice). If <span class="math inline">\(Av = 0\)</span>, then <span class="math inline">\(v_2 = 0\)</span> and so every eigenvector is a multiple of <span class="math inline">\(e_1\)</span>. Therefore, there are not two linearly independent eigenvectors and no invertible <span class="math inline">\(S\)</span> with <span class="math inline">\(AS = S\Lambda\)</span>.</p></li>
+<li><p>The eigenvalues are <span class="math inline">\(0\)</span> and <span class="math inline">\(\epsilon\)</span> with eigenvectors <span class="math inline">\((1, 0)^\top\)</span> and <span class="math inline">\((1, \epsilon)^\top\)</span>. So <span class="math inline">\(A_\epsilon = S\Lambda S^{-1}\)</span> with <span class="math display">\[
+\begin{align}
+S = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; \epsilon \end{pmatrix},
+%
+\quad \Lambda = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; \epsilon \end{pmatrix},
+%
+\quad S^{-1} = \begin{pmatrix} 1 &amp; -\epsilon^{-1} \\ 0 &amp; \epsilon^{-1} \end{pmatrix}.
+\end{align}
+\]</span> Since <span class="math inline">\(\|S\| \geq |Se_2| \geq 1\)</span> and <span class="math inline">\(\|S^{-1}\| \geq |S^{-1}e_2| = \sqrt2\, \epsilon^{-1}\)</span>, we have <span class="math inline">\(\kappa(S) \geq \sqrt 2\,\epsilon^{-1} \to \infty\)</span> as <span class="math inline">\(\epsilon \to 0\)</span>.</p></li>
+</ol>
+</div>
 </div>
 </section>
 <section id="singular-value-decomposition-svd" class="level2" data-number="17.3">
@@ -1384,9 +1398,35 @@ Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &
 </div>
 <div id="exr-l16-svd-column" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 17.2</strong></span> Find the SVD of <span class="math inline">\(A = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p><span class="math inline">\(U\in\mathbb R^{2\times2}\)</span>, <span class="math inline">\(\Sigma \in \mathbb R^{2\times 1}\)</span>, and <span class="math inline">\(V \in \mathbb R^{1\times 1}\)</span>. What are the <span class="math inline">\(1\times 1\)</span> orthogonal matrices?</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>One SVD is <span class="math display">\[
+    \begin{pmatrix} 1\\0\end{pmatrix}
+    %
+    = \underbrace{\begin{pmatrix} 1 &amp; 0\\ 0 &amp; 1\end{pmatrix}}_{U}
+    %
+    \; \underbrace{\begin{pmatrix} 1\\ 0\end{pmatrix}}_{\Sigma}
+    %
+    \; \underbrace{\begin{pmatrix} 1\end{pmatrix}}_{V^\top},
+\]</span> so the only singular value is <span class="math inline">\(\sigma_1 = 1\)</span>. This makes sense as <span class="math inline">\(A^TA = (1)\)</span>.</p>
+<p>The SVD is not unique: can you prove that all SVDs take the form <span class="math display">\[
+\begin{align}
+    \begin{pmatrix} 1\\0\end{pmatrix}
+    %
+    &amp;=
+    \begin{pmatrix} s &amp; 0\\ 0 &amp; t\end{pmatrix}
+    %
+    \; \begin{pmatrix} 1\\0\end{pmatrix}
+    %
+    \; (s)
+\end{align}
+\]</span> where <span class="math inline">\(s, t\in \{\pm1\}\)</span>?</p>
+</div>
 </div>
 <div id="thm-svd-ATA" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 17.3</strong></span> The eigenvalues of <span class="math inline">\(A^\topA\)</span> are real, <span class="math inline">\(\geq 0\)</span>, and the largest <span class="math inline">\(\min\{m,n\}\)</span> of them are squares of the singular values of <span class="math inline">\(A\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 17.3</strong></span> The eigenvalues of <span class="math inline">\(A^\top A\)</span> are real, <span class="math inline">\(\geq 0\)</span>, and the largest <span class="math inline">\(\min\{m,n\}\)</span> of them are squares of the singular values of <span class="math inline">\(A\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Notice that if <span class="math inline">\(A = U \Sigma V^T\)</span>, then</p>
@@ -1450,6 +1490,42 @@ Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &
 <li>Suppose that <span class="math inline">\(A\)</span> is symmetric with eigenvalues <span class="math inline">\(\lambda_1, \dots, \lambda_n\)</span>. Show that the singular values of <span class="math inline">\(A\)</span> are <span class="math inline">\(|\lambda_1|, \dots, |\lambda_n|\)</span> (in decreasing order).</li>
 </ol>
 <p>Check 2 and 3 with <code>opnorm</code>, <code>cond</code> and <code>svdvals</code> for <span class="math inline">\(A = \begin{pmatrix} 1 &amp; 100 \\ 0 &amp; 2 \end{pmatrix}\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>For 2, use that <span class="math inline">\(|Ux| = |x|\)</span> and <span class="math inline">\(|V^\top x| = |x|\)</span> for orthogonal <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span>, and <a href="L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>.</p>
+<p>For 6, start from <span class="math inline">\(A = P\Lambda P^\top\)</span> (<a href="#thm-l16-spectral" class="quarto-xref">Theorem&nbsp;<span>17.1</span></a>).</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>Since <span class="math inline">\(V^\top V = I\)</span>, we have <span class="math display">\[
+\begin{align}
+AA^\top &amp;= U\Sigma V^\top V \Sigma^\top U^\top
+%
+\nonumber\\&amp;
+%
+= U(\Sigma\Sigma^\top)U^\top
+\end{align}
+\]</span> and <span class="math inline">\(\Sigma\Sigma^\top \in \mathbb R^{m\times m}\)</span> is diagonal. Similarly, <span class="math inline">\(A^\top A = V(\Sigma^\top\Sigma)V^\top\)</span>. As in <a href="L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, the columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are therefore eigenvectors of <span class="math inline">\(AA^\top\)</span> and <span class="math inline">\(A^\top A\)</span> with eigenvalues <span class="math inline">\(\sigma_j^2\)</span> (or <span class="math inline">\(0\)</span>).</p></li>
+<li><p>For all <span class="math inline">\(x\)</span>, let <span class="math inline">\(y := V^\top x\)</span>, so that <span class="math inline">\(|y| = |x|\)</span>. Then <span class="math inline">\(|Ax| = |U\Sigma y| = |\Sigma y|\)</span> and, as <span class="math inline">\(x\)</span> runs over all non-zero vectors, so does <span class="math inline">\(y\)</span>. Therefore <span class="math inline">\(\|A\| = \|\Sigma\| = \sigma_1\)</span> (as for diagonal matrices in <a href="L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>: <span class="math inline">\(|\Sigma y|^2 = \sum_{j \leq r} \sigma_j^2 y_j^2 \leq \sigma_1^2 |y|^2\)</span> with equality for <span class="math inline">\(y = e_1\)</span>).</p></li>
+<li><p>We know <span class="math inline">\(\det U = \det V = 1\)</span> and the determinant of diagonal matrices is the product of the diagonal so <span class="math display">\[
+\begin{align}
+|\det A|
+%
+&amp;= |\det U|\, |\det \Sigma|\, |\det V|
+%
+\nonumber\\&amp;
+%
+= \sigma_1 \cdots \sigma_n \not= 0
+\end{align}
+\]</span> and so <span class="math inline">\(\sigma_n &gt; 0\)</span>. Moreover, <span class="math display">\[
+\begin{align}
+(V\Sigma^{-1}U^\top)(U\Sigma V^\top) = V\Sigma^{-1}\Sigma V^\top = I.
+\end{align}
+\]</span> The argument of 2 gives <span class="math inline">\(\|A^{-1}\| = \|\Sigma^{-1}\| = \max_j \sigma_j^{-1} = \sigma_n^{-1}\)</span>. Therefore <span class="math inline">\(\kappa(A) = \sigma_1/\sigma_n\)</span>.</p></li>
+<li><p>By 1, <span class="math inline">\(A^\top A = V\,\mathrm{diag}(\sigma_1^2, \dots, \sigma_n^2)\,V^\top\)</span>, which is an SVD of <span class="math inline">\(A^\top A\)</span> (and <span class="math inline">\(\sigma_n &gt; 0\)</span> since <span class="math inline">\(A^\top A\)</span> is invertible). By 3, <span class="math inline">\(\kappa(A^\top A) = \sigma_1^2/\sigma_n^2\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are invertible, <span class="math inline">\(\mathrm{rank}\, A = \mathrm{rank}\, \Sigma\)</span>, which is the number of non-zero diagonal entries of <span class="math inline">\(\Sigma\)</span>.</p></li>
+<li><p>By <a href="#thm-l16-spectral" class="quarto-xref">Theorem&nbsp;<span>17.1</span></a>, <span class="math inline">\(A = \sum_i \lambda_i v_i v_i^\top\)</span>. Let <span class="math inline">\(s_i := \mathrm{sign}(\lambda_i)\)</span> (with <span class="math inline">\(\mathrm{sign}(0) := 1\)</span>). Then <span class="math inline">\(A = \sum_i |\lambda_i| (s_i v_i) v_i^\top = \tilde P |\Lambda| P^\top\)</span> where <span class="math inline">\(\tilde P := \begin{pmatrix} s_1v_1 | \cdots | s_nv_n\end{pmatrix}\)</span> is orthogonal. After reordering so that the <span class="math inline">\(|\lambda_i|\)</span> are decreasing, this is an SVD.</p></li>
+</ol>
+</div>
 </div>
 <div id="exr-l16-svd-hand" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 17.4</strong></span> Compute (by hand) an SVD of <span class="math display">\[
@@ -1458,6 +1534,25 @@ Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &
     \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix},
 \end{align}
 \]</span> and check your answers with <code>svd</code>. (The second one has no eigenvalue decomposition (<a href="#exr-l16-eig-defective" class="quarto-xref">Exercise&nbsp;<span>17.1</span></a>), but it does have an SVD.)</p>
+<div class="exercise-hint" style="display: none;">
+<p>Find the eigenvalues and orthonormal eigenvectors <span class="math inline">\(v_j\)</span> of <span class="math inline">\(A^\top A\)</span>, and then <span class="math inline">\(u_j = Av_j/\sigma_j\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p><span class="math inline">\(A^\top A = \big(\begin{smallmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{smallmatrix}\big)\)</span> has eigenvalues <span class="math inline">\(2\)</span> and <span class="math inline">\(0\)</span> with eigenvectors <span class="math inline">\(v_1 = \frac{1}{\sqrt2}(1,1)^\top\)</span> and <span class="math inline">\(v_2 = \frac{1}{\sqrt2}(1,-1)^\top\)</span>. Therefore, <span class="math inline">\(\sigma_1 = \sqrt2\)</span>, <span class="math inline">\(\sigma_2 = 0\)</span>, <span class="math inline">\(u_1 = Av_1/\sqrt2 = e_1\)</span>, and we complete with <span class="math inline">\(u_2 = e_2\)</span>: <span class="math display">\[
+\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}
+%
+= \underbrace{\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}}_{U} \;
+%
+\underbrace{\begin{pmatrix} \sqrt2 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}}_{\Sigma} \;
+%
+\underbrace{\frac{1}{\sqrt2}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}}_{V^\top}.
+\]</span></p></li>
+<li><p><span class="math inline">\(A^\top A = \big(\begin{smallmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{smallmatrix}\big)\)</span> has eigenvalues <span class="math inline">\(1\)</span> and <span class="math inline">\(0\)</span> with eigenvectors <span class="math inline">\(v_1 = e_2\)</span> and <span class="math inline">\(v_2 = e_1\)</span>. So <span class="math inline">\(\sigma_1 = 1\)</span>, <span class="math inline">\(\sigma_2 = 0\)</span>, <span class="math inline">\(u_1 = Ae_2 = e_1\)</span> and <span class="math inline">\(u_2 = e_2\)</span>: <span class="math display">\[
+\begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}.
+\]</span> (You may have “seen” that this is a correct solution without any calculation.)</p></li>
+</ol>
+</div>
 </div>
 <p>Notice that</p>
 <p><span id="eq-svd-rank-one-sum"><span class="math display">\[
@@ -1485,7 +1580,7 @@ Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &
 <details class="proof-details"><summary>Proof <span class="proof-name">(non-examinable)</span></summary>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em> (non-examinable). </span>By <a href="#exr-l16-rank-one" class="quarto-xref">Exercise&nbsp;<span>17.6</span></a>, <span class="math inline">\(\mathrm{rank}\, A_k \leq k\)</span>. Moreover, <span class="math inline">\(A - A_k = \sum_{j = k+1}^r \sigma_j u_j v_j^\top = U\, \mathrm{diag}(0, \dots, 0, \sigma_{k+1}, \dots, \sigma_r)\, V^\top\)</span> and so, as in part 2 of <a href="#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a> we have <span class="math inline">\(\|A - A_k\| = \sigma_{k+1}\)</span>.</p>
-<p>Now let <span class="math inline">\(B \in \mathbb R^{m\times n}\)</span> with <span class="math inline">\(\mathrm{rank}\, B \leq k\)</span>. By the rank–nullity theorem, <span class="math inline">\(\mathrm{null} B \geq n - k\)</span>. The space <span class="math inline">\(W := \mathrm{span}\{v_1, \dots, v_{k+1}\}\)</span> has dimension <span class="math inline">\(k+1\)</span>. Since <span class="math inline">\((n - k) + (k + 1) &gt; n\)</span> there is <span class="math inline">\(x \in \ker B \cap W\)</span> with <span class="math inline">\(|x| = 1\)</span>. Since <span class="math inline">\(Bx = 0\)</span> and <span class="math inline">\(Av_j = \sigma_j u_j\)</span>, on writing <span class="math inline">\(x = \sum_{j=1}^{k+1} c_j v_j\)</span> with <span class="math inline">\(\sum_j c_j^2 = |x|^2 = 1\)</span>, we have<br>
+<p>Now let <span class="math inline">\(B \in \mathbb R^{m\times n}\)</span> with <span class="math inline">\(\mathrm{rank}\, B \leq k\)</span>. By the rank–nullity theorem, <span class="math inline">\(\mathrm{null} B \geq n - k\)</span>. The space <span class="math inline">\(W := \mathrm{span}\{v_1, \dots, v_{k+1}\}\)</span> has dimension <span class="math inline">\(k+1\)</span>. Since <span class="math inline">\((n - k) + (k + 1) &gt; n\)</span> there must be a non-trivial intersection <span class="math inline">\(x \in \ker B \cap W\)</span> with <span class="math inline">\(|x| = 1\)</span>. Since <span class="math inline">\(Bx = 0\)</span> and <span class="math inline">\(Av_j = \sigma_j u_j\)</span>, on writing <span class="math inline">\(x = \sum_{j=1}^{k+1} c_j v_j\)</span> with <span class="math inline">\(\sum_j c_j^2 = |x|^2 = 1\)</span>, we have<br>
 <span class="math display">\[
 \begin{align}
     |(A - B)x|^2 &amp;= |Ax|^2
@@ -1520,6 +1615,9 @@ Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &
     \frac{1}{\kappa(A)} = \min_{\substack{B\in\mathbb R^{n\times n}:\\ B\text{ singular}}} \frac{\|A - B\|}{\|A\|}.
 \end{align}
 \]</span> That is, ill-conditioned matrices are close to singular, relative to their size.</p>
+<div class="exercise-solution" style="display: none;">
+<p><span class="math inline">\(B \in \mathbb R^{n\times n}\)</span> is singular if and only if <span class="math inline">\(\mathrm{rank}\, B \leq n - 1\)</span>. By <a href="#thm-l16-eckart-young" class="quarto-xref">Theorem&nbsp;<span>17.4</span></a> with <span class="math inline">\(k = n - 1\)</span>, the minimum is <span class="math inline">\(\sigma_n\)</span> (attained at <span class="math inline">\(B = A_{n-1}\)</span>). Dividing by <span class="math inline">\(\|A\| = \sigma_1\)</span> and using <span class="math inline">\(\kappa(A) = \sigma_1/\sigma_n\)</span> (<a href="#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>) gives the result.</p>
+</div>
 </div>
 </section>
 <section id="next-time." class="level2" data-number="17.4">
@@ -1553,10 +1651,47 @@ Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &
 <li>Show that <span class="math inline">\(A_k\)</span> defined in (<a href="#eq-svd-low-rank" class="quarto-xref"><span>17.4</span></a>) has rank <span class="math inline">\(\leq k\)</span>.</li>
 <li>How many numbers do we need to store in order to store <span class="math inline">\(A_k\)</span>?</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li>The only non-zero entries of <span class="math inline">\(\Sigma\)</span> are <span class="math inline">\(\Sigma_{jj} = \sigma_j\)</span> for <span class="math inline">\(j \leq r\)</span>, so the <span class="math inline">\(j^\text{th}\)</span> column of <span class="math inline">\(U\Sigma\)</span> is <span class="math inline">\(\sigma_j u_j\)</span> for <span class="math inline">\(j\leq r\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(j &gt; r\)</span>. Since row <span class="math inline">\(j\)</span> of <span class="math inline">\(V^\top\)</span> is <span class="math inline">\(v_j^\top\)</span>, <span class="math display">\[
+\begin{align}
+A &amp;= (U\Sigma)V^\top
+%
+\nonumber\\&amp;
+%
+= \sum_{j=1}^n (U\Sigma)_{\bullet,j} v_j^\top
+%
+\nonumber\\&amp;
+%
+= \sum_{j=1}^r \sigma_j u_j v_j^\top.
+\end{align}
+\]</span></li>
+<li>For any <span class="math inline">\(x\)</span>, <span class="math inline">\(A_k x = \sum_{j=1}^k \sigma_j (v_j^\top x) u_j\)</span> which belongs to the span of <span class="math inline">\(\{u_1, \dots, u_k\}\)</span>. That is, the range of <span class="math inline">\(A_k\)</span> has dimension <span class="math inline">\(\leq k\)</span>.</li>
+<li>We need <span class="math inline">\(\sigma_1,\dots,\sigma_k\)</span>, and <span class="math inline">\(u_1, \dots, u_k \in \mathbb R^m\)</span> and <span class="math inline">\(v_1,\dots,v_k\in\mathbb R^n\)</span>: that is <span class="math inline">\(k(m+n+1)\)</span> numbers instead of <span class="math inline">\(mn\)</span>.</li>
+</ol>
+</div>
 </div>
 <div id="exr-l16-svd-exists" class="difficult theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 17.7</strong></span> In the notes, we assumed that every <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> has an SVD. Prove this.</p>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exercise-hint" style="display: none;">
+<p><span class="math inline">\(A^\top A\)</span> is symmetric and so has an orthonormal basis of eigenvectors <span class="math inline">\(v_1, \dots, v_n\)</span> with eigenvalues <span class="math inline">\(\lambda_1 \geq \dots \geq \lambda_n \geq 0\)</span>. Let <span class="math inline">\(\sigma_j := \sqrt{\lambda_j}\)</span> and consider <span class="math inline">\(u_j := A v_j / \sigma_j\)</span> for <span class="math inline">\(\sigma_j &gt; 0\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Let <span class="math inline">\(v_1, \dots, v_n\)</span> and <span class="math inline">\(\lambda_j\)</span> be as in the hint (<span class="math inline">\(\lambda_j \geq 0\)</span> since <span class="math inline">\(\lambda_j |v_j|^2 = v_j^\top A^\top Av_j = |Av_j|^2\)</span>). For <span class="math inline">\(\sigma_j &gt; 0\)</span>, the vectors <span class="math inline">\(u_j := Av_j/\sigma_j\)</span> are orthonormal: <span class="math display">\[
+\begin{align}
+    u_i^\top u_j
+    %
+    &amp;= \frac{v_i^\top A^\top A v_j}{\sigma_i\sigma_j}
+    %
+    \nonumber\\&amp;
+    %
+    = \frac{\lambda_j v_i^\top v_j}{\sigma_i \sigma_j}
+    %
+    = \delta_{ij}.
+\end{align}
+\]</span> We can extend to an orthonormal basis <span class="math inline">\(u_1, \dots, u_m\)</span> of <span class="math inline">\(\mathbb R^m\)</span>. If <span class="math inline">\(\sigma_j = 0\)</span> then <span class="math inline">\(|Av_j|^2 = \lambda_j = 0\)</span> and so <span class="math inline">\(Av_j = 0\)</span>. Therefore, <span class="math inline">\(Av_j = \sigma_j u_j\)</span> for all <span class="math inline">\(j\)</span> and so <span class="math inline">\(AV = U\Sigma\)</span> where <span class="math inline">\(U = (u_1 |\cdots | u_m)\)</span>, <span class="math inline">\(V = (v_1| \cdots |v_n)\)</span> and <span class="math inline">\(\Sigma \in \mathbb R^{m\times n}\)</span> is diagonal with entries <span class="math inline">\(\sigma_j\)</span>. Since <span class="math inline">\(V\)</span> is orthogonal, <span class="math inline">\(A = U\Sigma V^T\)</span>.</p>
+</div>
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -1574,6 +1709,44 @@ x = \sum_{j=1}^n \frac{u_j \cdot b}{\sigma_j}\, v_j,
 \]</span></li>
 <li>Suppose that <span class="math inline">\(b\)</span> is perturbed to <span class="math inline">\(b + \delta b\)</span>. Show that <span class="math inline">\(|\delta x| \leq |\delta b| / \sigma_n\)</span>. Which components of <span class="math inline">\(\delta b\)</span> are amplified the most?</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p><span class="math inline">\(A^\top A = V\Sigma U^\top U \Sigma V^\top = V\Sigma^2V^\top\)</span> and so <span class="math inline">\((A^\top A)^{-1} = V\Sigma^{-2}V^\top\)</span> (since <span class="math inline">\(V\)</span> is square and orthogonal and <span class="math inline">\(\sigma_n &gt; 0\)</span>). Then <span class="math display">\[
+\begin{align}
+(A^\top A)^{-1}A^\top
+%
+&amp;= V\Sigma^{-2}V^\top V\Sigma U^\top
+%
+\nonumber\\&amp;
+%
+= V\Sigma^{-1}U^\top.
+\end{align}
+\]</span></p></li>
+<li><p><span class="math inline">\(x = A^+b = V\Sigma^{-1}U^\top b\)</span>. The vector <span class="math inline">\(U^\top b\)</span> has entries <span class="math inline">\(u_j \cdot b\)</span> and multiplying by <span class="math inline">\(\Sigma^{-1}\)</span> divides the <span class="math inline">\(j\)</span>-th entry by <span class="math inline">\(\sigma_j\)</span>. Finally, multiplying by <span class="math inline">\(V\)</span> gives the equation in the question.</p></li>
+<li><p>We have <span class="math display">\[
+\begin{align}
+\delta x &amp;= A^+\delta b
+%
+\nonumber\\&amp;
+%
+= \sum_j \frac{u_j\cdot\delta b}{\sigma_j} v_j
+\end{align}
+\]</span> and so <span class="math display">\[
+\begin{align}
+|\delta x|^2 &amp;= \sum_j \frac{(u_j \cdot \delta b)^2}{\sigma_j^2}
+%
+\nonumber\\&amp;
+%
+\leq \frac{1}{\sigma_n^2}\sum_j (u_j\cdot\delta b)^2
+%
+\nonumber\\&amp;
+%
+\leq \frac{|\delta b|^2}{\sigma_n^2}.
+\end{align}
+\]</span> Here, we used the fact that <span class="math inline">\(u_1, \dots, u_n\)</span> are orthonormal.</p></li>
+</ol>
+<p>The component of <span class="math inline">\(\delta b\)</span> along <span class="math inline">\(u_n\)</span> is amplified the most, by a factor <span class="math inline">\(1/\sigma_n\)</span>.</p>
+</div>
 </div>
 
 

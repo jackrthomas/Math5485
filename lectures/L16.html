@@ -1257,10 +1257,35 @@ Note
     a_j = \sum_{k=1}^j R_{kj} q_{k}
 \end{align}
 \tag{16.1}\]</span></span> for all <span class="math inline">\(j = 1,...,n\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>Compare the <span class="math inline">\(i\)</span>-th entries of the <span class="math inline">\(j\)</span>-th columns of <span class="math inline">\(A\)</span> and <span class="math inline">\(QR\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Since <span class="math inline">\(Q_{ik} = (q_k)_i\)</span> and <span class="math inline">\(R_{kj} = 0\)</span> for <span class="math inline">\(k &gt; j\)</span>, the <span class="math inline">\((i,j)\)</span> entry of <span class="math inline">\(QR\)</span> is <span class="math display">\[
+(QR)_{ij} = \sum_{k=1}^n Q_{ik} R_{kj} = \sum_{k=1}^j (q_k)_i R_{kj}.
+\]</span> That is, the <span class="math inline">\(j\)</span>-th column of <span class="math inline">\(QR\)</span> is <span class="math inline">\(\sum_{k=1}^j R_{kj} q_k\)</span>; a linear combination of the columns of <span class="math inline">\(Q\)</span>.</p>
+</div>
 </div>
 <p>In particular, <span class="math inline">\(a_j \in \mathrm{span}\{q_1, \dots, q_j\}\)</span> (and, if <span class="math inline">\(R_{11}, \dots, R_{jj} \not= 0\)</span>, then <span class="math inline">\(q_1, \dots, q_j\)</span> span the same space as <span class="math inline">\(a_1, \dots, a_j\)</span>).</p>
 <div id="exr-l15-QtQ" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16.2</strong></span> Let <span class="math inline">\(Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span>. Show that <span class="math inline">\((Q^\top Q)_{ij} = q_i \cdot q_j\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>We have <span class="math display">\[
+\begin{align}
+    (Q^\top Q)_{ij}
+    %
+    &amp;= \sum_{k=1}^m (Q^\top)_{ik} Q_{kj}
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^m Q_{ki} Q_{kj}
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^m (q_i)_k (q_j)_k = q_i \cdot q_j.
+\end{align}
+\]</span> Since <span class="math inline">\(I_{ij} = \delta_{ij}\)</span>, we have <span class="math inline">\(Q^\top Q = I\)</span> if and only if <span class="math inline">\(q_i \cdot q_j = \delta_{ij}\)</span> for all <span class="math inline">\(i, j\)</span>. That is, <span class="math inline">\(|q_i| = 1\)</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(q_i \cdot q_j = 0\)</span> for <span class="math inline">\(i \not= j\)</span>.</p>
+</div>
 </div>
 <p>Therefore, <span class="math inline">\(Q^\top Q = I\)</span> means exactly that <span class="math inline">\(q_i \cdot q_j = \delta_{ij}\)</span>: the columns of <span class="math inline">\(Q\)</span> are orthonormal.</p>
 <div id="exr-l15-qdota" class="theorem exercise">
@@ -1269,6 +1294,31 @@ Note
     R_{ij} = q_i \cdot a_j
 \end{align}
 \tag{16.2}\]</span></span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>Use <a href="#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a> and <a href="#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>By <a href="#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a> and since <span class="math inline">\(q_i \cdot q_k = \delta_{ik}\)</span> (<a href="#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a>), we have <span class="math display">\[
+\begin{align}
+    q_i \cdot a_j
+    %
+    &amp;= q_i \cdot \sum_{k=1}^j R_{kj} q_k
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^j R_{kj}\, q_i \cdot q_k
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^j R_{kj} \delta_{ik}
+    %
+    \nonumber\\&amp;
+    %
+    = \begin{cases} R_{ij} &amp; \text{if } i \leq j \\ 0 &amp; \text{if } i &gt; j \end{cases}.
+\end{align}
+\]</span> This is <span class="math inline">\(R_{ij}\)</span> because <span class="math inline">\(R_{ij} = 0\)</span> for <span class="math inline">\(i &gt; j\)</span>.</p>
+<p>In matrix form: <span class="math inline">\((Q^\top A)_{ij} = q_i \cdot a_j\)</span> (as in <a href="#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a>) and so this says that <span class="math inline">\(R = Q^\top A\)</span>. Indeed, <span class="math inline">\(Q^\top A = Q^\top Q R = R\)</span>.</p>
+</div>
 </div>
 <p>One way to obtain <span class="math inline">\(Q\)</span> and <span class="math inline">\(R\)</span> is the <em>Gram–Schmidt</em> process: take <span class="math inline">\(a_j\)</span>, subtract its components along <span class="math inline">\(q_1, \dots, q_{j-1}\)</span> (which give <span class="math inline">\(R_{ij} = q_i \cdot a_j\)</span>) and normalise what is left.</p>
 <p>First we take <span class="math inline">\(R_{11} := |a_1|\)</span> and <span class="math inline">\(q_1 = \frac{a_1}{|a_1|}\)</span> (so that <span class="math inline">\(q_1\)</span> is normalised): <span class="math display">\[
@@ -1416,6 +1466,39 @@ R_{jj}\, q_i \cdot q_j = q_i \cdot v_j
 </div>
 <div id="exr-l15-gs-worked" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16.4</strong></span> Compute the QR factorisation of <span class="math inline">\(A = \Big( \begin{smallmatrix} 1 &amp; 1 \\ 1 &amp; 0 \\ 0 &amp; 1\end{smallmatrix}\Big)\)</span>. Use it to solve <span class="math inline">\(\min |Ax - b|^2\)</span> with <span class="math inline">\(b = \Big(\begin{smallmatrix}1\\1\\1\end{smallmatrix}\Big)\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Gram–Schmidt gives <span class="math inline">\(R_{11} = |a_1| = \sqrt2\)</span>, <span class="math inline">\(q_1 = \frac{1}{\sqrt2}(1, 1, 0)^\top\)</span>, <span class="math inline">\(R_{12} = q_1 \cdot a_2 = \frac{1}{\sqrt2}\)</span> and <span class="math display">\[
+\begin{align}
+    v_2 &amp;= a_2 - R_{12} q_1
+    %
+    \nonumber\\&amp;
+    %
+    = (1, 0, 1)^\top - \tfrac12 (1, 1, 0)^\top
+    %
+    \nonumber\\&amp;
+    %
+    = \tfrac12 (1, -1, 2)^\top,
+\end{align}
+\]</span> so that <span class="math inline">\(R_{22} = |v_2| = \sqrt{3/2}\)</span> and <span class="math inline">\(q_2 = \frac{1}{\sqrt6}(1, -1, 2)^\top\)</span>. That is, <span class="math display">\[
+\begin{align}
+    Q &amp;=
+    %
+    \begin{pmatrix} \frac{1}{\sqrt2} &amp; \frac{1}{\sqrt6} \\ \frac{1}{\sqrt2} &amp; -\frac{1}{\sqrt6} \\ 0 &amp; \frac{2}{\sqrt6} \end{pmatrix},
+    %
+    \nonumber\\
+    %
+    R &amp;= \begin{pmatrix} \sqrt2 &amp; \frac{1}{\sqrt2} \\ 0 &amp; \sqrt{3/2} \end{pmatrix}
+\end{align}
+\]</span></p>
+<p>Then <span class="math inline">\(Q^\top b = (\sqrt2, \frac{2}{\sqrt6})^\top\)</span> and backwards substitution in <span class="math inline">\(Rx = Q^\top b\)</span> gives <span class="math display">\[
+\begin{align}
+    x_2 &amp;= \frac{2/\sqrt6}{\sqrt{3/2}} = \frac23 \nonumber\\
+    %
+    x_1 &amp;= \frac{\sqrt2 - x_2/\sqrt2}{\sqrt2} = 1 - \frac13 = \frac23.
+\end{align}
+\]</span></p>
+<p>(Check: the normal equations <span class="math inline">\(\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2\end{pmatrix} x = \begin{pmatrix} 2 \\ 2 \end{pmatrix}\)</span> give the same <span class="math inline">\(x = (\frac23, \frac23)^\top\)</span>.)</p>
+</div>
 </div>
 <div id="102734c0" class="cell" data-execution_count="12">
 <details class="code-fold">
@@ -1562,6 +1645,25 @@ Julia QR:     |V - QR| = 4.467631842559112e-15
 <p>Gram–Schmidt orthogonalises the columns of <span class="math inline">\(A\)</span> one at a time (“triangular orthogonalisation”; we find <span class="math inline">\(Q = A R^{-1}\)</span>). Householder’s method does the opposite: it applies a sequence of orthogonal matrices (reflections) to <span class="math inline">\(A\)</span> until it becomes upper triangular (“orthogonal triangularisation”; we find <span class="math inline">\(R = Q^\top A\)</span>). Since multiplying by an orthogonal matrix does not amplify errors, this is stable.</p>
 <div id="exr-multiply-Q" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16.5</strong></span> Let <span class="math inline">\(Q \in \mathbb R^{n\times n}\)</span> be orthogonal. Show that <span class="math inline">\(\kappa(Q) = 1\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Let <span class="math inline">\(Q \in \mathbb R^{n\times n}\)</span> with <span class="math inline">\(Q^\top Q = I\)</span>. For all <span class="math inline">\(x\)</span>, we have <span class="math display">\[
+\begin{align}
+    |Qx|^2
+    %
+    &amp;= (Qx)^\top Qx
+    %
+    \nonumber\\&amp;
+    %
+    = x^\top Q^\top Q x
+    %
+    \nonumber\\&amp;
+    %
+    = x^\top x = |x|^2,
+\end{align}
+\]</span> and so <span class="math inline">\(|Qx| = |x|\)</span> and <span class="math inline">\(\|Q\| = \max_{x\not=0} \frac{|Qx|}{|x|} = 1\)</span>.</p>
+<p>Since <span class="math inline">\(Q\)</span> is square and <span class="math inline">\(Q^\top Q = I\)</span>, we have <span class="math inline">\(Q^{-1} = Q^\top\)</span> and so <span class="math inline">\(QQ^\top = I\)</span>. That is, <span class="math inline">\(Q^{-1} = Q^\top\)</span> is also orthogonal and, by the same argument, <span class="math inline">\(\|Q^{-1}\| = 1\)</span>. Therefore <span class="math inline">\(\kappa(Q) = \|Q\|\,\|Q^{-1}\| = 1\)</span>.</p>
+<p>In particular, multiplying by an orthogonal matrix does not amplify errors.</p>
+</div>
 </div>
 <p>Again suppose that <span class="math inline">\(A = \begin{pmatrix} a_1 | a_2 | \cdots | a_n \end{pmatrix}\)</span>.</p>
 <p>Idea: Suppose we can find an orthogonal matrix <span class="math inline">\(P_1\)</span> such that <span class="math display">\[
@@ -1614,9 +1716,41 @@ Figure&nbsp;16.2: The Householder reflection <span class="math inline">\(P = I -
 <li>Show that <span class="math inline">\(P\)</span> is symmetric and orthogonal, and that <span class="math inline">\(P^2 = I\)</span>,</li>
 <li>Show that <span class="math inline">\(Pv = -v\)</span> and that <span class="math inline">\(Pw = w\)</span> for all <span class="math inline">\(w \in v^\perp\)</span> (i.e.&nbsp;with <span class="math inline">\(v \cdot w = 0\)</span>).</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>Since <span class="math inline">\((vv^\top)^\top = vv^\top\)</span>, we have <span class="math inline">\(P^\top = P\)</span>. Moreover, since <span class="math inline">\(v^\top v = |v|^2 = 1\)</span>, <span class="math display">\[
+\begin{align}
+P^\top P
+%
+&amp;= P^2
+%
+\nonumber\\&amp;
+%
+= I - 4vv^\top + 4v(v^\top v)v^\top = I.
+\end{align}
+\]</span></p></li>
+<li><p><span class="math inline">\(Pv = v - 2v(v^\top v) = -v\)</span> and, if <span class="math inline">\(v \cdot w = 0\)</span>, then <span class="math inline">\(Pw = w - 2v(v^\top w) = w\)</span>.</p></li>
+</ol>
+<p>That is, <span class="math inline">\(P\)</span> is the reflection across the hyperplane perpendicular to <span class="math inline">\(v\)</span> (and reflecting twice gives <span class="math inline">\(P^2 = I\)</span>).</p>
+</div>
 </div>
 <div id="exr-l15-householder-vector" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 16.7</strong></span> Let <span class="math inline">\(a, z \in \mathbb R^m\)</span> with <span class="math inline">\(|a| = |z|\)</span> and <span class="math inline">\(a \not= z\)</span>, and let <span class="math inline">\(P := I - 2vv^\top\)</span> with <span class="math inline">\(v := (a - z)/|a - z|\)</span>. Show that <span class="math inline">\(Pa = z\)</span>. Deduce that, for every <span class="math inline">\(a \not= 0\)</span>, there is a Householder reflection <span class="math inline">\(P\)</span> with <span class="math inline">\(Pa = |a| e_1\)</span> or <span class="math inline">\(Pa = -|a| e_1\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 16.7</strong></span> Let <span class="math inline">\(a, z \in \mathbb R^m\)</span> with <span class="math inline">\(|a| = |z|\)</span> and <span class="math inline">\(a \not= z\)</span>, and let <span class="math inline">\(P := I - 2vv^\top\)</span> with <span class="math inline">\(v := (a - z)/|a - z|\)</span>. Show that <span class="math inline">\(Pa = z\)</span>. Deduce that, for every <span class="math inline">\(a \not= 0\)</span>, there is a Householder reflection <span class="math inline">\(P\)</span> with <span class="math inline">\(Pa = \pm|a| e_1\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>Compute <span class="math inline">\((a + z) \cdot (a - z)\)</span> and write <span class="math inline">\(a = \frac12(a + z) + \frac12(a - z)\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Since <span class="math inline">\(|a| = |z|\)</span>, we have <span class="math inline">\((a + z) \cdot (a - z) = |a|^2 - |z|^2 = 0\)</span> and so <span class="math inline">\((a + z) \cdot v = 0\)</span>. By <a href="#exr-l15-householder-reflection" class="quarto-xref">Exercise&nbsp;<span>16.6</span></a>, <span class="math inline">\(P(a + z) = a + z\)</span> and, since <span class="math inline">\(a - z = |a - z|\, v\)</span>, <span class="math inline">\(P(a - z) = -(a - z)\)</span>. Therefore <span class="math display">\[
+\begin{align}
+    Pa &amp;= \tfrac12 P(a + z) + \tfrac12 P(a - z)
+    %
+    \nonumber\\&amp;
+    %
+    = \tfrac12 (a + z) - \tfrac12 (a - z) = z.
+\end{align}
+\]</span></p>
+<p>We choose <span class="math inline">\(z = +|a| e_1\)</span> or <span class="math inline">\(-|a| e_1\)</span>.</p>
+</div>
 </div>
 <div id="exr-l15-householder-iterate" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16.8</strong></span> &nbsp;</p>
@@ -1629,9 +1763,33 @@ P \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix} = \begin{pmatri
 <li>Show that, if <span class="math inline">\(P_1, \dots, P_n\)</span> are orthogonal, then so is <span class="math inline">\(P_n \cdots P_1\)</span>,</li>
 <li>Deduce that the process described above gives <span class="math inline">\(Q^\top = P_n \cdots P_1\)</span> orthogonal and <span class="math inline">\(R = Q^\top A\)</span> upper triangular.</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>First note that <span class="math inline">\(P^\top P = \big(\begin{smallmatrix} 1 &amp; 0 \\ 0 &amp; \hat P^\top \hat P \end{smallmatrix}\big) = I\)</span> and <span class="math display">\[
+\begin{align}
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; \hat P \end{pmatrix} \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix}
+%
+&amp;= \begin{pmatrix} \alpha &amp; b^\top \\ \hat P\, 0 &amp; \hat P B \end{pmatrix}
+%
+\nonumber\\&amp;
+%
+= \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; \hat P B \end{pmatrix}.
+\end{align}
+\]</span></p></li>
+<li><p>If <span class="math inline">\(P, Q\)</span> are orthogonal, then <span class="math inline">\((PQ)^\top PQ = Q^\top P^\top P Q = Q^\top Q = I\)</span>. The general case follows by induction.</p></li>
+<li><p>At step <span class="math inline">\(k\)</span>, we use <span class="math inline">\(P_k = \big(\begin{smallmatrix} I_{k-1} &amp; 0 \\ 0 &amp; \hat P_k \end{smallmatrix}\big)\)</span> where <span class="math inline">\(\hat P_k\)</span> maps the first column of <span class="math inline">\(A^{(k)}\)</span> to a multiple of <span class="math inline">\(e_1\)</span>. Applying 1 (with <span class="math inline">\(I_{k-1}\)</span> in place of <span class="math inline">\(1\)</span>) shows that <span class="math inline">\(P_k\)</span> is orthogonal and does not change the first <span class="math inline">\(k - 1\)</span> rows, or the zeros below the diagonal in the first <span class="math inline">\(k - 1\)</span> columns, while it creates zeros below the diagonal in column <span class="math inline">\(k\)</span>. So, after <span class="math inline">\(n\)</span> steps, <span class="math inline">\(P_n \cdots P_1 A\)</span> is upper triangular and, by 2, <span class="math inline">\(P_n \cdots P_1\)</span> is orthogonal.</p></li>
+</ol>
+</div>
 </div>
 <div id="exr-l15-householder-sign" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16.9</strong></span> Which sign should you choose in <span class="math inline">\(z = \pm|a| e_1\)</span>?</p>
+<div class="exercise-hint" style="display: none;">
+<p>Only the first entry of <span class="math inline">\(a - z\)</span> depends on the choice. What happens to it when <span class="math inline">\(a\)</span> is almost a multiple of <span class="math inline">\(e_1\)</span>?</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>If <span class="math inline">\(z = \pm|a| e_1\)</span>, then <span class="math inline">\((a - z)_1 = a_1 \mp |a|\)</span>, and <span class="math inline">\((a - z)_j = a_j\)</span> for all <span class="math inline">\(j&gt;1\)</span>. This suffers from subtractive cancellation when <span class="math inline">\(|a - z|\)</span> is tiny and <span class="math inline">\(v = (a - z)/|a - z|\)</span> becomes inaccurate.</p>
+<p>Therefore, in practice one chooses <span class="math inline">\(z := -\mathrm{sign}(a_1) |a| e_1\)</span> so that <span class="math inline">\((a - z)_1 = \mathrm{sign}(a_1)\big(|a_1| + |a|\big)\)</span> and there is no cancellation.</p>
+</div>
 </div>
 </section>
 <section id="eigenvalues-from-qr" class="level2" data-number="16.4">
@@ -1643,6 +1801,32 @@ P \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix} = \begin{pmatri
 <p>Since <span class="math inline">\(R_k = Q_k^\top A_k\)</span>, we have <span class="math inline">\(A_{k+1} = R_k Q_k = Q_k^\top A_k Q_k\)</span>.</p>
 <div id="exr-l15-qr-iteration" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16.10</strong></span> Suppose that <span class="math inline">\(Q\in \mathbb R^{m\times m}\)</span> is orthogonal. Show that <span class="math inline">\(B = Q^\top A Q\)</span> has the same eigenvalues as <span class="math inline">\(A\)</span>. Show that, if <span class="math inline">\(A\)</span> is symmetric, then so is <span class="math inline">\(B\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Suppose that <span class="math inline">\((\lambda, v)\)</span> is an eigenpair of <span class="math inline">\(A\)</span>. Then, we have <span class="math display">\[
+\begin{align}
+    B (Q^\top v) &amp;= Q^{\top} A Q (Q^\top v)
+    %
+    \nonumber\\&amp;
+    %
+    = Q^{\top} A Q (Q^\top v)
+    %
+    \nonumber\\&amp;
+    %
+    = Q^{\top} A v = \lambda (Q^\top v)
+\end{align}
+\]</span> Here, we used the fact that <span class="math inline">\(Q\)</span> is orthogonal. That is, <span class="math inline">\((\lambda, Q^\top v)\)</span> is an eigenpair of <span class="math inline">\(B\)</span>.</p>
+<p>If <span class="math inline">\(A\)</span> is symmetric then <span class="math display">\[
+\begin{align}
+    B^\top &amp;= (Q^\top A Q)^\top
+    %
+    \nonumber\\&amp;
+    %
+    = Q^\top A^\top Q
+    %
+    = Q^\top A Q = B
+\end{align}
+\]</span> and so <span class="math inline">\(B\)</span> is symmetric.</p>
+</div>
 </div>
 <p>By <a href="#exr-l15-qr-iteration" class="quarto-xref">Exercise&nbsp;<span>16.10</span></a>, every <span class="math inline">\(A_k\)</span> has the same eigenvalues as <span class="math inline">\(A\)</span>. Under suitable assumptions (for example, <span class="math inline">\(A\)</span> symmetric with eigenvalues of distinct absolute values), <span class="math inline">\(A_k\)</span> converges to a diagonal matrix, whose diagonal entries are the eigenvalues of <span class="math inline">\(A\)</span>.</p>
 <div id="exm-l15-qr-iteration" class="theorem example">
@@ -1737,6 +1921,34 @@ eigvals(A):      [1.2679491924311228, 3.000000000000001, 4.732050807568877]</cod
 <li>Deduce that the solution <span class="math inline">\(x\)</span> of the least squares problem <span class="math inline">\(\min|Ax - b|\)</span> solves <span class="math inline">\(Rx = z\)</span>, and that <span class="math inline">\(|Ax - b| = \rho\)</span>,</li>
 <li><em>Modified Gram–Schmidt</em> is <code>gram_schmidt</code> with <code>R[i, j] = Q[:, i]' * v</code> in place of <code>R[i, j] = Q[:, i]' * A[:, j]</code> (that is, we remove the component along <span class="math inline">\(q_i\)</span> from the updated vector <span class="math inline">\(v\)</span> rather than from <span class="math inline">\(a_j\)</span>). Write a function <code>modified_gram_schmidt</code>, apply it to <code>[V b]</code> with <span class="math inline">\(V\)</span> and <span class="math inline">\(b\)</span> as in <a href="#exm-l15-gs-unstable" class="quarto-xref">Example&nbsp;<span>16.2</span></a> (<span class="math inline">\(d = 10\)</span>) and solve <span class="math inline">\(Rx = z\)</span> by backwards substitution. Compare the error <span class="math inline">\(|x - c_{\rm exact}|\)</span> with the methods above. What do you notice?</li>
 </ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 1, use <a href="#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a> and <a href="#exr-l15-qdota" class="quarto-xref">Exercise&nbsp;<span>16.3</span></a>.</p>
+<p>For 2, use <a href="L15.html#exr-l14-qr" class="quarto-xref">Exercise&nbsp;<span>15.3</span></a>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>By <a href="#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a>, the first <span class="math inline">\(n\)</span> columns say that <span class="math inline">\(a_j = \sum_{k=1}^j R_{kj} q_k\)</span> for <span class="math inline">\(j = 1, \dots, n\)</span>. That is, <span class="math inline">\(A = QR\)</span>, and the last column says that <span class="math display">\[
+\begin{align}
+b &amp;= \sum_{k=1}^n z_k q_k + \rho q_{n+1}
+%
+\nonumber\\&amp;
+%
+= Qz + \rho q_{n+1}.
+\end{align}
+\]</span> Since the columns of <span class="math inline">\(\begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix}\)</span> are orthonormal (<a href="#thm-QR" class="quarto-xref">Theorem&nbsp;<span>16.1</span></a>), <a href="#exr-l15-qdota" class="quarto-xref">Exercise&nbsp;<span>16.3</span></a> gives <span class="math inline">\(z_k = q_k \cdot b\)</span>, that is, <span class="math inline">\(z = Q^\top b\)</span>.</p></li>
+<li><p>The columns of <span class="math inline">\(A\)</span> are linearly independent and so, by <a href="L15.html#exr-l14-qr" class="quarto-xref">Exercise&nbsp;<span>15.3</span></a>, <span class="math inline">\(x\)</span> solves the normal equations if and only if <span class="math inline">\(Rx = Q^\top b = z\)</span>. Then <span class="math display">\[
+\begin{align}
+Ax - b &amp;= QRx - Qz - \rho q_{n+1}
+%
+\nonumber\\&amp;
+%
+= -\rho q_{n+1}
+\end{align}
+\]</span> and so <span class="math inline">\(|Ax - b| = |\rho|\,|q_{n+1}| = \rho\)</span> (since <span class="math inline">\(\rho = R_{n+1, n+1} &gt; 0\)</span>).</p></li>
+<li><p>Modified Gram-Schmidt gives an error <span class="math inline">\(|x - c_{\rm exact}| \approx 10^{-10}\)</span>, which is as good as <code>qr</code>.</p></li>
+</ol>
+<p>This modification helps but Householder reflections are still more numerically stable.</p>
+</div>
 </div>
 
 
