@@ -468,6 +468,12 @@ window.Quarto = {
  <span class="menu-text">Midterm study guide</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/final-studyguide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Final study guide</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -537,6 +543,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-11">Study guide available</span>
 
           <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
 
@@ -1352,7 +1360,7 @@ Figure&nbsp;17.1: The matrix <span class="math inline">\(A = \begin{pmatrix} 2 &
 <p><span class="theorem-title"><strong>Theorem 17.2</strong></span> Every <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> has a singular value decomposition.</p>
 </div>
 <p>Let <span class="math inline">\(r \leq \min\{m, n\}\)</span> be the number of nonzero <span class="math inline">\(\sigma_j\)</span>. The <em>reduced SVD of <span class="math inline">\(A\)</span></em> is <span class="math inline">\(A = \tilde U \tilde\Sigma \tilde V^\top\)</span> where <span class="math inline">\(\tilde U \in \mathbb R^{m\times r}\)</span>, <span class="math inline">\(\tilde\Sigma\in \mathbb R^{r \times r}\)</span>, <span class="math inline">\(\tilde V\in\mathbb R^{n\times r}\)</span> and <span class="math inline">\(\tilde U\)</span> and <span class="math inline">\(\tilde V\)</span> have orthonormal columns and <span class="math inline">\(\tilde\Sigma\)</span> is the diagonal matrix with <span class="math inline">\(\tilde\Sigma_{jj} = \sigma_j\)</span> for <span class="math inline">\(1 \leq j \leq r\)</span>.</p>
-<p>Julia’s <code>svd</code> returns <code>F = svd(A)</code> with <code>F.U</code>, <code>F.S</code> (the vector of singular values) and <code>F.V</code>.</p>
+<p>Julia’s <code>svd</code> returns the reduced SVD <code>F = svd(A)</code> with <code>F.U</code>, <code>F.S</code> (the vector of singular values) and <code>F.V</code>.</p>
 <div id="b17eb103" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1506,7 +1514,7 @@ AA^\top &amp;= U\Sigma V^\top V \Sigma^\top U^\top
 \end{align}
 \]</span> and <span class="math inline">\(\Sigma\Sigma^\top \in \mathbb R^{m\times m}\)</span> is diagonal. Similarly, <span class="math inline">\(A^\top A = V(\Sigma^\top\Sigma)V^\top\)</span>. As in <a href="L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, the columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are therefore eigenvectors of <span class="math inline">\(AA^\top\)</span> and <span class="math inline">\(A^\top A\)</span> with eigenvalues <span class="math inline">\(\sigma_j^2\)</span> (or <span class="math inline">\(0\)</span>).</p></li>
 <li><p>For all <span class="math inline">\(x\)</span>, let <span class="math inline">\(y := V^\top x\)</span>, so that <span class="math inline">\(|y| = |x|\)</span>. Then <span class="math inline">\(|Ax| = |U\Sigma y| = |\Sigma y|\)</span> and, as <span class="math inline">\(x\)</span> runs over all non-zero vectors, so does <span class="math inline">\(y\)</span>. Therefore <span class="math inline">\(\|A\| = \|\Sigma\| = \sigma_1\)</span> (as for diagonal matrices in <a href="L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>: <span class="math inline">\(|\Sigma y|^2 = \sum_{j \leq r} \sigma_j^2 y_j^2 \leq \sigma_1^2 |y|^2\)</span> with equality for <span class="math inline">\(y = e_1\)</span>).</p></li>
-<li><p>We know <span class="math inline">\(\det U = \det V = 1\)</span> and the determinant of diagonal matrices is the product of the diagonal so <span class="math display">\[
+<li><p>We know <span class="math inline">\(|\det U| = |\det V| = 1\)</span> and the determinant of diagonal matrices is the product of the diagonal so <span class="math display">\[
 \begin{align}
 |\det A|
 %
@@ -1691,7 +1699,7 @@ A &amp;= (U\Sigma)V^\top
 \end{align}
 \]</span> We can extend to an orthonormal basis <span class="math inline">\(u_1, \dots, u_m\)</span> of <span class="math inline">\(\mathbb R^m\)</span>. If <span class="math inline">\(\sigma_j = 0\)</span> then <span class="math inline">\(|Av_j|^2 = \lambda_j = 0\)</span> and so <span class="math inline">\(Av_j = 0\)</span>. Therefore, <span class="math inline">\(Av_j = \sigma_j u_j\)</span> for all <span class="math inline">\(j\)</span> and so <span class="math inline">\(AV = U\Sigma\)</span> where <span class="math inline">\(U = (u_1 |\cdots | u_m)\)</span>, <span class="math inline">\(V = (v_1| \cdots |v_n)\)</span> and <span class="math inline">\(\Sigma \in \mathbb R^{m\times n}\)</span> is diagonal with entries <span class="math inline">\(\sigma_j\)</span>. Since <span class="math inline">\(V\)</span> is orthogonal, <span class="math inline">\(A = U\Sigma V^T\)</span>.</p>
 </div>
-<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>

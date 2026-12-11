@@ -1,0 +1,477 @@
+---
+title: "Final (Fall 2025)"
+after-lecture: 18
+---
+
+<!--
+Past exam questions for the exercise bank (collected by extras/collect_exercises.jl, run automatically before each render).
+
+* From the Fall 2025 final (source: _Fall-2025/Math5485-Fall-2025/Math5485-final.ipynb, solutions from
+  Math5485-final-solutions.ipynb in the same folder). Small fixes to the solutions: "Lebesgue polynomials"
+  -> Lagrange polynomials (B1), j = 0, ..., n (B4), S'_0(x_0) = m_0 (C5); \bm -> \mathbf.
+* Each question is a top-level `::: {.exam-question label="..."}` block, labelled
+  "Final (Fall 2025): Question <label>" in the bank. Sections B, C and D are one block each,
+  as in midterm-2025.qmd.
+* `after-lecture: 18` places this paper after Lecture 18 (the last lecture) in the bank.
+* Already in the bank (so not repeated here): A3 (Quiz 1, with 2026 in place of 2025).
+* Plots are the saved outputs of the exam notebook, in past-papers/final-2025/ (paths are
+  relative to exercises/exercises.qmd).
+* Solutions are available in the bank immediately.
+-->
+
+::: {.exam-question label="A1"}
+
+*Compulsory section, 2 pts.* Suppose that the speed of light in a vacuum is $c = 2.9979 \times 10^8$ meters per second (this is exact to $5$ significant digits). In Physics, $c$ is often approximated by $3 \times 10^8$ meters per second. Write down a formula for the relative error in this approximation. Don't simplify your expression.
+
+::: {.exercise-solution style="display: none;"}
+
+The relative error is
+$$
+\left| \frac{c - 3 \times 10^8}{c} \right| = \frac{3 - 2.9979}{2.9979}.
+$$
+
+:::
+
+:::
+
+::: {.exam-question label="A2"}
+
+*Compulsory section, 2 pts.* Suppose that $\xi = g(\xi)$ is a fixed point of a twice continuously differentiable function $g$ with $g'(\xi) = 0$. Further suppose that $x_{n+1} = g(x_n)$ converges to $\xi$. What is the order of convergence?
+
+::: {.exercise-solution style="display: none;"}
+
+At least quadratic: by Taylor's theorem, there exists $\eta_n$ between $x_n$ and $\xi$ such that
+$$
+x_{n+1} - \xi = g(x_n) - g(\xi) = \frac{g''(\eta_n)}{2} (x_n - \xi)^2.
+$$
+
+:::
+
+:::
+
+::: {.exam-question label="A4"}
+
+*Compulsory section, 5 pts.*\
+*(i)* Show that $f(x) = \cos(x) - 2x$ has a root $\xi \in [0, \frac\pi2]$,\
+*(ii)* Write the root as a fixed point of some contraction $g \colon [0, \frac\pi2] \to [0, \frac\pi2]$,\
+*(iii)* Does the iteration $x_{n+1} := g(x_n)$ converge for all $x_1 \in [0, \frac\pi2]$?
+
+::: {.exercise-solution style="display: none;"}
+
+*(i)* $f$ is a continuous function on $[0, \frac\pi2]$ that changes sign: $f(0) = 1$ and $f(\frac\pi2) = -\pi$. Therefore, there exists a root $\xi \in (0, \frac\pi2)$.
+
+*(ii)* We have $\xi = \frac12 \cos \xi$, and $g \colon [0, \frac\pi2] \to [0, \frac12] \subset [0, \frac\pi2]$ defined by $g(x) = \frac12 \cos x$ is a contraction: $|g'(x)| = |{-\frac12} \sin x| \leq \frac12 < 1$.
+
+*(iii)* Yes, by the contraction mapping theorem.
+
+:::
+
+:::
+
+::: {.exam-question label="A5"}
+
+*Compulsory section, 2 pts.* True or false: there exists a continuous function $f$ with a root in $[a,b]$ and $f(a) f(b) > 0$? Why?
+
+::: {.exercise-solution style="display: none;"}
+
+True. Any continuous function with $f(a), f(b) \neq 0$ and exactly two roots in $[a,b]$ satisfies these conditions (e.g. $f(x) = x^2 - \frac14$ on $[-1, 1]$).
+
+:::
+
+:::
+
+::: {.exam-question label="A6"}
+
+*Compulsory section, 2 pts.* True or false: all continuous functions $f \colon [a,b] \to \mathbb R$ have fixed points $\xi = f(\xi)$? Why?
+
+::: {.exercise-solution style="display: none;"}
+
+False. For example, $f(x) = x + 1$ has no fixed points.
+
+:::
+
+:::
+
+::: {.exam-question label="A7"}
+
+*Compulsory section, 5 pts.* For a fixed constant $\alpha > 0$, consider the iteration $x_{n+1} = 2x_n - \alpha x_n^2$.\
+*(i)* Suppose $(x_n) \to \xi$. Show that $\xi$ is either $0$ or $\alpha^{-1}$.\
+*(ii)* Show that $(x_n) \to \alpha^{-1}$ for all $x_1$ sufficiently close to $\alpha^{-1}$.
+
+::: {.exercise-solution style="display: none;"}
+
+*(i)* Because $x \mapsto 2x - \alpha x^2$ is continuous, we have $\xi = 2\xi - \alpha \xi^2$ and so $\alpha \xi^2 = \xi$. Thus $\xi = 0$ or $\xi = \alpha^{-1}$.
+
+*(ii)* Define $g(x) = 2x - \alpha x^2$. Since $g'(\alpha^{-1}) = 2 - 2\alpha\alpha^{-1} = 0$ and $g'$ is continuous, there exists an interval around $\alpha^{-1}$ on which $|g'| \leq \frac12$, so $g$ is a contraction there (and maps the interval to itself). Therefore, by the contraction mapping theorem, $x_n \to \alpha^{-1}$ as $n \to \infty$.
+
+(This is Newton's method for $f(x) = \frac1x - \alpha$: a way of computing $\alpha^{-1}$ without division.)
+
+:::
+
+:::
+
+::: {.exam-question label="A8"}
+
+*Compulsory section, 5 pts.* The conversion from degrees Fahrenheit to degrees Celsius is linear: $f(x) = ax + b$ where $x$ is the temperature in Fahrenheit and $f(x)$ is the corresponding temperature in Celsius. Given $f(-40) = -40$ and $f(32) = 0$, what is $68^\circ$F in Celsius?
+
+::: {.exercise-solution style="display: none;"}
+
+Consider $f$ as the interpolant of the values $\{0, -40\}$ on $X = \{32, -40\}$. In Newton form, we have
+$$
+f(x) = f(32) + \frac{f(32) - f(-40)}{32 - (-40)} (x - 32) = \frac{40}{72} (x - 32).
+$$
+When $x = 68$, we have $f(68) = \frac{40}{72} \cdot 36 = 20$.
+
+:::
+
+:::
+
+::: {.exam-question label="A9"}
+
+*Compulsory section, 5 pts.* Show that approximating the following integral with the composite trapezoid rule on the $n-1$ intervals $[k, k+1]$ for $k = 1, \dots, n-1$ gives
+$$
+I = \int_1^n \log(x) \,\mathrm{d}x \approx \log n! - \frac12 \log n.
+$$
+
+::: {.exercise-solution style="display: none;"}
+
+We have
+$$
+\begin{align}
+    I &= \sum_{k=1}^{n-1} \int_k^{k+1} \log(x) \,\mathrm{d}x \nonumber\\
+    &\approx \sum_{k=1}^{n-1} \frac{(k+1) - k}{2} \left[ \log k + \log(k+1) \right] \nonumber\\
+    &= \frac12 \left[ (\log 1 + \log 2) + (\log 2 + \log 3) + \dots + (\log(n-1) + \log n) \right] \nonumber\\
+    &= \log 1 + \log 2 + \dots + \log n - \frac12 \log n \nonumber\\
+    &= \log n! - \frac12 \log n. \nonumber
+\end{align}
+$$
+(Since $I = n \log n - n + 1$, this is related to Stirling's approximation of $n!$.)
+
+:::
+
+:::
+
+::: {.exam-question label="A10"}
+
+*Compulsory section, 5 pts.* The error function is defined as
+$$
+\mathrm{erf}(x) = \frac{2}{\sqrt\pi} \int_0^x e^{-t^2} \,\mathrm{d}t.
+$$
+What is the approximation to $\mathrm{erf}$ if you use the *(i)* rectangular rule and the *(ii)* trapezoid rule on the single interval $[0, x]$?
+
+::: {.exercise-solution style="display: none;"}
+
+*(i)* $\displaystyle \frac{2}{\sqrt\pi} \int_0^x e^{-t^2} \,\mathrm{d}t \approx \frac{2}{\sqrt\pi} \left[ (x - 0) e^{-0^2} \right] = \frac{2x}{\sqrt\pi}$.
+
+*(ii)* $\displaystyle \frac{2}{\sqrt\pi} \int_0^x e^{-t^2} \,\mathrm{d}t \approx \frac{2}{\sqrt\pi} \cdot \frac{x - 0}{2} \left[ e^{-0^2} + e^{-x^2} \right] = \frac{x}{\sqrt\pi} \left( 1 + e^{-x^2} \right)$.
+
+:::
+
+:::
+
+::: {.exam-question label="A11"}
+
+*Compulsory section, 5 pts.* Recall that Gauss quadrature rules are of the form $\int_{-1}^1 f(x) \,\mathrm{d}x \approx \sum_{j=0}^n w_j f(x_j)$ where $X = \{x_0, \dots, x_n\}$ are the zeros of the Legendre polynomial $P_{n+1}$. This rule is exact for all polynomials of degree at most $2n+1$.
+
+Notice that $P_{n+1}(x) = \prod_{j=0}^n (x - x_j)$ and consider $q(x) := \prod_{j=1}^n (x - x_j)$. Using the fact that $P_{n+1}$ is orthogonal to $q$, we have
+$$
+0 = \int_{-1}^1 P_{n+1}(x) q(x) \,\mathrm{d}x = \int_{-1}^1 (x - x_0) \prod_{j=1}^n (x - x_j)^2 \,\mathrm{d}x.
+$$
+Use this to show that $x_0 \in [-1, 1]$. (The same argument applies to all the roots, so $X \subset [-1, 1]$.)
+
+::: {.exercise-solution style="display: none;"}
+
+If $x_0 \notin [-1, 1]$, then $x \mapsto x - x_0$ is either positive on the whole interval $[-1, 1]$ or negative on the whole interval. Since $\prod_{j=1}^n (x - x_j)^2 \geq 0$ is a polynomial which is not identically zero, we then have
+$$
+\left| \int_{-1}^1 (x - x_0) \prod_{j=1}^n (x - x_j)^2 \,\mathrm{d}x \right| > 0,
+$$
+contradicting the fact that this is zero. As a result, $x_0 \in [-1, 1]$.
+
+:::
+
+:::
+
+::: {.exam-question label="A12"}
+
+*Compulsory section, 5 pts.* Use the polynomial $\ell_X(x)^2$, where $\ell_X(x) = \prod_{j=0}^n (x - x_j)$ is the node polynomial of the Gauss nodes from Question A11, to show that the $n+1$ point Gauss quadrature rule is **not** exact for all polynomials of degree $2n+2$.
+
+::: {.exercise-solution style="display: none;"}
+
+First note that $\ell_X(x)^2$ is a polynomial of degree $2(n+1) = 2n+2$. If the Gauss quadrature rule were exact for $\ell_X^2$, then
+$$
+\int_{-1}^1 \ell_X(x)^2 \,\mathrm{d}x = \sum_{j=0}^n w_j \ell_X(x_j)^2 = 0.
+$$
+However, the integral of a non-negative polynomial that is not identically zero over an interval of positive length is strictly positive: a contradiction.
+
+:::
+
+:::
+
+::: {.exam-question label="B"}
+
+*Optional section, 30 pts.* **Lebesgue Constants.** We define $\|f\|_{L^\infty} := \max_{x \in [a,b]} |f(x)|$ and let $\mathcal P_n$ be the set of all polynomials of degree at most $n$. We denote by $I_Xf$ the degree $n$ polynomial interpolation of $f \colon [a,b] \to \mathbb R$ on $X = \{x_0 < \dots < x_n\}$: i.e. we have $I_Xf \in \mathcal P_n$ and $I_Xf(x_j) = f(x_j)$ for all $j = 0, \dots, n$.
+
+1. **[2 points]** Write down the formula for $I_Xf$ in terms of Lagrange polynomials.
+
+The *Lebesgue constant for $X$* is the smallest number $\Lambda_n = \Lambda_n(X)$ such that
+$$
+\| I_Xf \|_{L^\infty} \leq \Lambda_n \| f \|_{L^\infty}. \tag{B.1}
+$$
+
+2. **[5 points]** Show that
+$$
+\| I_Xf \|_{L^\infty} \leq \Big( \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)| \Big) \| f \|_{L^\infty}
+$$
+and explain why this means that $\Lambda_n \leq \max\limits_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)|$.
+3. **[3 points]** Use Question 1 to show that $I_X(f + g) = I_Xf + I_Xg$ and $I_X(\alpha f) = \alpha I_Xf$ for all functions $f, g$ and constants $\alpha$.
+4. **[5 points]** Explain why $I_Xp_n = p_n$ for all polynomials $p_n$ of degree at most $n$.
+
+Suppose that $p_n^\star$ is the polynomial of degree $n$ such that
+$$
+\| f - p_n^\star \|_{L^\infty} = \min_{p_n \in \mathcal P_n} \| f - p_n \|_{L^\infty},
+$$
+i.e. $p_n^\star$ is the best polynomial approximation to $f$ in $\mathcal P_n$. Notice, by the triangle inequality, we have
+$$
+\| f - I_Xf \|_{L^\infty} = \| f - p_n^\star + p_n^\star - I_Xf \|_{L^\infty} \leq \| f - p_n^\star \|_{L^\infty} + \| p_n^\star - I_Xf \|_{L^\infty}. \tag{B.4}
+$$
+
+5. **[10 points]** Use (B.1), (B.4) and Questions 3 and 4 to show that
+$$
+\| f - I_Xf \|_{L^\infty} \leq (1 + \Lambda_n) \| f - p_n^\star \|_{L^\infty}. \tag{B.5}
+$$
+6. **[5 points]** In the following, we plot the Lebesgue constants for interpolation in *(i)* equispaced points on $[-1, 1]$ (black), and *(ii)* Chebyshev nodes (red). Which set of constants grows faster as a function of $n$? Explain your answer with reference to (B.5).
+
+![](past-papers/final-2025/B6-lebesgue.png){loading="lazy" width=60%}
+
+::: {.exercise-solution style="display: none;"}
+
+1. $I_Xf(x) = \sum_{j=0}^n f(x_j) \ell_j(x)$ where $\ell_j$ are the Lagrange polynomials: $\ell_j(x) = \prod_{k \neq j} \frac{x - x_k}{x_j - x_k}$.
+2. We have
+$$
+\begin{align}
+    \| I_Xf \|_{L^\infty} &= \max_{x \in [a,b]} \Big| \sum_{j=0}^n f(x_j) \ell_j(x) \Big| \nonumber\\
+    &\leq \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)| \Big( \max_j |f(x_j)| \Big) \nonumber\\
+    &\leq \Big( \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)| \Big) \| f \|_{L^\infty}. \nonumber
+\end{align}
+$$
+Since $C := \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)|$ is a number for which $\| I_Xf \|_{L^\infty} \leq C \| f \|_{L^\infty}$ for all $f$, and $\Lambda_n$ is the smallest such number, we must have $\Lambda_n \leq C$. (In fact, $\Lambda_n = C$: this is the formula used for the plot.)
+3. We have
+$$
+I_X(f + \alpha g) = \sum_{j=0}^n \big[ f(x_j) + \alpha g(x_j) \big] \ell_j = \sum_{j=0}^n f(x_j) \ell_j + \alpha \sum_{j=0}^n g(x_j) \ell_j = I_Xf + \alpha I_Xg,
+$$
+which contains both statements (take $\alpha = 1$, or $f = 0$).
+4. $I_Xp_n$ is a polynomial of degree at most $n$ with $I_Xp_n(x_j) = p_n(x_j)$ for all $j = 0, \dots, n$. So $I_Xp_n - p_n \in \mathcal P_n$ has $n+1$ distinct zeros and must be the zero polynomial: $I_Xp_n = p_n$.
+5. By (B.4), Question 4 ($p_n^\star = I_Xp_n^\star$), Question 3 and (B.1),
+$$
+\begin{align}
+    \| f - I_Xf \|_{L^\infty} &\leq \| f - p_n^\star \|_{L^\infty} + \| I_X p_n^\star - I_Xf \|_{L^\infty} \nonumber\\
+    &= \| f - p_n^\star \|_{L^\infty} + \| I_X(p_n^\star - f) \|_{L^\infty} \nonumber\\
+    &\leq \| f - p_n^\star \|_{L^\infty} + \Lambda_n \| p_n^\star - f \|_{L^\infty} \nonumber\\
+    &= (1 + \Lambda_n) \| f - p_n^\star \|_{L^\infty}. \nonumber
+\end{align}
+$$
+6. The constants for equispaced points (black) grow exponentially (a straight line on the semi-log plot), while those for Chebyshev nodes (red) grow very slowly (logarithmically). By (B.5), interpolation in Chebyshev nodes is always nearly as good as the best polynomial approximation, whereas for equispaced points the factor $1 + \Lambda_n$ can be huge: this is consistent with the Runge phenomenon (interpolation in equispaced points can diverge even for smooth functions, while interpolation in Chebyshev points converges).
+
+:::
+
+:::
+
+::: {.exam-question label="C"}
+
+*Optional section, 30 pts.* **Hermite cardinal functions and cubic splines.** In lectures, we saw the *Lagrange cardinal polynomials* $\ell_j(x)$ (polynomials with $\ell_j(x_k) = \delta_{jk}$) and the *cardinal functions for piecewise linear interpolation* ("hat functions"). In this part, we consider the cardinal functions for Hermite interpolation on $\{t_0, t_1, t_2, t_3\}$ where $t_0 = t_1 := 0$ and $t_2 = t_3 := 1$.
+
+We define the *Hermite cardinal functions* $H_0, H_1, K_0, K_1 \colon [0,1] \to \mathbb R$ as the cubic polynomials such that
+$$
+\begin{align}
+    H_0(0) = 1, \quad H_0(1) = 0, \quad H'_0(0) = 0, \quad H'_0(1) = 0, \tag{C.1}\\
+    H_1(0) = 0, \quad H_1(1) = 1, \quad H'_1(0) = 0, \quad H'_1(1) = 0, \tag{C.2}\\
+    K_0(0) = 0, \quad K_0(1) = 0, \quad K'_0(0) = 1, \quad K'_0(1) = 0, \tag{C.3}\\
+    K_1(0) = 0, \quad K_1(1) = 0, \quad K'_1(0) = 0, \quad K'_1(1) = 1. \tag{C.4}
+\end{align}
+$$
+
+1. **[4 points]** Explain in words why these conditions uniquely define $H_0, H_1, K_0, K_1$.
+
+Hint: to help visualise, here is a plot of these functions (left: $H_0$, $H_1$; right: $K_0$, $K_1$, together with $x$ and $x - 1$ (dashed), so that we can see that $K_0'(0) = 1$ and $K_1'(1) = 1$):
+
+![](past-papers/final-2025/C1-cardinal.png){loading="lazy" width=80%}
+
+2. **[4 points]** Write down the divided difference table for $H_0(t)$.
+3. **[4 points]** Hence or otherwise show that $H_0(t) = 2t^3 - 3t^2 + 1$.
+
+A similar argument (you do not need to prove) gives
+$$
+H_1(t) = -2t^3 + 3t^2, \qquad K_0(t) = t^3 - 2t^2 + t, \qquad K_1(t) = t^3 - t^2.
+$$
+
+Let $f \colon [-1, 1] \to \mathbb R$ be some function and $X = \{x_0 < \dots < x_n\}$ be equispaced points with $x_0 = -1$ and $x_n = 1$. We define $h := \frac2n = x_{i+1} - x_i$. In this question we will prove that there exists an $S \colon [-1, 1] \to \mathbb R$ such that
+
+*(i)* $S$ is two times continuously differentiable,\
+*(ii)* $S(x_i) = f(x_i)$ for $i = 0, \dots, n$,\
+*(iii)* $S$ is a cubic polynomial on each subinterval $[x_i, x_{i+1}]$, and\
+*(iv)* $S'(x_0) = f'(x_0)$ and $S'(x_n) = f'(x_n)$.
+
+Such a function is called a *cubic spline (with clamped boundary conditions)*.
+
+4. **[6 points]** Fix an interval $[x_i, x_{i+1}]$ for some $i = 0, \dots, n-1$ and consider the change of variables $t = \frac{x - x_i}{h}$. Show that the function
+$$
+S_i(x) := f(x_i) H_0(t) + f(x_{i+1}) H_1(t) + h \big( m_i K_0(t) + m_{i+1} K_1(t) \big) \tag{C.7}
+$$
+is a cubic polynomial with $S_i(x_i) = f(x_i)$, $S_i(x_{i+1}) = f(x_{i+1})$, $S'_i(x_i) = m_i$, and $S'_i(x_{i+1}) = m_{i+1}$.
+
+To obtain a cubic spline $S \colon [-1, 1] \to \mathbb R$, we define $S(x) = S_i(x)$ if $x \in [x_i, x_{i+1}]$.
+
+5. **[2 points]** Explain why $m_0 = f'(x_0)$ and $m_n = f'(x_n)$.
+6. **[2 points]** Explain why $S$ and $S'$ are continuous on $[-1, 1]$.
+
+One can show that
+$$
+\begin{align}
+    h^2 S''_i(x_i) &= 6 \big( f(x_{i+1}) - f(x_i) \big) - 2h \big( m_{i+1} + 2m_i \big) \nonumber\\
+    h^2 S''_i(x_{i+1}) &= -6 \big( f(x_{i+1}) - f(x_i) \big) + 2h \big( 2m_{i+1} + m_i \big). \nonumber
+\end{align}
+$$
+In order to enforce continuity of the second derivatives of $S$, we require $S''_{i-1}(x_i) = S''_i(x_i)$ for each $i = 1, \dots, n-1$ which is equivalent to
+$$
+m_{i-1} + 4m_i + m_{i+1} = 3 \frac{f(x_{i+1}) - f(x_{i-1})}{h} \tag{C.9}
+$$
+(you do not need to prove this).
+
+7. **[4 points]** Show that (C.9) for $i = 1, \dots, n-1$ can be written as $A\mathbf m = \mathbf b$, where $\mathbf m = (m_1, \dots, m_{n-1})^\top$ and
+$$
+A = \begin{pmatrix}
+    4 & 1 & & \\
+    1 & 4 & \ddots & \\
+    & \ddots & \ddots & 1 \\
+    & & 1 & 4
+\end{pmatrix}.
+$$
+
+It turns out that $A$ is invertible and so there exists a unique $\mathbf m$ with $A\mathbf m = \mathbf b$, and so there exists a unique cubic spline satisfying the conditions *(i)*–*(iv)*. Moreover, we can compute the cubic spline by using `m = A \ b` in Julia and evaluating (C.7).
+
+8. **[4 points]** For smooth functions $f$, this cubic spline interpolation converges with rate $O(n^{-4})$. In the following we compute the cubic spline interpolation of $f(x) = \cos(10x)$ on $[-1, 1]$ and plot the approximation errors as a function of $n$ (dots), together with $150 n^{-4}$ (dashed). What scaling do we use for the graph (i.e. linear, log-y, or log-log)?
+
+![](past-papers/final-2025/C8-spline-error.png){loading="lazy" width=60%}
+
+::: {.exercise-solution style="display: none;"}
+
+1. These polynomials are the solutions to Hermite interpolation problems of the form we saw in lectures: the interpolation set is $\{\{0, 0, 1, 1\}\}$ and we specify the values of the function and of its derivative at these points. In class we saw that there is a unique solution in $\mathcal P_3$ to this problem.
+2. Using $H_0[0, 0] = H_0'(0) = 0$ and $H_0[1, 1] = H_0'(1) = 0$:
+$$
+\begin{array}{c|cccc}
+    t_i & H_0[t_i] & \text{1st} & \text{2nd} & \text{3rd} \\ \hline
+    0 & 1 & & & \\
+      & & 0 & & \\
+    0 & 1 & & -1 & \\
+      & & -1 & & 2 \\
+    1 & 0 & & 1 & \\
+      & & 0 & & \\
+    1 & 0 & & &
+\end{array}
+$$
+($H_0[0,1] = \frac{0 - 1}{1 - 0} = -1$, $H_0[0,0,1] = \frac{-1 - 0}{1 - 0} = -1$, $H_0[0,1,1] = \frac{0 - (-1)}{1 - 0} = 1$, $H_0[0,0,1,1] = \frac{1 - (-1)}{1 - 0} = 2$.)
+3. In Newton form,
+$$
+H_0(t) = 1 + 0 \cdot t - t^2 + 2t^2(t - 1) = 2t^3 - 3t^2 + 1.
+$$
+4. $S_i$ is a cubic polynomial in $t$, and $t$ is a linear function of $x$, so $S_i$ is a cubic polynomial in $x$. When $x = x_i$ we have $t = 0$, and when $x = x_{i+1}$ we have $t = 1$. Moreover, $\frac{\mathrm{d}t}{\mathrm{d}x} = h^{-1}$. Therefore
+$$
+\begin{align}
+    S_i(x_i) &= f(x_i) H_0(0) + f(x_{i+1}) H_1(0) + h \big( m_i K_0(0) + m_{i+1} K_1(0) \big) = f(x_i), \nonumber\\
+    S_i(x_{i+1}) &= f(x_i) H_0(1) + f(x_{i+1}) H_1(1) + h \big( m_i K_0(1) + m_{i+1} K_1(1) \big) = f(x_{i+1}), \nonumber\\
+    S_i'(x_i) &= h^{-1} f(x_i) H_0'(0) + h^{-1} f(x_{i+1}) H_1'(0) + m_i K_0'(0) + m_{i+1} K_1'(0) = m_i, \nonumber\\
+    S_i'(x_{i+1}) &= h^{-1} f(x_i) H_0'(1) + h^{-1} f(x_{i+1}) H_1'(1) + m_i K_0'(1) + m_{i+1} K_1'(1) = m_{i+1}, \nonumber
+\end{align}
+$$
+using (C.1)–(C.4).
+5. We have $S'(x_0) = S'_0(x_0) = m_0$ and $S'(x_n) = S'_{n-1}(x_n) = m_n$, and we require $S'(x_0) = f'(x_0)$ and $S'(x_n) = f'(x_n)$.
+6. Since each $S_i$ is a polynomial, $S$ and $S'$ are continuous on each interval $[x_i, x_{i+1}]$; we only need continuity across the nodes. We have $S_i(x_{i+1}) = f(x_{i+1}) = S_{i+1}(x_{i+1})$, so $S$ is continuous, and $S_i'(x_{i+1}) = m_{i+1} = S_{i+1}'(x_{i+1})$, so $S'$ is continuous.
+7. Since $m_0 = f'(x_0)$, the equation (C.9) with $i = 1$ reads
+$$
+4m_1 + m_2 = b_1 := 3 \frac{f(x_2) - f(x_0)}{h} - f'(x_0).
+$$
+For $i = 2, \dots, n-2$, (C.9) reads $m_{i-1} + 4m_i + m_{i+1} = b_i := 3 \frac{f(x_{i+1}) - f(x_{i-1})}{h}$, which is row $i$ of $A\mathbf m = \mathbf b$. Finally, since $m_n = f'(x_n)$, (C.9) with $i = n-1$ reads
+$$
+m_{n-2} + 4m_{n-1} = b_{n-1} := 3 \frac{f(x_n) - f(x_{n-2})}{h} - f'(x_n).
+$$
+Putting this together, we get $A\mathbf m = \mathbf b$.
+8. It is a log-log plot. If $y = Cn^{-4}$, then $\log y = \log C - 4 \log n$, which is a straight line (with slope $-4$) on a log-log plot.
+
+:::
+
+:::
+
+::: {.exam-question label="D"}
+
+*Optional section, 30 pts.* **Linear systems of equations.**
+
+1. **[6 points]** Find the $LU$ decomposition of
+$$
+A = \begin{pmatrix}
+    2 & 1 & 0 & 0 \\
+    1 & 2 & 1 & 0 \\
+    0 & 1 & 2 & 1 \\
+    0 & 0 & 1 & 2
+\end{pmatrix}.
+$$
+2. **[6 points]** Hence solve $A\mathbf x = \mathbf b$ with $\mathbf b = (12, -24, 8, 26)^\top$.
+3. **[3 points]** You may have noticed that when $A$ is tridiagonal (as in Question 1), then $L$ and $U$ are bidiagonal, with $L$ only having non-zero entries on the diagonal and lower diagonal and $U$ only having non-zero entries on the diagonal and upper diagonal. Explain why this is true in general.
+4. **[3 points]** If $A \in \mathbb R^{n\times n}$ is a tridiagonal matrix, what is the computational cost of solving $A\mathbf x = \mathbf b$ using the $LU$ decomposition and forwards and backwards substitution?\
+(a) $O(n)$\
+(b) $O(n^2)$\
+(c) $O(n^3)$
+
+Recall that the SVD of $A \in \mathbb R^{m\times n}$ is $A = P\Sigma Q^\top$ where $P \in \mathbb R^{m\times m}$ is orthogonal ($PP^\top = P^\top P = I$), $\Sigma \in \mathbb R^{m\times n}$ is diagonal with *singular values* $\sigma_i := \Sigma_{ii}$, $\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r \geq 0$, and $r := \min\{m, n\}$, and $Q \in \mathbb R^{n\times n}$ is orthogonal.
+
+5. **[4 points]** What are the singular values of the following matrix?
+$$
+\begin{pmatrix}
+    1 & 0 \\
+    1 & 0 \\
+    1 & 0
+\end{pmatrix}
+$$
+
+Recall that $\|A\| := \max_{\mathbf x \neq 0} \frac{|A\mathbf x|}{|\mathbf x|}$ where $|\mathbf x| := \sqrt{\sum_i x_i^2}$.
+
+6. **[4 points]** Use the SVD of $A$, together with the fact that $|\mathbf u|^2 = \sum_{i=1}^m u_i^2 = \mathbf u^\top \mathbf u$, to show that
+$$
+\|A\|^2 = \max_{\mathbf y \neq 0} \frac{|P\Sigma \mathbf y|^2}{|\mathbf y|^2} = \max_{\mathbf y \neq 0} \frac{\sum_i \sigma_i^2 y_i^2}{\sum_i y_i^2}.
+$$
+7. **[2 points]** Hence show that $\|A\| = \sigma_1$.
+8. **[2 points]** Two matrices $A, B \in \mathbb R^{512\times 512}$ represent the following two grayscale images. Which matrix has singular values which decay faster? Why?
+
+![](past-papers/final-2025/D8-images.png){loading="lazy" width=70%}
+
+::: {.exercise-solution style="display: none;"}
+
+1. Gaussian elimination: subtract $\frac12$ row 1 from row 2, then $\frac23$ (new) row 2 from row 3, then $\frac34$ (new) row 3 from row 4. This gives
+$$
+A = \begin{pmatrix}
+    1 & 0 & 0 & 0 \\
+    \frac12 & 1 & 0 & 0 \\
+    0 & \frac23 & 1 & 0 \\
+    0 & 0 & \frac34 & 1
+\end{pmatrix}
+\begin{pmatrix}
+    2 & 1 & 0 & 0 \\
+    0 & \frac32 & 1 & 0 \\
+    0 & 0 & \frac43 & 1 \\
+    0 & 0 & 0 & \frac54
+\end{pmatrix}.
+$$
+2. First solve $L\mathbf y = \mathbf b$ by forwards substitution: $y_1 = 12$, $y_2 = -24 - \frac12 \cdot 12 = -30$, $y_3 = 8 - \frac23 \cdot (-30) = 28$, $y_4 = 26 - \frac34 \cdot 28 = 5$. Then solve $U\mathbf x = \mathbf y$ by backwards substitution: $x_4 = \frac{5}{5/4} = 4$, $x_3 = \frac{28 - 4}{4/3} = 18$, $x_2 = \frac{-30 - 18}{3/2} = -32$, $x_1 = \frac{12 - (-32)}{2} = 22$. That is, $\mathbf x = (22, -32, 18, 4)^\top$ (check: the second row gives $22 - 64 + 18 = -24$).
+3. In step $k$ of Gaussian elimination (without pivoting), suppose that the remaining matrix is still tridiagonal. Then the only non-zero entry below the pivot in column $k$ is in row $k+1$, so the only non-zero multiplier is $\ell_{k+1,k}$: column $k$ of $L$ has non-zero entries only on the diagonal and the lower diagonal. Moreover, row $k$ has non-zero entries only in columns $k$ and $k+1$, so subtracting $\ell_{k+1,k}$ times row $k$ from row $k+1$ only changes the entries $(k+1, k)$ (which becomes $0$) and $(k+1, k+1)$. No new non-zero entries are created ("no fill-in"), so the remaining matrix stays tridiagonal; by induction this holds at every step. Finally, row $k$ of $U$ is row $k$ of the matrix at step $k$, which has non-zero entries only in columns $k$ and $k+1$: so $U$ is upper bidiagonal.
+4. (a) $O(n)$. By Question 3, each of the $n-1$ elimination steps only computes one multiplier $\ell_{k+1,k}$ and updates one entry $u_{k+1,k+1}$: a fixed number of operations per step. Forwards and backwards substitution with bidiagonal $L$ and $U$ also need only a fixed number of operations per row (e.g. $x_k = (y_k - u_{k,k+1} x_{k+1}) / u_{kk}$). So the total cost is $O(n)$ (compared to $O(n^3)$ for a general dense matrix).
+5. The singular values are the square roots of the eigenvalues of $A^\top A = \begin{pmatrix} 3 & 0 \\ 0 & 0 \end{pmatrix}$, so $\sigma_1 = \sqrt3$ and $\sigma_2 = 0$. (Alternatively, $A = P\Sigma Q^\top$ with $Q = I$, $\Sigma = \begin{pmatrix} \sqrt3 & 0 \\ 0 & 0 \\ 0 & 0 \end{pmatrix}$ and $P$ any orthogonal matrix whose first column is $\frac{1}{\sqrt3}(1, 1, 1)^\top$.)
+6. Let $\mathbf x \neq 0$ and $\mathbf y := Q^\top \mathbf x$. Since $Q$ is orthogonal, $|\mathbf y|^2 = \mathbf x^\top QQ^\top \mathbf x = |\mathbf x|^2$ and, as $\mathbf x$ ranges over all non-zero vectors in $\mathbb R^n$, so does $\mathbf y$ (since $Q^\top$ is invertible). Since $A\mathbf x = P\Sigma Q^\top \mathbf x = P\Sigma \mathbf y$, we have
+$$
+\|A\|^2 = \max_{\mathbf x \neq 0} \frac{|A\mathbf x|^2}{|\mathbf x|^2} = \max_{\mathbf y \neq 0} \frac{|P\Sigma \mathbf y|^2}{|\mathbf y|^2}.
+$$
+Since $P$ is orthogonal, $|P\Sigma \mathbf y|^2 = \mathbf y^\top \Sigma^\top P^\top P \Sigma \mathbf y = |\Sigma \mathbf y|^2$ and, since $\Sigma$ is diagonal, $(\Sigma \mathbf y)_i = \sigma_i y_i$ for $i \leq r$ (and $0$ otherwise). Therefore $|P\Sigma \mathbf y|^2 = \sum_{i=1}^r \sigma_i^2 y_i^2$.
+7. Since $\sigma_i \leq \sigma_1$ for all $i$, we have $\frac{\sum_i \sigma_i^2 y_i^2}{\sum_i y_i^2} \leq \sigma_1^2$ for all $\mathbf y \neq 0$, and so $\|A\|^2 \leq \sigma_1^2$. Moreover, $\mathbf y = \mathbf e_1$ gives exactly $\sigma_1^2$. So $\|A\| = \sigma_1$.
+8. The chessboard $B$. Each row of the chessboard is one of only two patterns (white-black-white-... or black-white-black-...), so $B$ has rank $2$ and only two non-zero singular values: $\sigma_3 = \sigma_4 = \dots = 0$ (up to small errors from the edges of the squares when the image is resized). The photograph $A$ has a lot of detail (fur, shading, background) which cannot be described by a few rows, so its singular values decay much more slowly. (This is why the SVD can compress the chessboard perfectly with $2$ terms, while we need many more terms to get a good approximation of the photograph.)
+
+:::
+
+:::
