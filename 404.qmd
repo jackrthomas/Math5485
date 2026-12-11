@@ -1,0 +1,13 @@
+---
+title: "Page not found"
+toc: false
+---
+
+It seems you are lost... you might as well draw some digits:
+
+```{=html}
+<iframe src="https://thomaslabs.co.uk/digits/" title="Draw a digit" loading="lazy"
+        style="width: 100%; max-width: 420px; height: 640px; border: 1px solid #ccc; border-radius: 8px; display: block; margin: 1em auto;"></iframe>
+```
+
+Or go back to the [home page](index.qmd), or use the links on the side.

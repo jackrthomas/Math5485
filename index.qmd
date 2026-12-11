@@ -4,12 +4,20 @@ These are the lecture notes for Math 5485: Introduction to Numerical Methods I, 
 
 Use the links on the side or navigate by chapter:
 
-* Chapter 1: <a href="lectures/L01.html#sec-chapter-1" class="btn btn-outline-primary btn-sm"><i class="bi bi-book"></i> An Introduction to Numerical Analysis</a>
-* Chapter 2: <a href="lectures/L03.html#sec-chapter-2" class="btn btn-outline-primary btn-sm"><i class="bi bi-book"></i> Solving Nonlinear Equations in 1d</a>
-* Chapter 3: <a href="lectures/L06.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-book"></i> Polynomial Interpolation</a>
-* Chapter 4: <a href="lectures/L10.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-book"></i> Numerical Quadrature</a>
-* Chapter 5: <a href="lectures/L13.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-book"></i> Linear systems of equations</a>
+* Chapter 1: <a href="lectures/L01.html#sec-chapter-1" class="btn btn-chapter btn-ch1 btn-sm"><i class="bi bi-book"></i> An Introduction to Numerical Analysis</a>
+* Chapter 2: <a href="lectures/L03.html#sec-chapter-2" class="btn btn-chapter btn-ch2 btn-sm"><i class="bi bi-book"></i> Solving Nonlinear Equations in 1d</a>
+* Chapter 3: <a href="lectures/L06.html" class="btn btn-chapter btn-ch3 btn-sm"><i class="bi bi-book"></i> Polynomial Interpolation</a>
+* Chapter 4: <a href="lectures/L10.html" class="btn btn-chapter btn-ch4 btn-sm"><i class="bi bi-book"></i> Numerical Quadrature</a>
+* Chapter 5: <a href="lectures/L13.html" class="btn btn-chapter btn-ch5 btn-sm"><i class="bi bi-book"></i> Numerical Methods for Linear Algebra</a>
 
 Useful links: 
 
 {{< include extras/_useful-links.html >}}
+
+## Presentation Prize:
+
+Congratulations to Rohan Kuruvila for winning the best presentation prize for his talk on "PageRank"
+
+![Rohan collecting his prize](images/Rohan.jpeg)
+
+(The best presentation was voted for by the class)

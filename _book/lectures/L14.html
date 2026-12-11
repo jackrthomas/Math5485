@@ -364,6 +364,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">SVD examples</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -527,6 +539,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
 
           <span class="banner-item" data-date="2026-12-01">Lecture 16: QR factorisation online</span>
 
@@ -1124,7 +1138,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L01.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L14.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pivoted LU decomposition</span></a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pivoted LU decomposition</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
-<p class="subtitle lead">Lecture 14: Chapter 5: Linear systems of equations</p>
+<p class="subtitle lead">Lecture 14: Chapter 5: Numerical Linear Algebra</p>
 </div>
 
 
@@ -1323,6 +1337,41 @@ x\\y\\z
 \end{pmatrix}. \nonumber
 \end{align}
 \]</span></p>
+<div class="exercise-solution" style="display: none;">
+<p><em>Step 1.</em> <span class="math inline">\(u_1 = (2,3,4)\)</span> and <span class="math inline">\(\ell_1 = (1, 2, 2)^\top\)</span> (the first column divided by <span class="math inline">\(2\)</span>). Then <span class="math display">\[
+\begin{align}
+    A^{(2)} &amp;= A - \ell_1 u_1
+    %
+    \nonumber\\&amp;
+    %
+    = \begin{pmatrix} 2&amp;3&amp;4\\4&amp;5&amp;10\\4&amp;8&amp;2\end{pmatrix} - \begin{pmatrix} 2&amp;3&amp;4\\4&amp;6&amp;8\\4&amp;6&amp;8\end{pmatrix}
+    %
+    \nonumber\\&amp;
+    %
+    = \left(\begin{array}{c|cc} 0&amp;0&amp;0\\ \hline 0&amp;-1&amp;2\\0&amp;2&amp;-6\end{array}\right).
+\end{align}
+\]</span> <em>Step 2.</em> <span class="math inline">\(u_2 = (0,-1,2)\)</span> and <span class="math inline">\(\ell_2 = (0, 1, -2)^\top\)</span> (the second column divided by <span class="math inline">\(-1\)</span>), so that <span class="math inline">\(A^{(3)} = A^{(2)} - \ell_2 u_2 = \mathrm{diag}(0,0,-2)\)</span>.</p>
+<p><em>Step 3.</em> <span class="math inline">\(u_3 = (0,0,-2)\)</span> and <span class="math inline">\(\ell_3 = (0,0,1)^\top\)</span>. Hence <span class="math display">\[
+L = \begin{pmatrix} 1&amp;0&amp;0\\2&amp;1&amp;0\\2&amp;-2&amp;1\end{pmatrix},\qquad U = \begin{pmatrix} 2&amp;3&amp;4\\0&amp;-1&amp;2\\0&amp;0&amp;-2\end{pmatrix}.
+\]</span></p>
+<p><em>Forwards substitution</em> (<span class="math inline">\(Ly = b\)</span>): <span class="math display">\[
+\begin{align}
+    y_1 &amp;= 1 \nonumber\\
+    %
+    y_2 &amp;= 0 - 2y_1 = -2, \nonumber\\
+    %
+    y_3 &amp;= -1 - 2y_1 + 2y_2 = -7.
+\end{align}
+\]</span></p>
+<p><em>Backwards substitution</em> (<span class="math inline">\(Ux = y\)</span>): <span class="math display">\[
+\begin{align}
+    x_3 &amp;= \frac{-7}{-2} = \frac72, \nonumber\\
+    -x_2 + 2x_3 &amp;= -2, \nonumber\\
+    2x_1 + 3x_2 + 4x_3 &amp;= 1.
+\end{align}
+\]</span> This gives <span class="math inline">\(x_2 = 9\)</span> and <span class="math inline">\(x_1 = \frac{1 - 27 - 14}{2} = -20\)</span>.</p>
+<p>So <span class="math inline">\(x = (-20, 9, \frac72)^\top\)</span>.</p>
+</div>
 </div>
 <div id="ca2fbaa7" class="cell" data-execution_count="21">
 <details class="code-fold">
@@ -1364,6 +1413,18 @@ x\\y\\z
     A = \begin{pmatrix} 1 &amp; 2 &amp; -3 \\ 0 &amp; 1 &amp; -1 \\ 1 &amp; 1 &amp; 0 \end{pmatrix}
 \end{align*}
 \]</span> by hand, and check your answer with <code>LU_decomp</code>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Step 1: <span class="math inline">\(u_1 = (1, 2, -3)\)</span> (first row) and <span class="math inline">\(\ell_1 = (1, 0, 1)^\top\)</span> (first column divided by <span class="math inline">\(u_{11} = 1\)</span>). Then <span class="math display">\[
+\begin{align*}
+    A - \ell_1 u_1 = \begin{pmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; -1 &amp; 3 \end{pmatrix}.
+\end{align*}
+\]</span> Step 2: <span class="math inline">\(u_2 = (0, 1, -1)\)</span> and <span class="math inline">\(\ell_2 = (0, 1, -1)^\top\)</span>, leaving <span class="math inline">\(u_{33} = 3 - 1 = 2\)</span>. Therefore <span class="math display">\[
+\begin{align*}
+    L = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 1 &amp; -1 &amp; 1 \end{pmatrix}, \qquad
+    U = \begin{pmatrix} 1 &amp; 2 &amp; -3 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 2 \end{pmatrix},
+\end{align*}
+\]</span> and one can check that <span class="math inline">\(LU = A\)</span>.</p>
+</div>
 </div>
 <div id="32c805cd" class="cell" data-execution_count="23">
 <details class="code-fold">
@@ -1387,7 +1448,7 @@ A = \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2 &amp; 0 &amp; 2 &amp; -13 \\
 \end{align}
 \]</span></p>
 <div class="exercise-solution" style="display: none;">
-<p>The first row of <span class="math inline">\(U\)</span> is <span class="math inline">\(u_1 = (2, 0, 4, 3)\)</span> and so the first column of <span class="math inline">\(L\)</span> is <span class="math inline">\(\ell_1 = (1, -1, 1/2, -2)^\intercal\)</span> (the first column of <span class="math inline">\(A\)</span> divided by <span class="math inline">\((u_1)_1\)</span>). Therefore, we have</p>
+<p>The first row of <span class="math inline">\(U\)</span> is <span class="math inline">\(u_1 = (2, 0, 4, 3)\)</span> and so the first column of <span class="math inline">\(L\)</span> is <span class="math inline">\(\ell_1 = (1, -1, 1/2, -2)^\top\)</span> (the first column of <span class="math inline">\(A\)</span> divided by <span class="math inline">\((u_1)_1\)</span>). Therefore, we have</p>
 <p><span class="math display">\[
 \begin{align}
 A^{(2)} := A - \ell_1 u_1 &amp;= \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2 &amp; 0 &amp; 2 &amp; -13 \\ 1 &amp; 15 &amp; 2 &amp; -4.5 \\ -4 &amp; 5 &amp; -7 &amp; -10 \end{pmatrix}
@@ -1561,6 +1622,15 @@ PL = \big( L_{p(i),j} \big) = \begin{pmatrix}
 \end{pmatrix} \begin{pmatrix} x\\y\\z\end{pmatrix} = \begin{pmatrix}0\\1\\-1\end{pmatrix}.
 \end{align}
 \]</span></p>
+<div class="exercise-hint" style="display: none;">
+<p><span class="math inline">\(Pb = (b_{p(1)}, b_{p(2)}, b_{p(3)})^\top\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>By <a href="#exm-l13-plu" class="quarto-xref">Example&nbsp;<span>14.1</span></a>, <span class="math inline">\(p = (3,2,1)\)</span> and so <span class="math inline">\(Pb = (b_3, b_2, b_1)^\top = (-1, 1, 0)^\top\)</span>.</p>
+<p><em>Forwards substitution</em> (<span class="math inline">\((PL)y = Pb\)</span>): <span class="math inline">\(y_1 = -1\)</span>, <span class="math inline">\(y_2 = 1\)</span>, <span class="math inline">\(y_3 = 0 - \frac12 y_1 = \frac12\)</span>.</p>
+<p><em>Backwards substitution</em> (<span class="math inline">\(Ux = y\)</span>): <span class="math inline">\(\frac12 x_3 = \frac12\)</span> gives <span class="math inline">\(x_3 = 1\)</span>, then <span class="math inline">\(2x_2 + x_3 = 1\)</span> gives <span class="math inline">\(x_2 = 0\)</span>, and <span class="math inline">\(2x_1 + 3x_3 = -1\)</span> gives <span class="math inline">\(x_1 = -2\)</span>.</p>
+<p>So <span class="math inline">\(x = (-2, 0, 1)^\top\)</span>. You can check: <span class="math inline">\(-2 + 2 = 0\)</span>, <span class="math inline">\(0 + 1 = 1\)</span>, <span class="math inline">\(-4 + 3 = -1\)</span>.</p>
+</div>
 </div>
 <div id="68296f5a" class="cell" data-execution_count="26">
 <details class="code-fold">
@@ -1738,6 +1808,36 @@ LU = \begin{pmatrix} -\epsilon &amp; 1 \\ 1 &amp; 0 \end{pmatrix} \begin{pmatrix
 <li>A real matrix <span class="math inline">\(A\)</span> is symmetric (i.e.&nbsp;<span class="math inline">\(A^T = A\)</span>) if and only if there exists orthogonal <span class="math inline">\(P\)</span> (i.e.&nbsp;<span class="math inline">\(P^{-1} = P^T\)</span>) and diagonal <span class="math inline">\(\Lambda\)</span> such that <span class="math inline">\(A = P\Lambda P^T\)</span>. Show that the columns of <span class="math inline">\(P\)</span> are eigenvectors of <span class="math inline">\(A\)</span>,</li>
 <li>Show that, for symmetric matrices <span class="math inline">\(A\)</span>, the operator norm <span class="math inline">\(\|A\|\)</span> is equal to <span class="math inline">\(\max_i |\lambda_i|\)</span> where <span class="math inline">\((\lambda_i)\)</span> are the eigenvalues of <span class="math inline">\(A\)</span>.</li>
 </ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 1, <span class="math inline">\(\|A\| \geq |Ae_j|\)</span> for each standard basis vector <span class="math inline">\(e_j\)</span>; apply this to <span class="math inline">\(A\)</span> and to <span class="math inline">\(A^{-1}\)</span>.</p>
+<p>For 6, use that <span class="math inline">\(|Px| = |x|\)</span> for orthogonal <span class="math inline">\(P\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p><em>1.</em> Let <span class="math inline">\(0 &lt; \epsilon &lt; 1\)</span>. For <span class="math inline">\(L_\epsilon = \begin{pmatrix} 1 &amp; 0\\ -\epsilon^{-1} &amp; 1\end{pmatrix}\)</span> we have <span class="math inline">\(L_\epsilon^{-1} = \begin{pmatrix} 1 &amp; 0\\ \epsilon^{-1} &amp; 1\end{pmatrix}\)</span> and so <span class="math display">\[
+\begin{align}
+    \|L_\epsilon\| &amp;\geq |L_\epsilon e_1| = \sqrt{1 + \epsilon^{-2}},
+    %
+    \nounumber\\
+    %
+    \|L_\epsilon^{-1}\| &amp;\geq |L_\epsilon^{-1}e_1| = \sqrt{1+\epsilon^{-2}}.
+\end{align}
+\]</span> This means <span class="math inline">\(\kappa(L_\epsilon) \geq 1 + \epsilon^{-2} \to \infty\)</span> as <span class="math inline">\(\epsilon\to0\)</span>.</p>
+<p>Moreover, we have <span class="math display">\[
+\begin{align}
+    U_\epsilon = \begin{pmatrix} -\epsilon &amp; 1\\ 0 &amp; \epsilon^{-1} - 1\end{pmatrix},
+    %
+    \quad \text{and} \quad
+    %
+    U_\epsilon^{-1} = \begin{pmatrix} -\epsilon^{-1} &amp; \frac{1}{1-\epsilon}\\ 0 &amp; \frac{\epsilon}{1-\epsilon}\end{pmatrix}
+\end{align}
+\]</span> and so <span class="math inline">\(\|U_\epsilon\| \geq |U_\epsilon e_2| &gt; \epsilon^{-1} - 1\)</span> and <span class="math inline">\(\|U_\epsilon^{-1}\| \geq |U_\epsilon^{-1} e_1| = \epsilon^{-1}\)</span>. Therefore, <span class="math inline">\(\kappa(U_\epsilon) &gt; \epsilon^{-1}(\epsilon^{-1} - 1) \to\infty\)</span>.</p>
+<p><em>2.</em> For <span class="math inline">\(x\not= 0\)</span>, <span class="math inline">\(\hat x := \frac{x}{|x|}\)</span> satisfies <span class="math inline">\(|\hat x| = 1\)</span> and <span class="math inline">\(\frac{|Ax|}{|x|} = |A\hat x|\)</span>. Therefore, the set of values <span class="math inline">\(\{ \frac{|Ax|}{|x|} : x \not= 0 \}\)</span> is equal to <span class="math inline">\(\{ |Ay| : |y| = 1\}\)</span> and so taking the max over each gives the same value.</p>
+<p><em>3.</em> For all <span class="math inline">\(x\)</span>, <span class="math inline">\(|ABx| \leq \|A\|\,|Bx| \leq \|A\|\,\|B\|\,|x|\)</span>. Dividing by <span class="math inline">\(|x|\)</span> and maximising gives <span class="math inline">\(\|AB\|\leq\|A\|\|B\|\)</span>. By iterating this inequality, we get <span class="math inline">\(\|A^{k}\| \leq \|A\|\,\|A^{k-1}\| \leq \|A\|^k\)</span>.</p>
+<p><em>4.</em> Let <span class="math inline">\(D = \mathrm{diag}(d_1,\dots,d_n)\)</span>. Then <span class="math inline">\(|Dx|^2 = \sum_i d_i^2x_i^2 \leq (\max_i |d_i|)^2|x|^2\)</span> and so <span class="math inline">\(\|D\| \leq \max_i|d_i|\)</span>. Choosing <span class="math inline">\(x = e_{i^\star}\)</span> where <span class="math inline">\(|d_{i^\star}| = \max_i |d_i|\)</span> shows that <span class="math inline">\(\|D\| = \max_i|d_i|\)</span>.</p>
+<p><em>5.</em> If <span class="math inline">\(A = P\Lambda P^T\)</span> with <span class="math inline">\(P^T = P^{-1}\)</span>, then <span class="math inline">\(AP = P\Lambda\)</span>. The <span class="math inline">\(i\)</span>-th column of this equation reads <span class="math inline">\(A p_i = \Lambda_{ii} p_i\)</span> where <span class="math inline">\(p_i\)</span> is the <span class="math inline">\(i\)</span>-th column of <span class="math inline">\(P\)</span>. Since <span class="math inline">\(P\)</span> is invertible, <span class="math inline">\(p_i \not= 0\)</span> and so <span class="math inline">\(p_i\)</span> is an eigenvector of <span class="math inline">\(A\)</span> with eigenvalue <span class="math inline">\(\lambda_i = \Lambda_{ii}\)</span>. Moreover, <span class="math inline">\(\det(\lambda I - A) = \det\big(P(\lambda I - \Lambda)P^T\big) = \prod_i(\lambda - \lambda_i)\)</span>, so these are all of the eigenvalues of <span class="math inline">\(A\)</span>.</p>
+<p><em>6.</em> We have <span class="math inline">\(|P^\top x|^2 = x^\top P P^\top x = |x|^2\)</span> and <span class="math inline">\(|Ax| = |P\Lambda P^\top x| = |\Lambda (P^\top x)|\)</span>. As <span class="math inline">\(x\)</span> runs over all nonzero vectors, so does <span class="math inline">\(P^\top x\)</span>, and therefore <span class="math inline">\(\|A\| = \|\Lambda\| = \max_i|\lambda_i|\)</span> by 4 and 5.</p>
+<p>(The same proof works for <em>normal</em> matrices (<span class="math inline">\(A^*A = AA^*\)</span>) over <span class="math inline">\(\mathbb C\)</span>, which are exactly the matrices <span class="math inline">\(A = U\Lambda U^*\)</span> with <span class="math inline">\(U\)</span> unitary.)</p>
+</div>
 </div>
 </section>
 <section id="next-time." class="level2" data-number="14.6">
@@ -1772,6 +1872,15 @@ LU = \begin{pmatrix} -\epsilon &amp; 1 \\ 1 &amp; 0 \end{pmatrix} \begin{pmatrix
 C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp; -4 \end{pmatrix}
 \end{align}
 \]</span> using the largest pivot at each step, and check your answer with <code>lu(C)</code>. Use your answer to compute <span class="math inline">\(\det C\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p><em>Step 1.</em> The largest entry in column 1 is <span class="math inline">\(15\)</span>, so <span class="math inline">\(p(1) = 2\)</span>, <span class="math inline">\(u_1 = (15, 0, -6)\)</span> and <span class="math inline">\(\ell_1 = (0, 1, \frac13)^\top\)</span>. Then <span class="math inline">\(A^{(2)} = C - \ell_1 u_1\)</span> has rows <span class="math inline">\((0,6,-10)\)</span>, <span class="math inline">\((0,0,0)\)</span>, <span class="math inline">\((0,1,-2)\)</span>.</p>
+<p><em>Step 2.</em> The largest entry in column 2 is <span class="math inline">\(6\)</span>, so <span class="math inline">\(p(2) = 1\)</span>, <span class="math inline">\(u_2 = (0,6,-10)\)</span> and <span class="math inline">\(\ell_2 = (1, 0, \frac16)^\top\)</span>. Then <span class="math inline">\(A^{(3)} = A^{(2)} - \ell_2 u_2\)</span> has only one nonzero entry: <span class="math inline">\(A^{(3)}_{33} = -2 + \frac{10}{6} = -\frac13\)</span>.</p>
+<p><em>Step 3.</em> <span class="math inline">\(p(3) = 3\)</span>, <span class="math inline">\(u_3 = (0, 0, -\frac13)\)</span> and <span class="math inline">\(\ell_3 = (0,0,1)^\top\)</span>. Therefore, <span class="math inline">\(p = (2,1,3)\)</span> and <span class="math display">\[
+PL = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ \frac13 &amp; \frac16 &amp; 1 \end{pmatrix}, \qquad
+U = \begin{pmatrix} 15 &amp; 0 &amp; -6 \\ 0 &amp; 6 &amp; -10 \\ 0 &amp; 0 &amp; -\frac13 \end{pmatrix},
+\]</span> which agrees with <code>lu(C)</code> (<code>F.L</code> is <span class="math inline">\(PL\)</span>, <code>F.U</code> is <span class="math inline">\(U\)</span> and <code>F.p</code> is <span class="math inline">\(p\)</span>).</p>
+<p>We have <span class="math inline">\(\det P = -1\)</span> (we swap one pair of rows), <span class="math inline">\(\det L = 1\)</span> (product of the eigenvalues = <span class="math inline">\(1 \cdot 1 \cdot 1\)</span>), and <span class="math inline">\(\det U = 15\cdot 6 \cdot (-\frac13)\)</span> and so <span class="math inline">\(\det C = -30\)</span>.</p>
+</div>
 </div>
 <div id="exr-l13-cond-properties" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 14.7</strong></span> Let <span class="math inline">\(A\)</span> be invertible.</p>
@@ -1780,6 +1889,13 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 <li>Show that, if <span class="math inline">\(A\)</span> is symmetric with eigenvalues <span class="math inline">\((\lambda_i)\)</span>, then <span class="math inline">\(\kappa(A) = \max_i |\lambda_i| / \min_i |\lambda_i|\)</span>,</li>
 <li>Compute <span class="math inline">\(\kappa(A)\)</span> for <span class="math inline">\(A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}\)</span> and check your answer with <code>cond(A)</code>.</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>By <a href="#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, <span class="math inline">\(1 = \|I\| = \|A A^{-1}\| \leq \|A\| \|A^{-1}\| = \kappa(A)\)</span>. Also <span class="math inline">\(\|\alpha A\| = |\alpha| \|A\|\)</span> and <span class="math inline">\((\alpha A)^{-1} = \alpha^{-1} A^{-1}\)</span>, so <span class="math inline">\(\kappa(\alpha A) = |\alpha| |\alpha|^{-1} \|A\|\|A^{-1}\| = \kappa(A)\)</span>.</p></li>
+<li><p>If <span class="math inline">\(A = P\Lambda P^T\)</span>, then <span class="math inline">\(A^{-1} = P\Lambda^{-1}P^T\)</span> is symmetric with eigenvalues <span class="math inline">\((\lambda_i^{-1})\)</span>. By <a href="#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, <span class="math inline">\(\|A\| = \max_i |\lambda_i|\)</span> and <span class="math inline">\(\|A^{-1}\| = \max_i |\lambda_i|^{-1} = 1/\min_i |\lambda_i|\)</span>.</p></li>
+<li><p>The eigenvalues are <span class="math inline">\(3\)</span> (eigenvector <span class="math inline">\((1,1)^\top\)</span>) and <span class="math inline">\(1\)</span> (eigenvector <span class="math inline">\((1,-1)^\top\)</span>), so <span class="math inline">\(\kappa(A) = 3\)</span>.</p></li>
+</ol>
+</div>
 </div>
 
 
@@ -2467,6 +2583,67 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
 
 </script>
 
+<style>
+  .visitor-digits canvas { height: 1.6em; vertical-align: middle; }
+</style>
+<script>
+// Visitor counter in the sidebar, under "Edit this page": the number of browsers that have opened
+// this website, written with handwritten digits drawn by the class at https://thomaslabs.co.uk/digits
+// (the server side is visit.php in the input-digits project). Each browser is counted once: it
+// remembers this in localStorage. The server stores only the number.
+(function () {
+  const URL = 'https://thomaslabs.co.uk/digits/visit.php';
+  const KEY = 'math5485-visitor-counted';
+  const lists = document.querySelectorAll('.toc-actions ul');
+  if (!lists.length) return;
+
+  let isNew = false;
+  try { isNew = !localStorage.getItem(KEY); } catch (e) { /* no localStorage: only read */ }
+
+  // a 28x28 handwritten digit (0 = background, 255 = ink), in the colour of the text, side margins trimmed
+  function glyph(px, color) {
+    let j0 = 28, j1 = -1;
+    for (let i = 0; i < 28; i++) for (let j = 0; j < 28; j++)
+      if (px[28 * i + j] > 0) { if (j < j0) j0 = j; if (j > j1) j1 = j; }
+    if (j1 < 0) { j0 = 0; j1 = 27; }
+    j0 = Math.max(0, j0 - 2); j1 = Math.min(27, j1 + 2);
+    const w = j1 - j0 + 1, c = document.createElement('canvas');
+    c.width = w; c.height = 28;
+    const g = c.getContext('2d'), im = g.createImageData(w, 28);
+    const rgb = (color.match(/\d+/g) || [0, 0, 0]).map(Number);
+    for (let i = 0; i < 28; i++) for (let j = 0; j < w; j++) {
+      const k = 4 * (w * i + j);
+      im.data[k] = rgb[0]; im.data[k + 1] = rgb[1]; im.data[k + 2] = rgb[2];
+      im.data[k + 3] = px[28 * i + j0 + j];
+    }
+    g.putImageData(im, 0, 0);
+    return c;
+  }
+
+  fetch(URL, { method: isNew ? 'POST' : 'GET', cache: 'no-store' })
+    .then(r => r.json())
+    .then(res => {
+      if (typeof res.count !== 'number') return;
+      if (isNew) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+      lists.forEach(ul => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'toc-action'; a.href = 'https://thomaslabs.co.uk/digits/';
+        a.title = 'Visitors to this website, written with digits drawn by the class. Draw some more!';
+        a.innerHTML = '<i class="bi bi-people"></i>Visitors: ';
+        li.appendChild(a); ul.appendChild(li);
+        const span = document.createElement('span'); span.className = 'visitor-digits';
+        const color = getComputedStyle(a).color;
+        String(res.count).split('').forEach((ch, i) => {
+          const px = res.glyphs && res.glyphs[i];
+          span.appendChild(px ? glyph(px, color) : document.createTextNode(ch));
+        });
+        a.appendChild(span);
+      });
+    })
+    .catch(() => { /* offline or server down: no counter */ });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

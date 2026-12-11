@@ -364,6 +364,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">SVD examples</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -523,6 +535,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
 
           <span class="banner-item" data-date="2026-12-01">Lecture 16: QR factorisation online</span>
 
@@ -1813,7 +1827,7 @@ Note
 <div class="exercise-solution" style="display:none;">
 <p><a href="https://jack.thomaslabs.co.uk/teaching/Math5485-Fall-2025/A3%20Solutions.html">Solution</a></p>
 </div>
-<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<div class="exr-difficult" aria-label="This exercise is more difficult" tabindex="0">
 <span class="exr-difficult-icon" aria-hidden="true">◆</span>
 <div class="exr-difficult-tip" role="tooltip">
 <p><strong>This exercise is more difficult</strong></p>
@@ -2523,6 +2537,67 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
 
 </script>
 
+<style>
+  .visitor-digits canvas { height: 1.6em; vertical-align: middle; }
+</style>
+<script>
+// Visitor counter in the sidebar, under "Edit this page": the number of browsers that have opened
+// this website, written with handwritten digits drawn by the class at https://thomaslabs.co.uk/digits
+// (the server side is visit.php in the input-digits project). Each browser is counted once: it
+// remembers this in localStorage. The server stores only the number.
+(function () {
+  const URL = 'https://thomaslabs.co.uk/digits/visit.php';
+  const KEY = 'math5485-visitor-counted';
+  const lists = document.querySelectorAll('.toc-actions ul');
+  if (!lists.length) return;
+
+  let isNew = false;
+  try { isNew = !localStorage.getItem(KEY); } catch (e) { /* no localStorage: only read */ }
+
+  // a 28x28 handwritten digit (0 = background, 255 = ink), in the colour of the text, side margins trimmed
+  function glyph(px, color) {
+    let j0 = 28, j1 = -1;
+    for (let i = 0; i < 28; i++) for (let j = 0; j < 28; j++)
+      if (px[28 * i + j] > 0) { if (j < j0) j0 = j; if (j > j1) j1 = j; }
+    if (j1 < 0) { j0 = 0; j1 = 27; }
+    j0 = Math.max(0, j0 - 2); j1 = Math.min(27, j1 + 2);
+    const w = j1 - j0 + 1, c = document.createElement('canvas');
+    c.width = w; c.height = 28;
+    const g = c.getContext('2d'), im = g.createImageData(w, 28);
+    const rgb = (color.match(/\d+/g) || [0, 0, 0]).map(Number);
+    for (let i = 0; i < 28; i++) for (let j = 0; j < w; j++) {
+      const k = 4 * (w * i + j);
+      im.data[k] = rgb[0]; im.data[k + 1] = rgb[1]; im.data[k + 2] = rgb[2];
+      im.data[k + 3] = px[28 * i + j0 + j];
+    }
+    g.putImageData(im, 0, 0);
+    return c;
+  }
+
+  fetch(URL, { method: isNew ? 'POST' : 'GET', cache: 'no-store' })
+    .then(r => r.json())
+    .then(res => {
+      if (typeof res.count !== 'number') return;
+      if (isNew) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+      lists.forEach(ul => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'toc-action'; a.href = 'https://thomaslabs.co.uk/digits/';
+        a.title = 'Visitors to this website, written with digits drawn by the class. Draw some more!';
+        a.innerHTML = '<i class="bi bi-people"></i>Visitors: ';
+        li.appendChild(a); ul.appendChild(li);
+        const span = document.createElement('span'); span.className = 'visitor-digits';
+        const color = getComputedStyle(a).color;
+        String(res.count).split('').forEach((ch, i) => {
+          const px = res.glyphs && res.glyphs[i];
+          span.appendChild(px ? glyph(px, color) : document.createTextNode(ch));
+        });
+        a.appendChild(span);
+      });
+    })
+    .catch(() => { /* offline or server down: no counter */ });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -91,7 +91,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../assignments/A01.html" rel="next">
-<link href="../lectures/L16.html" rel="prev">
+<link href="../lectures/L18.html" rel="prev">
 <link href="../images/pi.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -380,6 +380,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">SVD examples</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -531,6 +543,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
 
           <span class="banner-item" data-date="2026-12-01">Lecture 16: QR factorisation online</span>
 
@@ -4881,6 +4895,27 @@ f(x) - I_Xf(x) = \frac{f^{(3)}(\xi_x)}{3!} (x + 1) x (x - 1)
 \end{align}
 \]</span></p>
 <p>Moreover, show that, if <span class="math inline">\(p\)</span> is the polynomial interpolation of <span class="math inline">\(f\)</span> on <span class="math inline">\(X \subset [a,b]\)</span>, then <span class="math inline">\(\tilde{p}\)</span> is the polynomial interpolation of <span class="math inline">\(\tilde{f}\)</span> on <span class="math inline">\(\tilde{X} \subset [-1,1]\)</span> where <span class="math inline">\(\tilde{X} = \{ \frac{2}{b-a} \left( x - \frac{a + b}{2} \right) : x \in X \}\)</span>. As a result, we may without loss of generality consider the interval <span class="math inline">\([-1,1]\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Define <span class="math inline">\(\phi(y) := \frac{b-a}{2} y + \frac{a+b}{2}\)</span>, a linear function with <span class="math inline">\(\phi(-1) = a\)</span> and <span class="math inline">\(\phi(1) = b\)</span>.</p>
+<p>For <span class="math inline">\(x = \phi(y)\)</span>, we have <span class="math inline">\(\mathrm{d}x = \phi'(y) \mathrm{d}y = \frac{b-a}{2} \mathrm{d}y\)</span> and so <span class="math display">\[
+\begin{align}
+    \int_a^b f(x) \mathrm{d}x
+    %
+    &amp;= \int_{-1}^{1} f(\phi(y)) \, \frac{b-a}{2} \mathrm{d}y
+    %
+    \nonumber\\&amp;
+    %
+    = \int_{-1}^1 \tilde{f}(y) \mathrm{d}y.
+\end{align}
+\]</span></p>
+<p>Let <span class="math inline">\(X = \{x_0, \dots, x_n\} \subset [a,b]\)</span> (distinct points) and <span class="math inline">\(p \in \mathcal P_n\)</span> with <span class="math inline">\(p(x_j) = f(x_j)\)</span> for all <span class="math inline">\(j\)</span>. Define <span class="math inline">\(\tilde{p}(y) := \frac{b-a}{2} p(\phi(y))\)</span> in the same way as <span class="math inline">\(\tilde{f}\)</span>, and let <span class="math inline">\(y_j := \phi^{-1}(x_j) = \frac{2}{b-a} \left( x_j - \frac{a + b}{2} \right)\)</span>, so that <span class="math inline">\(\tilde{X} = \{y_0, \dots, y_n\}\)</span>. Then:</p>
+<ul>
+<li><span class="math inline">\(\tilde{X} \subset [-1,1]\)</span> and the <span class="math inline">\(y_j\)</span> are distinct, because <span class="math inline">\(\phi^{-1} \colon [a,b] \to [-1,1]\)</span> is a bijection;</li>
+<li><span class="math inline">\(\tilde{p} \in \mathcal P_n\)</span>: if <span class="math inline">\(p(x) = \sum_{k=0}^n c_k x^k\)</span> then <span class="math inline">\(p(\phi(y)) = \sum_{k=0}^n c_k \big( \frac{b-a}{2} y + \frac{a+b}{2} \big)^k\)</span> and each term is a polynomial in <span class="math inline">\(y\)</span> of degree at most <span class="math inline">\(k \leq n\)</span>;</li>
+<li><span class="math inline">\(\tilde{p}\)</span> interpolates <span class="math inline">\(\tilde{f}\)</span> on <span class="math inline">\(\tilde{X}\)</span>: <span class="math inline">\(\tilde{p}(y_j) = \frac{b-a}{2} p(x_j) = \frac{b-a}{2} f(x_j) = \tilde{f}(y_j)\)</span>.</li>
+</ul>
+<p>Since the polynomial interpolation of degree at most <span class="math inline">\(n\)</span> on <span class="math inline">\(n+1\)</span> distinct points is unique, <span class="math inline">\(\tilde{p}\)</span> is the polynomial interpolation of <span class="math inline">\(\tilde{f}\)</span> on <span class="math inline">\(\tilde{X}\)</span>.</p>
+</div>
 </div>
 <!-- L12 -->
 <div id="bank-exr-gauss-two-point" class="exercise-box">
@@ -5078,9 +5113,13 @@ f(x) - I_Xf(x) = \frac{f^{(3)}(\xi_x)}{3!} (x + 1) x (x - 1)
 <!-- L12 -->
 <div id="bank-exr-l11-max-degree" class="exercise-box">
 <p><strong><a href="../lectures/L12.html#exr-l11-max-degree" class="quarto-xref">Exercise&nbsp;<span>12.8</span></a></strong></p>
-<p>Show that Gauss quadrature with nodes <span class="math inline">\(X = \{x_0, \dots, x_n\}\)</span> is <strong>never</strong> exact for all polynomials of degree <span class="math inline">\(N &gt; 2n+1\)</span>.</p>
+<p>Show that Gauss quadrature with nodes <span class="math inline">\(X = \{x_0, \dots, x_n\}\)</span> is <em>never</em> exact for all polynomials of degree <span class="math inline">\(N &gt; 2n+1\)</span>.</p>
 <div class="exercise-hint" style="display: none;">
 <p>Apply the quadrature rule to <span class="math inline">\(\ell_X(x)^2\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Let <span class="math inline">\(\ell_X(x) := \prod_{j=0}^n (x - x_j)\)</span>. Then <span class="math inline">\(\ell_X^2 \in \mathcal P_{2n+2}\)</span>. Since <span class="math inline">\(\ell_X(x_j) = 0\)</span> for every node, applying the quadrature rule gives <span class="math inline">\(\sum_{j=0}^n w_j \ell_X(x_j)^2 = 0\)</span>. On the other hand, <span class="math inline">\(\ell_X^2 \geq 0\)</span> and only vanishes at the <span class="math inline">\(n+1\)</span> nodes and so <span class="math inline">\(\int_{-1}^1 \ell_X(x)^2 \mathrm{d}x &gt; 0\)</span>. Therefore the rule is not exact for polynomials of degree <span class="math inline">\(2n+2\)</span>.</p>
+<p><em>Remark.</em> This argument never uses the particular nodes or weights: <em>no</em> quadrature rule with <span class="math inline">\(n+1\)</span> distinct nodes can be exact on <span class="math inline">\(\mathcal P_{2n+2}\)</span>.</p>
 </div>
 </div>
 <!-- L12 -->
@@ -5091,11 +5130,80 @@ f(x) - I_Xf(x) = \frac{f^{(3)}(\xi_x)}{3!} (x + 1) x (x - 1)
 <li>What is the absolute error in approximating <span class="math inline">\(\log 2\)</span> using the <span class="math inline">\(n=2\)</span> scheme and following the same arguments as in class (see <a href="../lectures/L12.html#exr-gauss-log2" class="quarto-xref">Exercise&nbsp;<span>12.4</span></a>)?</li>
 <li>How would you prove an error bound for the <span class="math inline">\(n=2\)</span> rule in general?</li>
 </ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 1, find the monic <span class="math inline">\(P_3(x) = x^3 + a x^2 + bx + c\)</span> which is orthogonal to <span class="math inline">\(1, x\)</span>, and <span class="math inline">\(x^2\)</span> and compute the weights <span class="math inline">\(w_j = \int_{-1}^1 \ell_j\)</span>.</p>
+<p>For 3, copy the argument for <span class="math inline">\(n=1\)</span> with the Hermite interpolant on <span class="math inline">\(\{\{x_0,x_0,x_1,x_1,x_2,x_2\}\}\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>Since <span class="math inline">\(P_3(x) = x^3 + ax^2 + bx + c\)</span> is orthogonal to <span class="math inline">\(1, x\)</span>, and <span class="math inline">\(x^2\)</span>, we have <span class="math display">\[
+\begin{align}
+\frac{2a}{3} + 2c &amp;= 0
+%
+\nonumber\\
+%
+\frac25 + \frac{2b}{3} &amp;= 0
+%
+\nonumber\\
+%
+\frac{2a}{5} + \frac{2c}{3} &amp;= 0.
+\end{align}
+\]</span> This gives <span class="math inline">\(a = c = 0\)</span>, <span class="math inline">\(b = -\frac35\)</span> and thus <span class="math inline">\(P_3(x) = x\big( x^2 - \frac35 \big)\)</span>. The nodes are the roots of this polynomial; <span class="math inline">\(X = \{-\sqrt{3/5}, 0, \sqrt{3/5}\}\)</span>. The weights are given by the following: for <span class="math inline">\(c := \sqrt{3/5}\)</span>, <span class="math display">\[
+\begin{align}
+w_1 &amp;= \int_{-1}^1 \frac{x^2 - c^2}{-c^2} \mathrm{d}x
+%
+\nonumber\\
+%
+&amp;= \int_{-1}^1 \Big( 1 - \tfrac53 x^2 \Big) \mathrm{d}x
+%
+= \frac89,
+%
+\nonumber\\
+%
+w_0 &amp;= \int_{-1}^1 \frac{x(x-c)}{2c^2} \mathrm{d}x
+%
+\nonumber\\
+%
+&amp;= \frac56 \cdot \frac23 = \frac59,
+\end{align}
+\]</span> and <span class="math inline">\(w_2 = \frac59\)</span> by symmetry (check: <span class="math inline">\(\sum_j w_j = 2\)</span>, see <a href="../lectures/L12.html#lem-gauss-weights" class="quarto-xref">Lemma&nbsp;<span>12.2</span></a>).</p></li>
+<li><p>With <span class="math inline">\(f(t) = \frac{1}{3+t}\)</span> (as in <a href="../lectures/L12.html#exr-gauss-log2" class="quarto-xref">Exercise&nbsp;<span>12.4</span></a>), and using <span class="math inline">\(\frac{1}{3-c} + \frac{1}{3+c} = \frac{6}{9 - c^2} = \frac57\)</span>, <span class="math display">\[
+\begin{align}
+\log 2
+%
+&amp;= \int_{-1}^1 \frac1{3+t} \mathrm{d}t
+%
+\nonumber\\&amp;
+%
+\approx \frac89 \cdot \frac13 + \frac59 \cdot \frac57 = \frac{131}{189} \approx 0.6931217.
+\end{align}
+\]</span> This approximation has absolute error <span class="math inline">\(\log 2 - \frac{131}{189} \approx 2.55 \times 10^{-5}\)</span> (about <span class="math inline">\(33\)</span> times smaller than for <span class="math inline">\(n=1\)</span>). Using part 3 with <span class="math inline">\(f^{(6)}(t) = \frac{720}{(3+t)^7}\)</span>, the error is <span class="math inline">\(\frac{8}{175} (3 + \xi)^{-7} \in \big[ \frac{8}{175 \cdot 4^7}, \frac{8}{175 \cdot 2^7} \big] \approx [2.79 \times 10^{-6}, 3.57 \times 10^{-4}]\)</span> (which contains the actual error).</p></li>
+<li><p>Let <span class="math inline">\(p \in \mathcal P_5\)</span> be the Hermite interpolant of <span class="math inline">\(f\)</span> with <span class="math inline">\(p(x_j) = f(x_j)\)</span> and <span class="math inline">\(p'(x_j) = f'(x_j)\)</span> for <span class="math inline">\(j = 0,1,2\)</span>. Since the rule is exact on <span class="math inline">\(\mathcal P_5\)</span> and <span class="math inline">\(f(x_j) = p(x_j)\)</span>, the error is <span class="math inline">\(\int_{-1}^1 (f - p)\)</span>, and <span class="math inline">\(f(x) - p(x) = \frac{f^{(6)}(\xi_x)}{6!} P_3(x)^2\)</span> (<a href="../lectures/L09.html#exr-l09-hermite-error" class="quarto-xref">Exercise&nbsp;<span>9.6</span></a>). Since <span class="math inline">\(P_3^2 \geq 0\)</span>, the mean value theorem gives <span class="math display">\[
+\begin{align}
+\int_{-1}^1 f - \sum_{j=0}^2 w_j f(x_j)
+%
+&amp;= \frac{f^{(6)}(\xi)}{720} \int_{-1}^1 P_3(x)^2 \mathrm{d}x
+%
+\nonumber\\&amp;
+%
+= \frac{8}{175} \cdot \frac{f^{(6)}(\xi)}{720}
+\end{align}
+\]</span> for some <span class="math inline">\(\xi \in [-1,1]\)</span>. Here, we used <span class="math inline">\(\int_{-1}^1 \big( x^6 - \frac65 x^4 + \frac{9}{25} x^2 \big) \mathrm{d}x = \frac27 - \frac{12}{25} + \frac{6}{25} = \frac{8}{175}\)</span>. Therefore the error is at most <span class="math inline">\(\frac{1}{15750} \|f^{(6)}\|_{L^\infty([-1,1])}\)</span>.</p></li>
+</ol>
+</div>
 </div>
 <!-- L12 -->
 <div id="bank-exr-l11-legendre-roots" class="exercise-box">
 <p><strong><a href="../lectures/L12.html#exr-l11-legendre-roots" class="quarto-xref">Exercise&nbsp;<span>12.10</span></a></strong></p>
 <p>Show that the roots of <span class="math inline">\(P_{n+1}\)</span> are real, distinct, and lie in the open interval <span class="math inline">\((-1,1)\)</span> (compare with the proof of <a href="../lectures/L12.html#lem-legendre-roots" class="quarto-xref">Lemma&nbsp;<span>12.1</span></a>).</p>
+<div class="exercise-hint" style="display: none;">
+<p>Let <span class="math inline">\(y_1 &lt; \dots &lt; y_m\)</span> be the points in <span class="math inline">\((-1,1)\)</span> where <span class="math inline">\(P_{n+1}\)</span> changes sign. If <span class="math inline">\(m \leq n\)</span>, consider <span class="math inline">\(q(x) := \prod_{i=1}^m (x - y_i)\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Let <span class="math inline">\(y_1 &lt; \dots &lt; y_m\)</span> be the roots of <span class="math inline">\(P_{n+1}\)</span> in <span class="math inline">\((-1,1)\)</span> of odd multiplicity (that is, the points where <span class="math inline">\(P_{n+1}\)</span> changes sign). Suppose that <span class="math inline">\(m \leq n\)</span> and let <span class="math inline">\(q(x) := \prod_{i=1}^m (x - y_i)\)</span>.</p>
+<p>Since <span class="math inline">\(q \in \mathcal P_m \subseteq \mathcal P_n\)</span>, we have <span class="math inline">\(\int_{-1}^1 P_{n+1} q = 0\)</span>. On the other hand, <span class="math inline">\(P_{n+1} = q g\)</span> where every root of <span class="math inline">\(g\)</span> in <span class="math inline">\((-1,1)\)</span> has even multiplicity, so <span class="math inline">\(g\)</span> does not change sign on <span class="math inline">\((-1,1)\)</span>. Therefore, <span class="math inline">\(P_{n+1} q = q^2 g\)</span> does not change sign on <span class="math inline">\([-1,1]\)</span> and vanishes only at finitely many points. Therefore, <span class="math inline">\(\int_{-1}^{+1} P_{n+1} q \not=0\)</span>, a contradiction.</p>
+<p>We have therefore shown that <span class="math inline">\(m = n+1\)</span> and thus <span class="math inline">\(P_{n+1}\)</span> has <span class="math inline">\(n+1\)</span> distinct roots in <span class="math inline">\((-1,1)\)</span>. Since <span class="math inline">\(P_{n+1}\)</span> has degree <span class="math inline">\(n+1\)</span>, these are all of its roots, and they are real and simple.</p>
+</div>
 </div>
 </section>
 <section id="lecture-13" class="level2">
@@ -5136,7 +5244,28 @@ x \\ y \\ z
 \end{pmatrix}
 \end{align*}
 \]</span></p></li>
-<li><p>The determinant of <span class="math inline">\(A\)</span> is non-zero.</p></li>
+<li><p>The determinant of <span class="math inline">\(A\)</span> is non-zero: Expanding along the first row, <span class="math display">\[
+\begin{align}
+\det A = 3\big((-1)(1) - (-1)(1)\big) + \big(1 - 0\big) + \big(1 - 0\big) = 2 \not= 0.
+\end{align}
+\]</span> Therefore <span class="math inline">\(A\)</span> is invertible and <span class="math inline">\(A x = b\)</span> has exactly one solution <span class="math inline">\(x = A^{-1} b\)</span>.</p></li>
+<li><p>The cofactors <span class="math inline">\(C_{ij} = (-1)^{i+j} M_{ij}\)</span> (where <span class="math inline">\(M_{ij}\)</span> is the determinant after deleting row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>) are <span class="math display">\[
+\begin{align*}
+C
+=
+\begin{pmatrix}
+     0 &amp; -1 &amp; 1 \\
+     2 &amp; 3 &amp; -3 \\
+     2 &amp; 4 &amp; -2
+\end{pmatrix}
+\end{align*}
+\]</span> and <span class="math inline">\([A^{-1}]_{ij} = C_{ji} / \det A\)</span>, so <span class="math display">\[
+\begin{align*}
+A^{-1} = \frac12 \begin{pmatrix} 0 &amp; 2 &amp; 2 \\ -1 &amp; 3 &amp; 4 \\ 1 &amp; -3 &amp; -2 \end{pmatrix}
+= \begin{pmatrix} 0 &amp; 1 &amp; 1 \\ -\tfrac12 &amp; \tfrac32 &amp; 2 \\ \tfrac12 &amp; -\tfrac32 &amp; -1 \end{pmatrix}.
+\end{align*}
+\]</span></p></li>
+<li><p><span class="math inline">\(x = A^{-1} b = (3, 4, -4)^\top\)</span>. Check: <span class="math inline">\(9 - 4 - 4 = 1\)</span>, <span class="math inline">\(3 - 4 + 4 = 3\)</span>, <span class="math inline">\(4 - 4 = 0\)</span>.</p></li>
 </ol>
 </div>
 </div>
@@ -5160,6 +5289,39 @@ x \\ y \\ z
     3x + 3y &amp;= 6
 \end{align*}
 \]</span></p>
+<div class="exercise-solution" style="display: none;">
+<p><em>(i)</em> <span class="math display">\[
+\begin{align*}
+    \begin{pmatrix} 1 &amp; -1 &amp; 2 &amp;|&amp; -8\\ 2 &amp; -2 &amp; 3 &amp;|&amp; -20\\ 0 &amp; 0 &amp; 1 &amp;|&amp; 0\end{pmatrix}
+    %
+    &amp;\stackrel{\mathbf r_2 \to \mathbf r_2 - 2\mathbf r_1}{\longrightarrow}
+    \begin{pmatrix} 1 &amp; -1 &amp; 2 &amp;|&amp; -8\\ 0 &amp; 0 &amp; -1 &amp;|&amp; -4\\ 0 &amp; 0 &amp; 1 &amp;|&amp; 0\end{pmatrix}
+    %
+    \nonumber\\&amp;
+    %
+    \stackrel{\mathbf r_3 \to \mathbf r_3 + \mathbf r_2}{\longrightarrow}
+    \begin{pmatrix} 1 &amp; -1 &amp; 2 &amp;|&amp; -8\\ 0 &amp; 0 &amp; -1 &amp;|&amp; -4\\ 0 &amp; 0 &amp; 0 &amp;|&amp; -4\end{pmatrix}.
+\end{align*}
+\]</span> The last row reads <span class="math inline">\(0 = -4\)</span> and the system is inconsistent: there is no solution. The matrix is singular.</p>
+<p><em>(ii)</em> <span class="math display">\[
+\begin{align*}
+    \begin{pmatrix} 1 &amp; -1 &amp; 1 &amp;|&amp; 4\\ 0 &amp; 2 &amp; -1 &amp;|&amp; -2\\ 3 &amp; 3 &amp; 0 &amp;|&amp; 6\end{pmatrix}
+    %
+    &amp;\stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_1}{\longrightarrow}
+    %
+    \begin{pmatrix} 1 &amp; -1 &amp; 1 &amp;|&amp; 4\\ 0 &amp; 2 &amp; -1 &amp;|&amp; -2\\ 0 &amp; 6 &amp; -3 &amp;|&amp; -6\end{pmatrix}
+    %
+    \nonumber\\&amp;
+    \stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_2}{\longrightarrow}
+    \begin{pmatrix} 1 &amp; -1 &amp; 1 &amp;|&amp; 4\\ 0 &amp; 2 &amp; -1 &amp;|&amp; -2\\ 0 &amp; 0 &amp; 0 &amp;|&amp; 0\end{pmatrix}.
+\end{align*}
+\]</span> The last row reads <span class="math inline">\(0 = 0\)</span>: the system is consistent but underdetermined and there are infinitely many solutions. The general solution is given by <span class="math display">\[
+\begin{align}
+    (x,y,z) = (3,-1,0) + t\big(-\tfrac12, \tfrac12, 1\big)
+\end{align}
+\]</span> for any <span class="math inline">\(t \in \mathbb R\)</span>.</p>
+<p>In both cases elimination produces a zero pivot that cannot be removed by swapping rows. Whether there is no solution or infinitely many depends on the right-hand side.</p>
+</div>
 </div>
 <!-- L13 -->
 <div id="bank-exr-l12-lu-solve" class="exercise-box">
@@ -5186,11 +5348,38 @@ x \\ y \\ z
     \end{pmatrix}
 \end{align*}
 \]</span></p>
+<div class="exercise-solution" style="display: none;">
+<p>Forward substitution, <span class="math inline">\(Ly = b\)</span>: <span class="math display">\[
+\begin{align*}
+    y_1 &amp;= 1, \\
+    y_2 &amp;= 1 - 3y_1 = -2, \\
+    y_3 &amp;= 1 - 4y_1 - 2y_2 = 1, \\
+    y_4 &amp;= 1 - 7y_2 - 2y_3 = 13.
+\end{align*}
+\]</span> Backward substitution, <span class="math inline">\(Ux = y\)</span>: <span class="math display">\[
+\begin{align*}
+    x_4 &amp;= \tfrac{13}{2}, \\
+    x_3 &amp;= 1, \\
+    x_2 &amp;= -2 - x_4 = -\tfrac{17}{2}, \\
+    x_1 &amp;= \tfrac14 (1 - x_2) = \tfrac{19}{8}.
+\end{align*}
+\]</span> So <span class="math inline">\(x = \big(\tfrac{19}{8}, -\tfrac{17}{2}, 1, \tfrac{13}{2}\big)^\top\)</span>, which agrees with the code below.</p>
+</div>
 </div>
 <!-- L13 -->
 <div id="bank-exr-l12-forward-cost" class="exercise-box">
 <p><strong><a href="../lectures/L13.html#exr-l12-forward-cost" class="quarto-xref">Exercise&nbsp;<span>13.4</span></a></strong></p>
 <p>Show that forward substitution for solving <span class="math inline">\(Ly = b\)</span> (where <span class="math inline">\(L \in \mathbb R^{n \times n}\)</span> is lower triangular with non-zero diagonal entries) requires exactly <span class="math inline">\(n^2\)</span> arithmetic operations (additions, subtractions, multiplications, and divisions). How many does backward substitution require?</p>
+<div class="exercise-hint" style="display: none;">
+<p>Look at <code>forwardSub</code>: count the operations needed to compute <code>y[i]</code>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Computing <span class="math inline">\(y_i = \big( b_i - \sum_{j=1}^{i-1} L_{ij} y_j \big) / L_{ii}\)</span> requires <span class="math inline">\(i-1\)</span> multiplications, <span class="math inline">\(i-2\)</span> additions (for <span class="math inline">\(i \geq 2\)</span>) and <span class="math inline">\(1\)</span> subtraction, and <span class="math inline">\(1\)</span> division: that is, <span class="math inline">\(2i - 1\)</span> operations. Therefore, the total is <span class="math display">\[
+\begin{align*}
+    \sum_{i=1}^n (2i - 1) = n(n+1) - n = n^2.
+\end{align*}
+\]</span> By symmetry, backward substitution also requires <span class="math inline">\(n^2\)</span> operations. This is much cheaper than the <span class="math inline">\(O(n^3)\)</span> operations needed to compute the <span class="math inline">\(LU\)</span> decomposition.</p>
+</div>
 </div>
 <!-- L13 -->
 <div id="bank-exr-l12-companion" class="exercise-box">
@@ -5199,6 +5388,37 @@ x \\ y \\ z
 <li>Check that <span class="math inline">\(p(x) = \det(xI - C)\)</span> in <a href="../lectures/L13.html#exm-l12-companion" class="quarto-xref">Example&nbsp;<span>13.3</span></a> when <span class="math inline">\(n = 2\)</span>.</li>
 <li>Use <code>eigvals</code> (from <code>LinearAlgebra</code>) to compute the roots of <span class="math inline">\(p(x) = x^3 - 6x^2 + 11x - 6\)</span> and compare with <code>roots</code> from <code>Polynomials.jl</code>.</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>When <span class="math inline">\(n = 2\)</span>, <span class="math inline">\(p(x) = a_0 + a_1 x + x^2\)</span> and <span class="math display">\[
+\begin{align*}
+\det( xI - C ) &amp;= \det \begin{pmatrix} x &amp; a_0 \\ -1 &amp; x + a_1 \end{pmatrix}
+%
+\nonumber\\&amp;
+%
+= x(x + a_1) + a_0 = p(x).
+\end{align*}
+\]</span></p></li>
+<li><p>Here <span class="math inline">\(a_0 = -6\)</span>, <span class="math inline">\(a_1 = 11\)</span>, <span class="math inline">\(a_2 = -6\)</span>:</p></li>
+</ol>
+<details>
+<summary>
+Code
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> [<span class="fl">0</span> <span class="fl">0</span> <span class="fl">6</span>; <span class="fl">1</span> <span class="fl">0</span> <span class="op">-</span><span class="fl">11</span>; <span class="fl">0</span> <span class="fl">1</span> <span class="fl">6</span>]</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>(<span class="fu">eigvals</span>(C))                         <span class="co"># 1, 2, 3</span></span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>(<span class="fu">roots</span>(<span class="fu">Polynomial</span>([<span class="op">-</span><span class="fl">6</span>, <span class="fl">11</span>, <span class="op">-</span><span class="fl">6</span>, <span class="fl">1</span>]))) <span class="co"># 1, 2, 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<pre><code>3-element Vector{Float64}:
+ 0.9999999999999978
+ 2.000000000000007
+ 2.9999999999999925</code></pre>
+<pre><code>3-element Vector{Float64}:
+ 1.0000000000000002
+ 1.999999999999998
+ 3.0000000000000018</code></pre>
+<p>Indeed <span class="math inline">\(p(x) = (x-1)(x-2)(x-3)\)</span>.</p>
+</div>
 </div>
 </section>
 <section id="lecture-14" class="level2">
@@ -5222,6 +5442,41 @@ x\\y\\z
 \end{pmatrix}. \nonumber
 \end{align}
 \]</span></p>
+<div class="exercise-solution" style="display: none;">
+<p><em>Step 1.</em> <span class="math inline">\(u_1 = (2,3,4)\)</span> and <span class="math inline">\(\ell_1 = (1, 2, 2)^\top\)</span> (the first column divided by <span class="math inline">\(2\)</span>). Then <span class="math display">\[
+\begin{align}
+    A^{(2)} &amp;= A - \ell_1 u_1
+    %
+    \nonumber\\&amp;
+    %
+    = \begin{pmatrix} 2&amp;3&amp;4\\4&amp;5&amp;10\\4&amp;8&amp;2\end{pmatrix} - \begin{pmatrix} 2&amp;3&amp;4\\4&amp;6&amp;8\\4&amp;6&amp;8\end{pmatrix}
+    %
+    \nonumber\\&amp;
+    %
+    = \left(\begin{array}{c|cc} 0&amp;0&amp;0\\ \hline 0&amp;-1&amp;2\\0&amp;2&amp;-6\end{array}\right).
+\end{align}
+\]</span> <em>Step 2.</em> <span class="math inline">\(u_2 = (0,-1,2)\)</span> and <span class="math inline">\(\ell_2 = (0, 1, -2)^\top\)</span> (the second column divided by <span class="math inline">\(-1\)</span>), so that <span class="math inline">\(A^{(3)} = A^{(2)} - \ell_2 u_2 = \mathrm{diag}(0,0,-2)\)</span>.</p>
+<p><em>Step 3.</em> <span class="math inline">\(u_3 = (0,0,-2)\)</span> and <span class="math inline">\(\ell_3 = (0,0,1)^\top\)</span>. Hence <span class="math display">\[
+L = \begin{pmatrix} 1&amp;0&amp;0\\2&amp;1&amp;0\\2&amp;-2&amp;1\end{pmatrix},\qquad U = \begin{pmatrix} 2&amp;3&amp;4\\0&amp;-1&amp;2\\0&amp;0&amp;-2\end{pmatrix}.
+\]</span></p>
+<p><em>Forwards substitution</em> (<span class="math inline">\(Ly = b\)</span>): <span class="math display">\[
+\begin{align}
+    y_1 &amp;= 1 \nonumber\\
+    %
+    y_2 &amp;= 0 - 2y_1 = -2, \nonumber\\
+    %
+    y_3 &amp;= -1 - 2y_1 + 2y_2 = -7.
+\end{align}
+\]</span></p>
+<p><em>Backwards substitution</em> (<span class="math inline">\(Ux = y\)</span>): <span class="math display">\[
+\begin{align}
+    x_3 &amp;= \frac{-7}{-2} = \frac72, \nonumber\\
+    -x_2 + 2x_3 &amp;= -2, \nonumber\\
+    2x_1 + 3x_2 + 4x_3 &amp;= 1.
+\end{align}
+\]</span> This gives <span class="math inline">\(x_2 = 9\)</span> and <span class="math inline">\(x_1 = \frac{1 - 27 - 14}{2} = -20\)</span>.</p>
+<p>So <span class="math inline">\(x = (-20, 9, \frac72)^\top\)</span>.</p>
+</div>
 </div>
 <!-- L14 -->
 <div id="bank-exr-l12-lu-by-hand" class="exercise-box">
@@ -5231,6 +5486,18 @@ x\\y\\z
     A = \begin{pmatrix} 1 &amp; 2 &amp; -3 \\ 0 &amp; 1 &amp; -1 \\ 1 &amp; 1 &amp; 0 \end{pmatrix}
 \end{align*}
 \]</span> by hand, and check your answer with <code>LU_decomp</code>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Step 1: <span class="math inline">\(u_1 = (1, 2, -3)\)</span> (first row) and <span class="math inline">\(\ell_1 = (1, 0, 1)^\top\)</span> (first column divided by <span class="math inline">\(u_{11} = 1\)</span>). Then <span class="math display">\[
+\begin{align*}
+    A - \ell_1 u_1 = \begin{pmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; -1 &amp; 3 \end{pmatrix}.
+\end{align*}
+\]</span> Step 2: <span class="math inline">\(u_2 = (0, 1, -1)\)</span> and <span class="math inline">\(\ell_2 = (0, 1, -1)^\top\)</span>, leaving <span class="math inline">\(u_{33} = 3 - 1 = 2\)</span>. Therefore <span class="math display">\[
+\begin{align*}
+    L = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 1 &amp; -1 &amp; 1 \end{pmatrix}, \qquad
+    U = \begin{pmatrix} 1 &amp; 2 &amp; -3 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 2 \end{pmatrix},
+\end{align*}
+\]</span> and one can check that <span class="math inline">\(LU = A\)</span>.</p>
+</div>
 </div>
 <!-- L14 -->
 <div id="bank-exr-l13-lu-breakdown" class="exercise-box">
@@ -5242,7 +5509,7 @@ A = \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2 &amp; 0 &amp; 2 &amp; -13 \\
 \end{align}
 \]</span></p>
 <div class="exercise-solution" style="display: none;">
-<p>The first row of <span class="math inline">\(U\)</span> is <span class="math inline">\(u_1 = (2, 0, 4, 3)\)</span> and so the first column of <span class="math inline">\(L\)</span> is <span class="math inline">\(\ell_1 = (1, -1, 1/2, -2)^\intercal\)</span> (the first column of <span class="math inline">\(A\)</span> divided by <span class="math inline">\((u_1)_1\)</span>). Therefore, we have</p>
+<p>The first row of <span class="math inline">\(U\)</span> is <span class="math inline">\(u_1 = (2, 0, 4, 3)\)</span> and so the first column of <span class="math inline">\(L\)</span> is <span class="math inline">\(\ell_1 = (1, -1, 1/2, -2)^\top\)</span> (the first column of <span class="math inline">\(A\)</span> divided by <span class="math inline">\((u_1)_1\)</span>). Therefore, we have</p>
 <p><span class="math display">\[
 \begin{align}
 A^{(2)} := A - \ell_1 u_1 &amp;= \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2 &amp; 0 &amp; 2 &amp; -13 \\ 1 &amp; 15 &amp; 2 &amp; -4.5 \\ -4 &amp; 5 &amp; -7 &amp; -10 \end{pmatrix}
@@ -5266,6 +5533,15 @@ A^{(2)} := A - \ell_1 u_1 &amp;= \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2
 \end{pmatrix} \begin{pmatrix} x\\y\\z\end{pmatrix} = \begin{pmatrix}0\\1\\-1\end{pmatrix}.
 \end{align}
 \]</span></p>
+<div class="exercise-hint" style="display: none;">
+<p><span class="math inline">\(Pb = (b_{p(1)}, b_{p(2)}, b_{p(3)})^\top\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>By <a href="../lectures/L14.html#exm-l13-plu" class="quarto-xref">Example&nbsp;<span>14.1</span></a>, <span class="math inline">\(p = (3,2,1)\)</span> and so <span class="math inline">\(Pb = (b_3, b_2, b_1)^\top = (-1, 1, 0)^\top\)</span>.</p>
+<p><em>Forwards substitution</em> (<span class="math inline">\((PL)y = Pb\)</span>): <span class="math inline">\(y_1 = -1\)</span>, <span class="math inline">\(y_2 = 1\)</span>, <span class="math inline">\(y_3 = 0 - \frac12 y_1 = \frac12\)</span>.</p>
+<p><em>Backwards substitution</em> (<span class="math inline">\(Ux = y\)</span>): <span class="math inline">\(\frac12 x_3 = \frac12\)</span> gives <span class="math inline">\(x_3 = 1\)</span>, then <span class="math inline">\(2x_2 + x_3 = 1\)</span> gives <span class="math inline">\(x_2 = 0\)</span>, and <span class="math inline">\(2x_1 + 3x_3 = -1\)</span> gives <span class="math inline">\(x_1 = -2\)</span>.</p>
+<p>So <span class="math inline">\(x = (-2, 0, 1)^\top\)</span>. You can check: <span class="math inline">\(-2 + 2 = 0\)</span>, <span class="math inline">\(0 + 1 = 1\)</span>, <span class="math inline">\(-4 + 3 = -1\)</span>.</p>
+</div>
 </div>
 <!-- L14 -->
 <div id="bank-exr-l13-norms" class="exercise-box">
@@ -5287,6 +5563,36 @@ A^{(2)} := A - \ell_1 u_1 &amp;= \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2
 <li>A real matrix <span class="math inline">\(A\)</span> is symmetric (i.e.&nbsp;<span class="math inline">\(A^T = A\)</span>) if and only if there exists orthogonal <span class="math inline">\(P\)</span> (i.e.&nbsp;<span class="math inline">\(P^{-1} = P^T\)</span>) and diagonal <span class="math inline">\(\Lambda\)</span> such that <span class="math inline">\(A = P\Lambda P^T\)</span>. Show that the columns of <span class="math inline">\(P\)</span> are eigenvectors of <span class="math inline">\(A\)</span>,</li>
 <li>Show that, for symmetric matrices <span class="math inline">\(A\)</span>, the operator norm <span class="math inline">\(\|A\|\)</span> is equal to <span class="math inline">\(\max_i |\lambda_i|\)</span> where <span class="math inline">\((\lambda_i)\)</span> are the eigenvalues of <span class="math inline">\(A\)</span>.</li>
 </ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 1, <span class="math inline">\(\|A\| \geq |Ae_j|\)</span> for each standard basis vector <span class="math inline">\(e_j\)</span>; apply this to <span class="math inline">\(A\)</span> and to <span class="math inline">\(A^{-1}\)</span>.</p>
+<p>For 6, use that <span class="math inline">\(|Px| = |x|\)</span> for orthogonal <span class="math inline">\(P\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p><em>1.</em> Let <span class="math inline">\(0 &lt; \epsilon &lt; 1\)</span>. For <span class="math inline">\(L_\epsilon = \begin{pmatrix} 1 &amp; 0\\ -\epsilon^{-1} &amp; 1\end{pmatrix}\)</span> we have <span class="math inline">\(L_\epsilon^{-1} = \begin{pmatrix} 1 &amp; 0\\ \epsilon^{-1} &amp; 1\end{pmatrix}\)</span> and so <span class="math display">\[
+\begin{align}
+    \|L_\epsilon\| &amp;\geq |L_\epsilon e_1| = \sqrt{1 + \epsilon^{-2}},
+    %
+    \nounumber\\
+    %
+    \|L_\epsilon^{-1}\| &amp;\geq |L_\epsilon^{-1}e_1| = \sqrt{1+\epsilon^{-2}}.
+\end{align}
+\]</span> This means <span class="math inline">\(\kappa(L_\epsilon) \geq 1 + \epsilon^{-2} \to \infty\)</span> as <span class="math inline">\(\epsilon\to0\)</span>.</p>
+<p>Moreover, we have <span class="math display">\[
+\begin{align}
+    U_\epsilon = \begin{pmatrix} -\epsilon &amp; 1\\ 0 &amp; \epsilon^{-1} - 1\end{pmatrix},
+    %
+    \quad \text{and} \quad
+    %
+    U_\epsilon^{-1} = \begin{pmatrix} -\epsilon^{-1} &amp; \frac{1}{1-\epsilon}\\ 0 &amp; \frac{\epsilon}{1-\epsilon}\end{pmatrix}
+\end{align}
+\]</span> and so <span class="math inline">\(\|U_\epsilon\| \geq |U_\epsilon e_2| &gt; \epsilon^{-1} - 1\)</span> and <span class="math inline">\(\|U_\epsilon^{-1}\| \geq |U_\epsilon^{-1} e_1| = \epsilon^{-1}\)</span>. Therefore, <span class="math inline">\(\kappa(U_\epsilon) &gt; \epsilon^{-1}(\epsilon^{-1} - 1) \to\infty\)</span>.</p>
+<p><em>2.</em> For <span class="math inline">\(x\not= 0\)</span>, <span class="math inline">\(\hat x := \frac{x}{|x|}\)</span> satisfies <span class="math inline">\(|\hat x| = 1\)</span> and <span class="math inline">\(\frac{|Ax|}{|x|} = |A\hat x|\)</span>. Therefore, the set of values <span class="math inline">\(\{ \frac{|Ax|}{|x|} : x \not= 0 \}\)</span> is equal to <span class="math inline">\(\{ |Ay| : |y| = 1\}\)</span> and so taking the max over each gives the same value.</p>
+<p><em>3.</em> For all <span class="math inline">\(x\)</span>, <span class="math inline">\(|ABx| \leq \|A\|\,|Bx| \leq \|A\|\,\|B\|\,|x|\)</span>. Dividing by <span class="math inline">\(|x|\)</span> and maximising gives <span class="math inline">\(\|AB\|\leq\|A\|\|B\|\)</span>. By iterating this inequality, we get <span class="math inline">\(\|A^{k}\| \leq \|A\|\,\|A^{k-1}\| \leq \|A\|^k\)</span>.</p>
+<p><em>4.</em> Let <span class="math inline">\(D = \mathrm{diag}(d_1,\dots,d_n)\)</span>. Then <span class="math inline">\(|Dx|^2 = \sum_i d_i^2x_i^2 \leq (\max_i |d_i|)^2|x|^2\)</span> and so <span class="math inline">\(\|D\| \leq \max_i|d_i|\)</span>. Choosing <span class="math inline">\(x = e_{i^\star}\)</span> where <span class="math inline">\(|d_{i^\star}| = \max_i |d_i|\)</span> shows that <span class="math inline">\(\|D\| = \max_i|d_i|\)</span>.</p>
+<p><em>5.</em> If <span class="math inline">\(A = P\Lambda P^T\)</span> with <span class="math inline">\(P^T = P^{-1}\)</span>, then <span class="math inline">\(AP = P\Lambda\)</span>. The <span class="math inline">\(i\)</span>-th column of this equation reads <span class="math inline">\(A p_i = \Lambda_{ii} p_i\)</span> where <span class="math inline">\(p_i\)</span> is the <span class="math inline">\(i\)</span>-th column of <span class="math inline">\(P\)</span>. Since <span class="math inline">\(P\)</span> is invertible, <span class="math inline">\(p_i \not= 0\)</span> and so <span class="math inline">\(p_i\)</span> is an eigenvector of <span class="math inline">\(A\)</span> with eigenvalue <span class="math inline">\(\lambda_i = \Lambda_{ii}\)</span>. Moreover, <span class="math inline">\(\det(\lambda I - A) = \det\big(P(\lambda I - \Lambda)P^T\big) = \prod_i(\lambda - \lambda_i)\)</span>, so these are all of the eigenvalues of <span class="math inline">\(A\)</span>.</p>
+<p><em>6.</em> We have <span class="math inline">\(|P^\top x|^2 = x^\top P P^\top x = |x|^2\)</span> and <span class="math inline">\(|Ax| = |P\Lambda P^\top x| = |\Lambda (P^\top x)|\)</span>. As <span class="math inline">\(x\)</span> runs over all nonzero vectors, so does <span class="math inline">\(P^\top x\)</span>, and therefore <span class="math inline">\(\|A\| = \|\Lambda\| = \max_i|\lambda_i|\)</span> by 4 and 5.</p>
+<p>(The same proof works for <em>normal</em> matrices (<span class="math inline">\(A^*A = AA^*\)</span>) over <span class="math inline">\(\mathbb C\)</span>, which are exactly the matrices <span class="math inline">\(A = U\Lambda U^*\)</span> with <span class="math inline">\(U\)</span> unitary.)</p>
+</div>
 </div>
 <!-- L14 -->
 <div id="bank-exr-l13-plu-hand" class="exercise-box">
@@ -5296,6 +5602,15 @@ A^{(2)} := A - \ell_1 u_1 &amp;= \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2
 C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp; -4 \end{pmatrix}
 \end{align}
 \]</span> using the largest pivot at each step, and check your answer with <code>lu(C)</code>. Use your answer to compute <span class="math inline">\(\det C\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p><em>Step 1.</em> The largest entry in column 1 is <span class="math inline">\(15\)</span>, so <span class="math inline">\(p(1) = 2\)</span>, <span class="math inline">\(u_1 = (15, 0, -6)\)</span> and <span class="math inline">\(\ell_1 = (0, 1, \frac13)^\top\)</span>. Then <span class="math inline">\(A^{(2)} = C - \ell_1 u_1\)</span> has rows <span class="math inline">\((0,6,-10)\)</span>, <span class="math inline">\((0,0,0)\)</span>, <span class="math inline">\((0,1,-2)\)</span>.</p>
+<p><em>Step 2.</em> The largest entry in column 2 is <span class="math inline">\(6\)</span>, so <span class="math inline">\(p(2) = 1\)</span>, <span class="math inline">\(u_2 = (0,6,-10)\)</span> and <span class="math inline">\(\ell_2 = (1, 0, \frac16)^\top\)</span>. Then <span class="math inline">\(A^{(3)} = A^{(2)} - \ell_2 u_2\)</span> has only one nonzero entry: <span class="math inline">\(A^{(3)}_{33} = -2 + \frac{10}{6} = -\frac13\)</span>.</p>
+<p><em>Step 3.</em> <span class="math inline">\(p(3) = 3\)</span>, <span class="math inline">\(u_3 = (0, 0, -\frac13)\)</span> and <span class="math inline">\(\ell_3 = (0,0,1)^\top\)</span>. Therefore, <span class="math inline">\(p = (2,1,3)\)</span> and <span class="math display">\[
+PL = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ \frac13 &amp; \frac16 &amp; 1 \end{pmatrix}, \qquad
+U = \begin{pmatrix} 15 &amp; 0 &amp; -6 \\ 0 &amp; 6 &amp; -10 \\ 0 &amp; 0 &amp; -\frac13 \end{pmatrix},
+\]</span> which agrees with <code>lu(C)</code> (<code>F.L</code> is <span class="math inline">\(PL\)</span>, <code>F.U</code> is <span class="math inline">\(U\)</span> and <code>F.p</code> is <span class="math inline">\(p\)</span>).</p>
+<p>We have <span class="math inline">\(\det P = -1\)</span> (we swap one pair of rows), <span class="math inline">\(\det L = 1\)</span> (product of the eigenvalues = <span class="math inline">\(1 \cdot 1 \cdot 1\)</span>), and <span class="math inline">\(\det U = 15\cdot 6 \cdot (-\frac13)\)</span> and so <span class="math inline">\(\det C = -30\)</span>.</p>
+</div>
 </div>
 <!-- L14 -->
 <div id="bank-exr-l13-cond-properties" class="exercise-box">
@@ -5306,6 +5621,13 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 <li>Show that, if <span class="math inline">\(A\)</span> is symmetric with eigenvalues <span class="math inline">\((\lambda_i)\)</span>, then <span class="math inline">\(\kappa(A) = \max_i |\lambda_i| / \min_i |\lambda_i|\)</span>,</li>
 <li>Compute <span class="math inline">\(\kappa(A)\)</span> for <span class="math inline">\(A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}\)</span> and check your answer with <code>cond(A)</code>.</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>By <a href="../lectures/L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, <span class="math inline">\(1 = \|I\| = \|A A^{-1}\| \leq \|A\| \|A^{-1}\| = \kappa(A)\)</span>. Also <span class="math inline">\(\|\alpha A\| = |\alpha| \|A\|\)</span> and <span class="math inline">\((\alpha A)^{-1} = \alpha^{-1} A^{-1}\)</span>, so <span class="math inline">\(\kappa(\alpha A) = |\alpha| |\alpha|^{-1} \|A\|\|A^{-1}\| = \kappa(A)\)</span>.</p></li>
+<li><p>If <span class="math inline">\(A = P\Lambda P^T\)</span>, then <span class="math inline">\(A^{-1} = P\Lambda^{-1}P^T\)</span> is symmetric with eigenvalues <span class="math inline">\((\lambda_i^{-1})\)</span>. By <a href="../lectures/L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, <span class="math inline">\(\|A\| = \max_i |\lambda_i|\)</span> and <span class="math inline">\(\|A^{-1}\| = \max_i |\lambda_i|^{-1} = 1/\min_i |\lambda_i|\)</span>.</p></li>
+<li><p>The eigenvalues are <span class="math inline">\(3\)</span> (eigenvector <span class="math inline">\((1,1)^\top\)</span>) and <span class="math inline">\(1\)</span> (eigenvector <span class="math inline">\((1,-1)^\top\)</span>), so <span class="math inline">\(\kappa(A) = 3\)</span>.</p></li>
+</ol>
+</div>
 </div>
 </section>
 <section id="lecture-15" class="level2">
@@ -5314,11 +5636,61 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 <div id="bank-exr-l14-residual" class="exercise-box">
 <p><strong><a href="../lectures/L15.html#exr-l14-residual" class="quarto-xref">Exercise&nbsp;<span>15.1</span></a></strong></p>
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(b\)</span> be as in <a href="../lectures/L15.html#exm-l14-overdetermined" class="quarto-xref">Example&nbsp;<span>15.1</span></a> and <span class="math inline">\(x = (\frac23, \frac23)^\top\)</span>. Compute the residual <span class="math inline">\(r := A x - b\)</span>, show that <span class="math inline">\(|r| = \frac{\sqrt3}{3}\)</span>, and check that <span class="math inline">\(r\)</span> is orthogonal to both columns of <span class="math inline">\(A\)</span> (i.e.&nbsp;<span class="math inline">\(A^\top r = 0\)</span>).</p>
+<div class="exercise-solution" style="display: none;">
+<p>We have <span class="math display">\[
+\begin{align}
+    r &amp;= Ax - b
+    %
+    = \begin{pmatrix} \tfrac23 \\ \tfrac23 \\ \tfrac43\end{pmatrix} - \begin{pmatrix} 1\\1\\1\end{pmatrix}
+    \nonumber\\
+    %
+    &amp;= \begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix},
+    %
+    \nonumber\\
+    %
+    |r| &amp;= \sqrt{3\cdot\tfrac19} = \frac{1}{\sqrt3} = \frac{\sqrt3}{3}.
+\end{align}
+\]</span> Moreover, <span class="math display">\[
+\begin{align}
+    A^\top r
+    %
+    &amp;= \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 \end{pmatrix}\begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix}
+    %
+    \nonumber\\
+    %
+    &amp;= \begin{pmatrix} -\tfrac13 + \tfrac13\\ -\tfrac13+\tfrac13\end{pmatrix} = 0.
+\end{align}
+\]</span> That is, <span class="math inline">\(x\)</span> solves <span class="math inline">\(A^\top A x = A^\top b\)</span> (here <span class="math inline">\(A^\top A = \begin{pmatrix} 2 &amp; 1\\ 1 &amp; 2\end{pmatrix}\)</span> and <span class="math inline">\(A^\top b = \begin{pmatrix} 2\\2 \end{pmatrix}\)</span>): these are the normal equations of <a href="../lectures/L15.html#thm-normal-equations" class="quarto-xref">Theorem&nbsp;<span>15.1</span></a>.</p>
+</div>
 </div>
 <!-- L15 -->
 <div id="bank-exr-l14-gradient" class="exercise-box">
 <p><strong><a href="../lectures/L15.html#exr-l14-gradient" class="quarto-xref">Exercise&nbsp;<span>15.2</span></a></strong></p>
 <p>Fill in the details in <a href="../lectures/L15.html#rem-l14-normal-equations" class="quarto-xref">Remark&nbsp;<span>15.1</span></a>: for <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and <span class="math inline">\(b \in \mathbb R^m\)</span>, show that <span class="math inline">\(\frac{\partial}{\partial x_k} |Ax - b|^2 = 2\big(A^\top(Ax - b)\big)_k\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>Write <span class="math inline">\(r_i := (Ax - b)_i = \sum_{j=1}^n A_{ij} x_j - b_i\)</span> and notice that <span class="math inline">\(\frac{\partial r_i}{\partial x_k} = A_{ik}\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>With <span class="math inline">\(r_i = \sum_{j=1}^n A_{ij}x_j - b_i\)</span> for <span class="math inline">\(i = 1,\dots,m\)</span>, we have <span class="math inline">\(\frac{\partial r_i}{\partial x_k} = A_{ik}\)</span> and so, by the chain rule, <span class="math display">\[
+\begin{align}
+    \frac{\partial}{\partial x_k}\sum_{i=1}^{m} r_i^2
+    %
+    &amp;= \sum_{i=1}^{m} 2r_i\frac{\partial r_i}{\partial x_k}
+    %
+    \nonumber\\&amp;
+    %
+    = 2\sum_{i=1}^{m} A_{ik}\,(A x - b)_i
+    %
+    \nonumber\\&amp;
+    %
+    = 2\sum_{i=1}^m (A^\top)_{ki}(A x-b)_i
+    %
+    \nonumber\\&amp;
+    %
+    = 2\big(A^\top(A x - b)\big)_k.
+\end{align}
+\]</span> That is, <span class="math inline">\(\nabla |Ax - b|^2 = 2A^\top (Ax - b)\)</span>, and the critical points are exactly the solutions of the normal equations <span class="math inline">\(A^\top Ax = A^\top b\)</span>. By <a href="../lectures/L15.html#thm-normal-equations" class="quarto-xref">Theorem&nbsp;<span>15.1</span></a>, every critical point is a global minimiser.</p>
+</div>
 </div>
 <!-- L15 -->
 <div id="bank-exr-l14-qr" class="exercise-box">
@@ -5327,16 +5699,53 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 <div class="exercise-hint" style="display: none;">
 <p>If <span class="math inline">\(Rv = 0\)</span>, what is <span class="math inline">\(Av\)</span>?</p>
 </div>
+<div class="exercise-solution" style="display: none;">
+<p>If <span class="math inline">\(Rv = 0\)</span> then <span class="math inline">\(Av = QRv = 0\)</span>. Since the columns of <span class="math inline">\(A\)</span> are linearly independent, we have <span class="math inline">\(v = 0\)</span>. Therefore <span class="math inline">\(R\)</span> (and hence <span class="math inline">\(R^\top\)</span>) is invertible. Equivalently, all of the diagonal entries of <span class="math inline">\(R\)</span> are non-zero.</p>
+<p>By the calculation above, <span class="math inline">\(A^\top A = R^\top R\)</span> and <span class="math inline">\(A^\top b = R^\top Q^\top b\)</span>, so multiplying by <span class="math inline">\((R^\top)^{-1}\)</span> gives <span class="math display">\[
+    A^\top Ax = A^\top b \iff R^\top Rx = R^\top Q^\top b \iff Rx = Q^\top b .
+\]</span> This is an upper triangular <span class="math inline">\(n\times n\)</span> system which we can solve by backwards substitution, and we never have to form <span class="math inline">\(A^\top A\)</span>.</p>
+</div>
 </div>
 <!-- L15 -->
 <div id="bank-exr-l14-line-fit" class="exercise-box">
 <p><strong><a href="../lectures/L15.html#exr-l14-line-fit" class="quarto-xref">Exercise&nbsp;<span>15.4</span></a></strong></p>
 <p>Use the normal equations to find the straight line <span class="math inline">\(p(t) = c_1 + c_2 t\)</span> which best fits (in the least squares sense) the data <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((1,3)\)</span>, <span class="math inline">\((2,4)\)</span>, <span class="math inline">\((3,4)\)</span>. Compute the residual and check that it is orthogonal to the columns of <span class="math inline">\(A\)</span>. Check your answer using <code>A \ b</code> in Julia.</p>
+<div class="exercise-solution" style="display: none;">
+<p>We have <span class="math display">\[
+\begin{align}
+    A = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{pmatrix}
+    %
+    \quad \text{and} \quad
+    %
+    b = \begin{pmatrix} 1 \\ 3 \\ 4 \\ 4 \end{pmatrix}.
+\end{align}
+\]</span> We have <span class="math inline">\(A^\top A = \begin{pmatrix} 4 &amp; 6 \\ 6 &amp; 14 \end{pmatrix}\)</span> and <span class="math inline">\(A^\top b = \begin{pmatrix} 12 \\ 23 \end{pmatrix}\)</span>.</p>
+<p>Since <span class="math inline">\(\det A^\top A = 20\)</span>, we may solve <span class="math inline">\(A^\top A c = A^\top b\)</span> by computing the inverse of <span class="math inline">\(A^\top A\)</span>: <span class="math display">\[
+\begin{align}
+    \begin{pmatrix} c_1 \\ c_2 \end{pmatrix}
+    %
+    &amp;= \frac{1}{20}\begin{pmatrix} 14 &amp; -6 \\ -6 &amp; 4 \end{pmatrix}\begin{pmatrix} 12 \\ 23 \end{pmatrix}
+    %
+    \nonumber\\
+    %
+    &amp;= \frac{1}{20}\begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} \frac32 \\ 1 \end{pmatrix}.
+\end{align}
+\]</span> That is, <span class="math inline">\(p(t) = \frac32 + t\)</span>.</p>
+<p>The residual is <span class="math inline">\(Ac - b = (\frac12, -\frac12, -\frac12, \frac12)^\top\)</span> with <span class="math inline">\(|Ac - b| = 1\)</span>, and <span class="math inline">\(A^\top (Ac-b) = (0, 0)^\top\)</span>.</p>
+</div>
 </div>
 <!-- L15 -->
 <div id="bank-exr-l14-unique" class="exercise-box">
 <p><strong><a href="../lectures/L15.html#exr-l14-unique" class="quarto-xref">Exercise&nbsp;<span>15.5</span></a></strong></p>
 <p>Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span>. Show that <span class="math inline">\(A^\top A\)</span> is invertible if and only if <span class="math inline">\(A\)</span> has linearly independent columns. Deduce that, in this case, the least squares problem <span class="math inline">\(\min_{x} |Ax - b|\)</span> has a unique solution.</p>
+<div class="exercise-hint" style="display: none;">
+<p>If <span class="math inline">\(A^\top Av = 0\)</span> then <span class="math inline">\(v^\top A^\top Av = |Av|^2 = 0\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>If <span class="math inline">\(A^\top Av = 0\)</span> then <span class="math inline">\(0 = v^\top A^\top Av = |Av|^2\)</span> and so <span class="math inline">\(Av = 0\)</span>. Conversely, <span class="math inline">\(Av = 0\)</span> implies <span class="math inline">\(A^\top Av = 0\)</span>.</p>
+<p>Therefore <span class="math inline">\(\ker(A^\top A) = \ker A\)</span>, and so the square matrix <span class="math inline">\(A^\top A\)</span> is invertible if and only if <span class="math inline">\(\ker A = \{0\}\)</span>, i.e.&nbsp;if and only if the columns of <span class="math inline">\(A\)</span> are linearly independent.</p>
+<p>In this case, the normal equations have exactly one solution <span class="math inline">\(x\)</span>, which is a minimiser by <a href="../lectures/L15.html#thm-normal-equations" class="quarto-xref">Theorem&nbsp;<span>15.1</span></a>. Moreover, the proof of <a href="../lectures/L15.html#thm-normal-equations" class="quarto-xref">Theorem&nbsp;<span>15.1</span></a> shows that <span class="math inline">\(|A(x + \delta x) - b|^2 = |Ax - b|^2 + |A\delta x|^2\)</span>, which is strictly larger than <span class="math inline">\(|Ax-b|^2\)</span> whenever <span class="math inline">\(\delta x \not= 0\)</span>. Hence the minimiser is unique.</p>
+</div>
 </div>
 <!-- L15 -->
 <div id="bank-exr-l14-cond-normal" class="exercise-box">
@@ -5347,6 +5756,38 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 <li>Show that <span class="math inline">\(\|A^\top \| = \|A\|\)</span>,</li>
 <li>Deduce that <span class="math inline">\(\kappa(A^\top A) = \kappa(A)^2\)</span> and check this numerically in Julia for a matrix of your choice (using <code>cond</code>).</li>
 </ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 1, use <span class="math inline">\(|Ax|^2 = x^\top A^\top Ax \leq |x| \, |A^\top Ax|\)</span> (Cauchy–Schwarz).</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>(<span class="math inline">\(\|A\|^2 \leq \|A^\top A\|\)</span>) Since <span class="math inline">\(\|AB\| \leq \|A\| \|B\|\)</span>, we have <span class="math inline">\(\|A^\top A\| \leq \|A^\top \| \|A\|\)</span>. On the other hand, by Cauchy–Schwarz, <span class="math display">\[
+\begin{align}
+|Ax|^2 &amp;= x^\top A^\top Ax
+%
+\nonumber\\
+&amp;\leq |x|\,|A^\top Ax|
+%
+\nonumber\\&amp;
+%
+&amp;\leq \|A^\top A\| \, |x|^2
+\end{align}
+\]</span> and so <span class="math inline">\(\|A\|^2 \leq \|A^\top A\|\)</span>.</p></li>
+<li><p>From 1, <span class="math inline">\(\|A\|^2 \leq \|A^\top A\| \leq \|A^\top \| \|A\|\)</span> and so <span class="math inline">\(\|A\| \leq \|A^\top \|\)</span>. Applying this to <span class="math inline">\(A^\top\)</span> gives <span class="math inline">\(\|A^\top \| \leq \|A\|\)</span>. Therefore <span class="math inline">\(\|A^\top \| = \|A\|\)</span>.</p></li>
+<li><p>(<span class="math inline">\(\|A\|^2 \geq \|A^\top A\|\)</span>) To complete the proof of 1, we use 2: <span class="math inline">\(\|A^\top A\| \leq \|A^\top\|\|A\| = \|A\|^2\)</span>.</p></li>
+<li><p>We have <span class="math inline">\((A^\top A)^{-1} = A^{-1} (A^{-1})^\top  = ((A^{-1})^\top )^\top  (A^{-1})^\top\)</span> and so, by 1 and 2 applied to <span class="math inline">\((A^{-1})^\top\)</span>, we have <span class="math inline">\(\|(A^\top A)^{-1}\| = \|(A^{-1})^\top\|^2 = \|A^{-1}\|^2\)</span>. Therefore <span class="math display">\[
+\begin{align}
+\kappa(A^\top A)
+%
+&amp;= \|A^\top A\| \, \|(A^\top A)^{-1}\|
+%
+\nonumber\\&amp;
+%
+= \|A\|^2 \|A^{-1}\|^2 = \kappa(A)^2.
+\end{align}
+\]</span></p></li>
+</ol>
+</div>
 </div>
 </section>
 <section id="lecture-16" class="level2">
@@ -5359,11 +5800,36 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
     a_j = \sum_{k=1}^j R_{kj} q_{k}
 \end{align}
 \]</span> for all <span class="math inline">\(j = 1,...,n\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>Compare the <span class="math inline">\(i\)</span>-th entries of the <span class="math inline">\(j\)</span>-th columns of <span class="math inline">\(A\)</span> and <span class="math inline">\(QR\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Since <span class="math inline">\(Q_{ik} = (q_k)_i\)</span> and <span class="math inline">\(R_{kj} = 0\)</span> for <span class="math inline">\(k &gt; j\)</span>, the <span class="math inline">\((i,j)\)</span> entry of <span class="math inline">\(QR\)</span> is <span class="math display">\[
+(QR)_{ij} = \sum_{k=1}^n Q_{ik} R_{kj} = \sum_{k=1}^j (q_k)_i R_{kj}.
+\]</span> That is, the <span class="math inline">\(j\)</span>-th column of <span class="math inline">\(QR\)</span> is <span class="math inline">\(\sum_{k=1}^j R_{kj} q_k\)</span>; a linear combination of the columns of <span class="math inline">\(Q\)</span>.</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-QtQ" class="exercise-box">
 <p><strong><a href="../lectures/L16.html#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a></strong></p>
 <p>Let <span class="math inline">\(Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}\)</span>. Show that <span class="math inline">\((Q^\top Q)_{ij} = q_i \cdot q_j\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>We have <span class="math display">\[
+\begin{align}
+    (Q^\top Q)_{ij}
+    %
+    &amp;= \sum_{k=1}^m (Q^\top)_{ik} Q_{kj}
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^m Q_{ki} Q_{kj}
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^m (q_i)_k (q_j)_k = q_i \cdot q_j.
+\end{align}
+\]</span> Since <span class="math inline">\(I_{ij} = \delta_{ij}\)</span>, we have <span class="math inline">\(Q^\top Q = I\)</span> if and only if <span class="math inline">\(q_i \cdot q_j = \delta_{ij}\)</span> for all <span class="math inline">\(i, j\)</span>. That is, <span class="math inline">\(|q_i| = 1\)</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(q_i \cdot q_j = 0\)</span> for <span class="math inline">\(i \not= j\)</span>.</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-qdota" class="exercise-box">
@@ -5373,29 +5839,143 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
     R_{ij} = q_i \cdot a_j
 \end{align}
 \]</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>Use <a href="../lectures/L16.html#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a> and <a href="../lectures/L16.html#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>By <a href="../lectures/L16.html#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a> and since <span class="math inline">\(q_i \cdot q_k = \delta_{ik}\)</span> (<a href="../lectures/L16.html#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a>), we have <span class="math display">\[
+\begin{align}
+    q_i \cdot a_j
+    %
+    &amp;= q_i \cdot \sum_{k=1}^j R_{kj} q_k
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^j R_{kj}\, q_i \cdot q_k
+    %
+    \nonumber\\&amp;
+    %
+    = \sum_{k=1}^j R_{kj} \delta_{ik}
+    %
+    \nonumber\\&amp;
+    %
+    = \begin{cases} R_{ij} &amp; \text{if } i \leq j \\ 0 &amp; \text{if } i &gt; j \end{cases}.
+\end{align}
+\]</span> This is <span class="math inline">\(R_{ij}\)</span> because <span class="math inline">\(R_{ij} = 0\)</span> for <span class="math inline">\(i &gt; j\)</span>.</p>
+<p>In matrix form: <span class="math inline">\((Q^\top A)_{ij} = q_i \cdot a_j\)</span> (as in <a href="../lectures/L16.html#exr-l15-QtQ" class="quarto-xref">Exercise&nbsp;<span>16.2</span></a>) and so this says that <span class="math inline">\(R = Q^\top A\)</span>. Indeed, <span class="math inline">\(Q^\top A = Q^\top Q R = R\)</span>.</p>
+</div>
+</div>
+<!-- L16 -->
+<div id="bank-exr-l15-gs-worked" class="exercise-box">
+<p><strong><a href="../lectures/L16.html#exr-l15-gs-worked" class="quarto-xref">Exercise&nbsp;<span>16.4</span></a></strong></p>
+<p>Compute the QR factorisation of <span class="math inline">\(A = \Big( \begin{smallmatrix} 1 &amp; 1 \\ 1 &amp; 0 \\ 0 &amp; 1\end{smallmatrix}\Big)\)</span>. Use it to solve <span class="math inline">\(\min |Ax - b|^2\)</span> with <span class="math inline">\(b = \Big(\begin{smallmatrix}1\\1\\1\end{smallmatrix}\Big)\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Gram–Schmidt gives <span class="math inline">\(R_{11} = |a_1| = \sqrt2\)</span>, <span class="math inline">\(q_1 = \frac{1}{\sqrt2}(1, 1, 0)^\top\)</span>, <span class="math inline">\(R_{12} = q_1 \cdot a_2 = \frac{1}{\sqrt2}\)</span> and <span class="math display">\[
+\begin{align}
+    v_2 &amp;= a_2 - R_{12} q_1
+    %
+    \nonumber\\&amp;
+    %
+    = (1, 0, 1)^\top - \tfrac12 (1, 1, 0)^\top
+    %
+    \nonumber\\&amp;
+    %
+    = \tfrac12 (1, -1, 2)^\top,
+\end{align}
+\]</span> so that <span class="math inline">\(R_{22} = |v_2| = \sqrt{3/2}\)</span> and <span class="math inline">\(q_2 = \frac{1}{\sqrt6}(1, -1, 2)^\top\)</span>. That is, <span class="math display">\[
+\begin{align}
+    Q &amp;=
+    %
+    \begin{pmatrix} \frac{1}{\sqrt2} &amp; \frac{1}{\sqrt6} \\ \frac{1}{\sqrt2} &amp; -\frac{1}{\sqrt6} \\ 0 &amp; \frac{2}{\sqrt6} \end{pmatrix},
+    %
+    \nonumber\\
+    %
+    R &amp;= \begin{pmatrix} \sqrt2 &amp; \frac{1}{\sqrt2} \\ 0 &amp; \sqrt{3/2} \end{pmatrix}
+\end{align}
+\]</span></p>
+<p>Then <span class="math inline">\(Q^\top b = (\sqrt2, \frac{2}{\sqrt6})^\top\)</span> and backwards substitution in <span class="math inline">\(Rx = Q^\top b\)</span> gives <span class="math display">\[
+\begin{align}
+    x_2 &amp;= \frac{2/\sqrt6}{\sqrt{3/2}} = \frac23 \nonumber\\
+    %
+    x_1 &amp;= \frac{\sqrt2 - x_2/\sqrt2}{\sqrt2} = 1 - \frac13 = \frac23.
+\end{align}
+\]</span></p>
+<p>(Check: the normal equations <span class="math inline">\(\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2\end{pmatrix} x = \begin{pmatrix} 2 \\ 2 \end{pmatrix}\)</span> give the same <span class="math inline">\(x = (\frac23, \frac23)^\top\)</span>.)</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-multiply-Q" class="exercise-box">
-<p><strong><a href="../lectures/L16.html#exr-multiply-Q" class="quarto-xref">Exercise&nbsp;<span>16.4</span></a></strong></p>
+<p><strong><a href="../lectures/L16.html#exr-multiply-Q" class="quarto-xref">Exercise&nbsp;<span>16.5</span></a></strong></p>
 <p>Let <span class="math inline">\(Q \in \mathbb R^{n\times n}\)</span> be orthogonal. Show that <span class="math inline">\(\kappa(Q) = 1\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Let <span class="math inline">\(Q \in \mathbb R^{n\times n}\)</span> with <span class="math inline">\(Q^\top Q = I\)</span>. For all <span class="math inline">\(x\)</span>, we have <span class="math display">\[
+\begin{align}
+    |Qx|^2
+    %
+    &amp;= (Qx)^\top Qx
+    %
+    \nonumber\\&amp;
+    %
+    = x^\top Q^\top Q x
+    %
+    \nonumber\\&amp;
+    %
+    = x^\top x = |x|^2,
+\end{align}
+\]</span> and so <span class="math inline">\(|Qx| = |x|\)</span> and <span class="math inline">\(\|Q\| = \max_{x\not=0} \frac{|Qx|}{|x|} = 1\)</span>.</p>
+<p>Since <span class="math inline">\(Q\)</span> is square and <span class="math inline">\(Q^\top Q = I\)</span>, we have <span class="math inline">\(Q^{-1} = Q^\top\)</span> and so <span class="math inline">\(QQ^\top = I\)</span>. That is, <span class="math inline">\(Q^{-1} = Q^\top\)</span> is also orthogonal and, by the same argument, <span class="math inline">\(\|Q^{-1}\| = 1\)</span>. Therefore <span class="math inline">\(\kappa(Q) = \|Q\|\,\|Q^{-1}\| = 1\)</span>.</p>
+<p>In particular, multiplying by an orthogonal matrix does not amplify errors.</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-householder-reflection" class="exercise-box">
-<p><strong><a href="../lectures/L16.html#exr-l15-householder-reflection" class="quarto-xref">Exercise&nbsp;<span>16.5</span></a></strong></p>
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-reflection" class="quarto-xref">Exercise&nbsp;<span>16.6</span></a></strong></p>
 <p>Let <span class="math inline">\(v \in \mathbb R^m\)</span> with <span class="math inline">\(|v| = 1\)</span> and <span class="math inline">\(P := I - 2vv^\top\)</span>.</p>
 <ol type="1">
 <li>Show that <span class="math inline">\(P\)</span> is symmetric and orthogonal, and that <span class="math inline">\(P^2 = I\)</span>,</li>
 <li>Show that <span class="math inline">\(Pv = -v\)</span> and that <span class="math inline">\(Pw = w\)</span> for all <span class="math inline">\(w \in v^\perp\)</span> (i.e.&nbsp;with <span class="math inline">\(v \cdot w = 0\)</span>).</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>Since <span class="math inline">\((vv^\top)^\top = vv^\top\)</span>, we have <span class="math inline">\(P^\top = P\)</span>. Moreover, since <span class="math inline">\(v^\top v = |v|^2 = 1\)</span>, <span class="math display">\[
+\begin{align}
+P^\top P
+%
+&amp;= P^2
+%
+\nonumber\\&amp;
+%
+= I - 4vv^\top + 4v(v^\top v)v^\top = I.
+\end{align}
+\]</span></p></li>
+<li><p><span class="math inline">\(Pv = v - 2v(v^\top v) = -v\)</span> and, if <span class="math inline">\(v \cdot w = 0\)</span>, then <span class="math inline">\(Pw = w - 2v(v^\top w) = w\)</span>.</p></li>
+</ol>
+<p>That is, <span class="math inline">\(P\)</span> is the reflection across the hyperplane perpendicular to <span class="math inline">\(v\)</span> (and reflecting twice gives <span class="math inline">\(P^2 = I\)</span>).</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-householder-vector" class="exercise-box">
-<p><strong><a href="../lectures/L16.html#exr-l15-householder-vector" class="quarto-xref">Exercise&nbsp;<span>16.6</span></a></strong></p>
-<p>Let <span class="math inline">\(a, z \in \mathbb R^m\)</span> with <span class="math inline">\(|a| = |z|\)</span> and <span class="math inline">\(a \not= z\)</span>, and let <span class="math inline">\(P := I - 2vv^\top\)</span> with <span class="math inline">\(v := (a - z)/|a - z|\)</span>. Show that <span class="math inline">\(Pa = z\)</span>. Deduce that, for every <span class="math inline">\(a \not= 0\)</span>, there is a Householder reflection <span class="math inline">\(P\)</span> with <span class="math inline">\(Pa = |a| e_1\)</span> or <span class="math inline">\(Pa = -|a| e_1\)</span>.</p>
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-vector" class="quarto-xref">Exercise&nbsp;<span>16.7</span></a></strong></p>
+<p>Let <span class="math inline">\(a, z \in \mathbb R^m\)</span> with <span class="math inline">\(|a| = |z|\)</span> and <span class="math inline">\(a \not= z\)</span>, and let <span class="math inline">\(P := I - 2vv^\top\)</span> with <span class="math inline">\(v := (a - z)/|a - z|\)</span>. Show that <span class="math inline">\(Pa = z\)</span>. Deduce that, for every <span class="math inline">\(a \not= 0\)</span>, there is a Householder reflection <span class="math inline">\(P\)</span> with <span class="math inline">\(Pa = \pm|a| e_1\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>Compute <span class="math inline">\((a + z) \cdot (a - z)\)</span> and write <span class="math inline">\(a = \frac12(a + z) + \frac12(a - z)\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Since <span class="math inline">\(|a| = |z|\)</span>, we have <span class="math inline">\((a + z) \cdot (a - z) = |a|^2 - |z|^2 = 0\)</span> and so <span class="math inline">\((a + z) \cdot v = 0\)</span>. By <a href="../lectures/L16.html#exr-l15-householder-reflection" class="quarto-xref">Exercise&nbsp;<span>16.6</span></a>, <span class="math inline">\(P(a + z) = a + z\)</span> and, since <span class="math inline">\(a - z = |a - z|\, v\)</span>, <span class="math inline">\(P(a - z) = -(a - z)\)</span>. Therefore <span class="math display">\[
+\begin{align}
+    Pa &amp;= \tfrac12 P(a + z) + \tfrac12 P(a - z)
+    %
+    \nonumber\\&amp;
+    %
+    = \tfrac12 (a + z) - \tfrac12 (a - z) = z.
+\end{align}
+\]</span></p>
+<p>We choose <span class="math inline">\(z = +|a| e_1\)</span> or <span class="math inline">\(-|a| e_1\)</span>.</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-householder-iterate" class="exercise-box">
-<p><strong><a href="../lectures/L16.html#exr-l15-householder-iterate" class="quarto-xref">Exercise&nbsp;<span>16.7</span></a></strong></p>
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-iterate" class="quarto-xref">Exercise&nbsp;<span>16.8</span></a></strong></p>
 <ol type="1">
 <li>Let <span class="math inline">\(\hat P \in \mathbb R^{(m-1)\times(m-1)}\)</span> be orthogonal and <span class="math inline">\(P := \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; \hat P \end{pmatrix}\)</span>. Show that <span class="math inline">\(P\)</span> is orthogonal and that <span class="math display">\[
 \begin{align}
@@ -5405,20 +5985,70 @@ P \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix} = \begin{pmatri
 <li>Show that, if <span class="math inline">\(P_1, \dots, P_n\)</span> are orthogonal, then so is <span class="math inline">\(P_n \cdots P_1\)</span>,</li>
 <li>Deduce that the process described above gives <span class="math inline">\(Q^\top = P_n \cdots P_1\)</span> orthogonal and <span class="math inline">\(R = Q^\top A\)</span> upper triangular.</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>First note that <span class="math inline">\(P^\top P = \big(\begin{smallmatrix} 1 &amp; 0 \\ 0 &amp; \hat P^\top \hat P \end{smallmatrix}\big) = I\)</span> and <span class="math display">\[
+\begin{align}
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; \hat P \end{pmatrix} \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix}
+%
+&amp;= \begin{pmatrix} \alpha &amp; b^\top \\ \hat P\, 0 &amp; \hat P B \end{pmatrix}
+%
+\nonumber\\&amp;
+%
+= \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; \hat P B \end{pmatrix}.
+\end{align}
+\]</span></p></li>
+<li><p>If <span class="math inline">\(P, Q\)</span> are orthogonal, then <span class="math inline">\((PQ)^\top PQ = Q^\top P^\top P Q = Q^\top Q = I\)</span>. The general case follows by induction.</p></li>
+<li><p>At step <span class="math inline">\(k\)</span>, we use <span class="math inline">\(P_k = \big(\begin{smallmatrix} I_{k-1} &amp; 0 \\ 0 &amp; \hat P_k \end{smallmatrix}\big)\)</span> where <span class="math inline">\(\hat P_k\)</span> maps the first column of <span class="math inline">\(A^{(k)}\)</span> to a multiple of <span class="math inline">\(e_1\)</span>. Applying 1 (with <span class="math inline">\(I_{k-1}\)</span> in place of <span class="math inline">\(1\)</span>) shows that <span class="math inline">\(P_k\)</span> is orthogonal and does not change the first <span class="math inline">\(k - 1\)</span> rows, or the zeros below the diagonal in the first <span class="math inline">\(k - 1\)</span> columns, while it creates zeros below the diagonal in column <span class="math inline">\(k\)</span>. So, after <span class="math inline">\(n\)</span> steps, <span class="math inline">\(P_n \cdots P_1 A\)</span> is upper triangular and, by 2, <span class="math inline">\(P_n \cdots P_1\)</span> is orthogonal.</p></li>
+</ol>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-householder-sign" class="exercise-box">
-<p><strong><a href="../lectures/L16.html#exr-l15-householder-sign" class="quarto-xref">Exercise&nbsp;<span>16.8</span></a></strong></p>
+<p><strong><a href="../lectures/L16.html#exr-l15-householder-sign" class="quarto-xref">Exercise&nbsp;<span>16.9</span></a></strong></p>
 <p>Which sign should you choose in <span class="math inline">\(z = \pm|a| e_1\)</span>?</p>
+<div class="exercise-hint" style="display: none;">
+<p>Only the first entry of <span class="math inline">\(a - z\)</span> depends on the choice. What happens to it when <span class="math inline">\(a\)</span> is almost a multiple of <span class="math inline">\(e_1\)</span>?</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>If <span class="math inline">\(z = \pm|a| e_1\)</span>, then <span class="math inline">\((a - z)_1 = a_1 \mp |a|\)</span>, and <span class="math inline">\((a - z)_j = a_j\)</span> for all <span class="math inline">\(j&gt;1\)</span>. This suffers from subtractive cancellation when <span class="math inline">\(|a - z|\)</span> is tiny and <span class="math inline">\(v = (a - z)/|a - z|\)</span> becomes inaccurate.</p>
+<p>Therefore, in practice one chooses <span class="math inline">\(z := -\mathrm{sign}(a_1) |a| e_1\)</span> so that <span class="math inline">\((a - z)_1 = \mathrm{sign}(a_1)\big(|a_1| + |a|\big)\)</span> and there is no cancellation.</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-qr-iteration" class="exercise-box">
-<p><strong><a href="../lectures/L16.html#exr-l15-qr-iteration" class="quarto-xref">Exercise&nbsp;<span>16.9</span></a></strong></p>
+<p><strong><a href="../lectures/L16.html#exr-l15-qr-iteration" class="quarto-xref">Exercise&nbsp;<span>16.10</span></a></strong></p>
 <p>Suppose that <span class="math inline">\(Q\in \mathbb R^{m\times m}\)</span> is orthogonal. Show that <span class="math inline">\(B = Q^\top A Q\)</span> has the same eigenvalues as <span class="math inline">\(A\)</span>. Show that, if <span class="math inline">\(A\)</span> is symmetric, then so is <span class="math inline">\(B\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>Suppose that <span class="math inline">\((\lambda, v)\)</span> is an eigenpair of <span class="math inline">\(A\)</span>. Then, we have <span class="math display">\[
+\begin{align}
+    B (Q^\top v) &amp;= Q^{\top} A Q (Q^\top v)
+    %
+    \nonumber\\&amp;
+    %
+    = Q^{\top} A Q (Q^\top v)
+    %
+    \nonumber\\&amp;
+    %
+    = Q^{\top} A v = \lambda (Q^\top v)
+\end{align}
+\]</span> Here, we used the fact that <span class="math inline">\(Q\)</span> is orthogonal. That is, <span class="math inline">\((\lambda, Q^\top v)\)</span> is an eigenpair of <span class="math inline">\(B\)</span>.</p>
+<p>If <span class="math inline">\(A\)</span> is symmetric then <span class="math display">\[
+\begin{align}
+    B^\top &amp;= (Q^\top A Q)^\top
+    %
+    \nonumber\\&amp;
+    %
+    = Q^\top A^\top Q
+    %
+    = Q^\top A Q = B
+\end{align}
+\]</span> and so <span class="math inline">\(B\)</span> is symmetric.</p>
+</div>
 </div>
 <!-- L16 -->
 <div id="bank-exr-l15-mgs-augmented" class="exercise-box">
-<p><strong><a href="../lectures/L16.html#exr-l15-mgs-augmented" class="quarto-xref">Exercise&nbsp;<span>16.10</span></a></strong></p>
+<p><strong><a href="../lectures/L16.html#exr-l15-mgs-augmented" class="quarto-xref">Exercise&nbsp;<span>16.11</span></a></strong></p>
 <p>Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and <span class="math inline">\(b \in \mathbb R^m\)</span> be such that the columns of <span class="math inline">\(\begin{pmatrix} A \,|\, b\end{pmatrix} \in \mathbb R^{m\times(n+1)}\)</span> are linearly independent, and suppose that Gram–Schmidt applied to <span class="math inline">\(\begin{pmatrix} A \,|\, b\end{pmatrix}\)</span> gives <span class="math display">\[
 \begin{pmatrix} A \,|\, b\end{pmatrix} = \begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix} \begin{pmatrix} R &amp; z \\ 0 &amp; \rho \end{pmatrix}
 \]</span> with <span class="math inline">\(Q \in \mathbb R^{m\times n}\)</span>, <span class="math inline">\(q_{n+1} \in \mathbb R^m\)</span>, <span class="math inline">\(R \in \mathbb R^{n\times n}\)</span>, <span class="math inline">\(z \in \mathbb R^n\)</span> and <span class="math inline">\(\rho \in \mathbb R\)</span>.</p>
@@ -5427,6 +6057,440 @@ P \begin{pmatrix} \alpha &amp; b^\top \\ 0 &amp; B \end{pmatrix} = \begin{pmatri
 <li>Deduce that the solution <span class="math inline">\(x\)</span> of the least squares problem <span class="math inline">\(\min|Ax - b|\)</span> solves <span class="math inline">\(Rx = z\)</span>, and that <span class="math inline">\(|Ax - b| = \rho\)</span>,</li>
 <li><em>Modified Gram–Schmidt</em> is <code>gram_schmidt</code> with <code>R[i, j] = Q[:, i]' * v</code> in place of <code>R[i, j] = Q[:, i]' * A[:, j]</code> (that is, we remove the component along <span class="math inline">\(q_i\)</span> from the updated vector <span class="math inline">\(v\)</span> rather than from <span class="math inline">\(a_j\)</span>). Write a function <code>modified_gram_schmidt</code>, apply it to <code>[V b]</code> with <span class="math inline">\(V\)</span> and <span class="math inline">\(b\)</span> as in <a href="../lectures/L16.html#exm-l15-gs-unstable" class="quarto-xref">Example&nbsp;<span>16.2</span></a> (<span class="math inline">\(d = 10\)</span>) and solve <span class="math inline">\(Rx = z\)</span> by backwards substitution. Compare the error <span class="math inline">\(|x - c_{\rm exact}|\)</span> with the methods above. What do you notice?</li>
 </ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 1, use <a href="../lectures/L16.html#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a> and <a href="../lectures/L16.html#exr-l15-qdota" class="quarto-xref">Exercise&nbsp;<span>16.3</span></a>.</p>
+<p>For 2, use <a href="../lectures/L15.html#exr-l14-qr" class="quarto-xref">Exercise&nbsp;<span>15.3</span></a>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>By <a href="../lectures/L16.html#exr-l15-QR-columns" class="quarto-xref">Exercise&nbsp;<span>16.1</span></a>, the first <span class="math inline">\(n\)</span> columns say that <span class="math inline">\(a_j = \sum_{k=1}^j R_{kj} q_k\)</span> for <span class="math inline">\(j = 1, \dots, n\)</span>. That is, <span class="math inline">\(A = QR\)</span>, and the last column says that <span class="math display">\[
+\begin{align}
+b &amp;= \sum_{k=1}^n z_k q_k + \rho q_{n+1}
+%
+\nonumber\\&amp;
+%
+= Qz + \rho q_{n+1}.
+\end{align}
+\]</span> Since the columns of <span class="math inline">\(\begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix}\)</span> are orthonormal (<a href="../lectures/L16.html#thm-QR" class="quarto-xref">Theorem&nbsp;<span>16.1</span></a>), <a href="../lectures/L16.html#exr-l15-qdota" class="quarto-xref">Exercise&nbsp;<span>16.3</span></a> gives <span class="math inline">\(z_k = q_k \cdot b\)</span>, that is, <span class="math inline">\(z = Q^\top b\)</span>.</p></li>
+<li><p>The columns of <span class="math inline">\(A\)</span> are linearly independent and so, by <a href="../lectures/L15.html#exr-l14-qr" class="quarto-xref">Exercise&nbsp;<span>15.3</span></a>, <span class="math inline">\(x\)</span> solves the normal equations if and only if <span class="math inline">\(Rx = Q^\top b = z\)</span>. Then <span class="math display">\[
+\begin{align}
+Ax - b &amp;= QRx - Qz - \rho q_{n+1}
+%
+\nonumber\\&amp;
+%
+= -\rho q_{n+1}
+\end{align}
+\]</span> and so <span class="math inline">\(|Ax - b| = |\rho|\,|q_{n+1}| = \rho\)</span> (since <span class="math inline">\(\rho = R_{n+1, n+1} &gt; 0\)</span>).</p></li>
+<li><p>Modified Gram-Schmidt gives an error <span class="math inline">\(|x - c_{\rm exact}| \approx 10^{-10}\)</span>, which is as good as <code>qr</code>.</p></li>
+</ol>
+<p>This modification helps but Householder reflections are still more numerically stable.</p>
+</div>
+</div>
+</section>
+<section id="lecture-17" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-17">Lecture 17</h2>
+<!-- L17 -->
+<div id="bank-exr-l16-eig-defective" class="exercise-box">
+<p><strong><a href="../lectures/L17.html#exr-l16-eig-defective" class="quarto-xref">Exercise&nbsp;<span>17.1</span></a></strong></p>
+<ol type="1">
+<li>Show that <span class="math inline">\(A = \big(\begin{smallmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{smallmatrix}\big)\)</span> does not have an eigenvalue decomposition,</li>
+<li>Let <span class="math inline">\(\epsilon &gt; 0\)</span>. Find an eigenvalue decomposition <span class="math inline">\(A_\epsilon = S\Lambda S^{-1}\)</span> of <span class="math inline">\(A_\epsilon = \big(\begin{smallmatrix} 0 &amp; 1 \\ 0 &amp; \epsilon \end{smallmatrix}\big)\)</span>. What happens to <span class="math inline">\(\kappa(S)\)</span> as <span class="math inline">\(\epsilon \to 0\)</span>?</li>
+</ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>Since <span class="math inline">\(A\)</span> is upper triangular, its only eigenvalue is <span class="math inline">\(0\)</span> (twice). If <span class="math inline">\(Av = 0\)</span>, then <span class="math inline">\(v_2 = 0\)</span> and so every eigenvector is a multiple of <span class="math inline">\(e_1\)</span>. Therefore, there are not two linearly independent eigenvectors and no invertible <span class="math inline">\(S\)</span> with <span class="math inline">\(AS = S\Lambda\)</span>.</p></li>
+<li><p>The eigenvalues are <span class="math inline">\(0\)</span> and <span class="math inline">\(\epsilon\)</span> with eigenvectors <span class="math inline">\((1, 0)^\top\)</span> and <span class="math inline">\((1, \epsilon)^\top\)</span>. So <span class="math inline">\(A_\epsilon = S\Lambda S^{-1}\)</span> with <span class="math display">\[
+\begin{align}
+S = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; \epsilon \end{pmatrix},
+%
+\quad \Lambda = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; \epsilon \end{pmatrix},
+%
+\quad S^{-1} = \begin{pmatrix} 1 &amp; -\epsilon^{-1} \\ 0 &amp; \epsilon^{-1} \end{pmatrix}.
+\end{align}
+\]</span> Since <span class="math inline">\(\|S\| \geq |Se_2| \geq 1\)</span> and <span class="math inline">\(\|S^{-1}\| \geq |S^{-1}e_2| = \sqrt2\, \epsilon^{-1}\)</span>, we have <span class="math inline">\(\kappa(S) \geq \sqrt 2\,\epsilon^{-1} \to \infty\)</span> as <span class="math inline">\(\epsilon \to 0\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<!-- L17 -->
+<div id="bank-exr-l16-svd-column" class="exercise-box">
+<p><strong><a href="../lectures/L17.html#exr-l16-svd-column" class="quarto-xref">Exercise&nbsp;<span>17.2</span></a></strong></p>
+<p>Find the SVD of <span class="math inline">\(A = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p><span class="math inline">\(U\in\mathbb R^{2\times2}\)</span>, <span class="math inline">\(\Sigma \in \mathbb R^{2\times 1}\)</span>, and <span class="math inline">\(V \in \mathbb R^{1\times 1}\)</span>. What are the <span class="math inline">\(1\times 1\)</span> orthogonal matrices?</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>One SVD is <span class="math display">\[
+    \begin{pmatrix} 1\\0\end{pmatrix}
+    %
+    = \underbrace{\begin{pmatrix} 1 &amp; 0\\ 0 &amp; 1\end{pmatrix}}_{U}
+    %
+    \; \underbrace{\begin{pmatrix} 1\\ 0\end{pmatrix}}_{\Sigma}
+    %
+    \; \underbrace{\begin{pmatrix} 1\end{pmatrix}}_{V^\top},
+\]</span> so the only singular value is <span class="math inline">\(\sigma_1 = 1\)</span>. This makes sense as <span class="math inline">\(A^TA = (1)\)</span>.</p>
+<p>The SVD is not unique: can you prove that all SVDs take the form <span class="math display">\[
+\begin{align}
+    \begin{pmatrix} 1\\0\end{pmatrix}
+    %
+    &amp;=
+    \begin{pmatrix} s &amp; 0\\ 0 &amp; t\end{pmatrix}
+    %
+    \; \begin{pmatrix} 1\\0\end{pmatrix}
+    %
+    \; (s)
+\end{align}
+\]</span> where <span class="math inline">\(s, t\in \{\pm1\}\)</span>?</p>
+</div>
+</div>
+<!-- L17 -->
+<div id="bank-exr-l16-svd-properties" class="exercise-box">
+<p><strong><a href="../lectures/L17.html#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a></strong></p>
+<p>Let <span class="math inline">\(A = U\Sigma V^\top\)</span> be an SVD of <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span>.</p>
+<ol type="1">
+<li>Show that <span class="math inline">\(AA^\top = U(\Sigma\Sigma^\top)U^\top\)</span>. Deduce that the columns of <span class="math inline">\(V\)</span> are eigenvectors of <span class="math inline">\(A^\top A\)</span> and the columns of <span class="math inline">\(U\)</span> are eigenvectors of <span class="math inline">\(AA^\top\)</span>,</li>
+<li>Show that <span class="math inline">\(\|A\| = \sigma_1\)</span>,</li>
+<li>Suppose that <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> is invertible. Show that <span class="math inline">\(\sigma_n &gt; 0\)</span>, that <span class="math inline">\(A^{-1} = V \Sigma^{-1} U^\top\)</span> and that <span class="math inline">\(\kappa(A) = \frac{\sigma_1}{\sigma_n}\)</span>,</li>
+<li>Suppose that <span class="math inline">\(m \geq n\)</span> and that <span class="math inline">\(A\)</span> has linearly independent columns. Show that <span class="math inline">\(\kappa(A^\top A) = (\frac{\sigma_1}{\sigma_n})^2\)</span>,</li>
+<li>Show that the rank of <span class="math inline">\(A\)</span> is the number of non-zero singular values,</li>
+<li>Suppose that <span class="math inline">\(A\)</span> is symmetric with eigenvalues <span class="math inline">\(\lambda_1, \dots, \lambda_n\)</span>. Show that the singular values of <span class="math inline">\(A\)</span> are <span class="math inline">\(|\lambda_1|, \dots, |\lambda_n|\)</span> (in decreasing order).</li>
+</ol>
+<p>Check 2 and 3 with <code>opnorm</code>, <code>cond</code> and <code>svdvals</code> for <span class="math inline">\(A = \begin{pmatrix} 1 &amp; 100 \\ 0 &amp; 2 \end{pmatrix}\)</span>.</p>
+<div class="exercise-hint" style="display: none;">
+<p>For 2, use that <span class="math inline">\(|Ux| = |x|\)</span> and <span class="math inline">\(|V^\top x| = |x|\)</span> for orthogonal <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span>, and <a href="../lectures/L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>.</p>
+<p>For 6, start from <span class="math inline">\(A = P\Lambda P^\top\)</span> (<a href="../lectures/L17.html#thm-l16-spectral" class="quarto-xref">Theorem&nbsp;<span>17.1</span></a>).</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>Since <span class="math inline">\(V^\top V = I\)</span>, we have <span class="math display">\[
+\begin{align}
+AA^\top &amp;= U\Sigma V^\top V \Sigma^\top U^\top
+%
+\nonumber\\&amp;
+%
+= U(\Sigma\Sigma^\top)U^\top
+\end{align}
+\]</span> and <span class="math inline">\(\Sigma\Sigma^\top \in \mathbb R^{m\times m}\)</span> is diagonal. Similarly, <span class="math inline">\(A^\top A = V(\Sigma^\top\Sigma)V^\top\)</span>. As in <a href="../lectures/L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, the columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are therefore eigenvectors of <span class="math inline">\(AA^\top\)</span> and <span class="math inline">\(A^\top A\)</span> with eigenvalues <span class="math inline">\(\sigma_j^2\)</span> (or <span class="math inline">\(0\)</span>).</p></li>
+<li><p>For all <span class="math inline">\(x\)</span>, let <span class="math inline">\(y := V^\top x\)</span>, so that <span class="math inline">\(|y| = |x|\)</span>. Then <span class="math inline">\(|Ax| = |U\Sigma y| = |\Sigma y|\)</span> and, as <span class="math inline">\(x\)</span> runs over all non-zero vectors, so does <span class="math inline">\(y\)</span>. Therefore <span class="math inline">\(\|A\| = \|\Sigma\| = \sigma_1\)</span> (as for diagonal matrices in <a href="../lectures/L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>: <span class="math inline">\(|\Sigma y|^2 = \sum_{j \leq r} \sigma_j^2 y_j^2 \leq \sigma_1^2 |y|^2\)</span> with equality for <span class="math inline">\(y = e_1\)</span>).</p></li>
+<li><p>We know <span class="math inline">\(\det U = \det V = 1\)</span> and the determinant of diagonal matrices is the product of the diagonal so <span class="math display">\[
+\begin{align}
+|\det A|
+%
+&amp;= |\det U|\, |\det \Sigma|\, |\det V|
+%
+\nonumber\\&amp;
+%
+= \sigma_1 \cdots \sigma_n \not= 0
+\end{align}
+\]</span> and so <span class="math inline">\(\sigma_n &gt; 0\)</span>. Moreover, <span class="math display">\[
+\begin{align}
+(V\Sigma^{-1}U^\top)(U\Sigma V^\top) = V\Sigma^{-1}\Sigma V^\top = I.
+\end{align}
+\]</span> The argument of 2 gives <span class="math inline">\(\|A^{-1}\| = \|\Sigma^{-1}\| = \max_j \sigma_j^{-1} = \sigma_n^{-1}\)</span>. Therefore <span class="math inline">\(\kappa(A) = \sigma_1/\sigma_n\)</span>.</p></li>
+<li><p>By 1, <span class="math inline">\(A^\top A = V\,\mathrm{diag}(\sigma_1^2, \dots, \sigma_n^2)\,V^\top\)</span>, which is an SVD of <span class="math inline">\(A^\top A\)</span> (and <span class="math inline">\(\sigma_n &gt; 0\)</span> since <span class="math inline">\(A^\top A\)</span> is invertible). By 3, <span class="math inline">\(\kappa(A^\top A) = \sigma_1^2/\sigma_n^2\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are invertible, <span class="math inline">\(\mathrm{rank}\, A = \mathrm{rank}\, \Sigma\)</span>, which is the number of non-zero diagonal entries of <span class="math inline">\(\Sigma\)</span>.</p></li>
+<li><p>By <a href="../lectures/L17.html#thm-l16-spectral" class="quarto-xref">Theorem&nbsp;<span>17.1</span></a>, <span class="math inline">\(A = \sum_i \lambda_i v_i v_i^\top\)</span>. Let <span class="math inline">\(s_i := \mathrm{sign}(\lambda_i)\)</span> (with <span class="math inline">\(\mathrm{sign}(0) := 1\)</span>). Then <span class="math inline">\(A = \sum_i |\lambda_i| (s_i v_i) v_i^\top = \tilde P |\Lambda| P^\top\)</span> where <span class="math inline">\(\tilde P := \begin{pmatrix} s_1v_1 | \cdots | s_nv_n\end{pmatrix}\)</span> is orthogonal. After reordering so that the <span class="math inline">\(|\lambda_i|\)</span> are decreasing, this is an SVD.</p></li>
+</ol>
+</div>
+</div>
+<!-- L17 -->
+<div id="bank-exr-l16-svd-hand" class="exercise-box">
+<p><strong><a href="../lectures/L17.html#exr-l16-svd-hand" class="quarto-xref">Exercise&nbsp;<span>17.4</span></a></strong></p>
+<p>Compute (by hand) an SVD of <span class="math display">\[
+\begin{align}\nonumber
+    \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} \qquad \text{and} \qquad
+    \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix},
+\end{align}
+\]</span> and check your answers with <code>svd</code>. (The second one has no eigenvalue decomposition (<a href="../lectures/L17.html#exr-l16-eig-defective" class="quarto-xref">Exercise&nbsp;<span>17.1</span></a>), but it does have an SVD.)</p>
+<div class="exercise-hint" style="display: none;">
+<p>Find the eigenvalues and orthonormal eigenvectors <span class="math inline">\(v_j\)</span> of <span class="math inline">\(A^\top A\)</span>, and then <span class="math inline">\(u_j = Av_j/\sigma_j\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p><span class="math inline">\(A^\top A = \big(\begin{smallmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{smallmatrix}\big)\)</span> has eigenvalues <span class="math inline">\(2\)</span> and <span class="math inline">\(0\)</span> with eigenvectors <span class="math inline">\(v_1 = \frac{1}{\sqrt2}(1,1)^\top\)</span> and <span class="math inline">\(v_2 = \frac{1}{\sqrt2}(1,-1)^\top\)</span>. Therefore, <span class="math inline">\(\sigma_1 = \sqrt2\)</span>, <span class="math inline">\(\sigma_2 = 0\)</span>, <span class="math inline">\(u_1 = Av_1/\sqrt2 = e_1\)</span>, and we complete with <span class="math inline">\(u_2 = e_2\)</span>: <span class="math display">\[
+\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}
+%
+= \underbrace{\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}}_{U} \;
+%
+\underbrace{\begin{pmatrix} \sqrt2 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}}_{\Sigma} \;
+%
+\underbrace{\frac{1}{\sqrt2}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}}_{V^\top}.
+\]</span></p></li>
+<li><p><span class="math inline">\(A^\top A = \big(\begin{smallmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{smallmatrix}\big)\)</span> has eigenvalues <span class="math inline">\(1\)</span> and <span class="math inline">\(0\)</span> with eigenvectors <span class="math inline">\(v_1 = e_2\)</span> and <span class="math inline">\(v_2 = e_1\)</span>. So <span class="math inline">\(\sigma_1 = 1\)</span>, <span class="math inline">\(\sigma_2 = 0\)</span>, <span class="math inline">\(u_1 = Ae_2 = e_1\)</span> and <span class="math inline">\(u_2 = e_2\)</span>: <span class="math display">\[
+\begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}.
+\]</span> (You may have “seen” that this is a correct solution without any calculation.)</p></li>
+</ol>
+</div>
+</div>
+<!-- L17 -->
+<div id="bank-exr-l16-nearest-singular" class="exercise-box">
+<p><strong><a href="../lectures/L17.html#exr-l16-nearest-singular" class="quarto-xref">Exercise&nbsp;<span>17.5</span></a></strong></p>
+<p>Suppose that <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> is invertible. Show that <span class="math display">\[
+\begin{align}
+    \sigma_n = \min_{\substack{B\in\mathbb R^{n\times n}:\\ B\text{ singular}}} \|A - B\|.
+\end{align}
+\]</span> That is, <span class="math inline">\(\sigma_n\)</span> gives the distance from <span class="math inline">\(A\)</span> to the nearest singular matrix. Deduce that <span class="math display">\[
+\begin{align}\nonumber
+    \frac{1}{\kappa(A)} = \min_{\substack{B\in\mathbb R^{n\times n}:\\ B\text{ singular}}} \frac{\|A - B\|}{\|A\|}.
+\end{align}
+\]</span> That is, ill-conditioned matrices are close to singular, relative to their size.</p>
+<div class="exercise-solution" style="display: none;">
+<p><span class="math inline">\(B \in \mathbb R^{n\times n}\)</span> is singular if and only if <span class="math inline">\(\mathrm{rank}\, B \leq n - 1\)</span>. By <a href="../lectures/L17.html#thm-l16-eckart-young" class="quarto-xref">Theorem&nbsp;<span>17.4</span></a> with <span class="math inline">\(k = n - 1\)</span>, the minimum is <span class="math inline">\(\sigma_n\)</span> (attained at <span class="math inline">\(B = A_{n-1}\)</span>). Dividing by <span class="math inline">\(\|A\| = \sigma_1\)</span> and using <span class="math inline">\(\kappa(A) = \sigma_1/\sigma_n\)</span> (<a href="../lectures/L17.html#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>) gives the result.</p>
+</div>
+</div>
+<!-- L17 -->
+<div id="bank-exr-l16-rank-one" class="exercise-box">
+<p><strong><a href="../lectures/L17.html#exr-l16-rank-one" class="quarto-xref">Exercise&nbsp;<span>17.6</span></a></strong></p>
+<p>Let <span class="math inline">\(A = U\Sigma V^T\)</span> be an SVD of <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> and let <span class="math inline">\(u_j\)</span> and <span class="math inline">\(v_j\)</span> be the <span class="math inline">\(j^\text{th}\)</span> columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span>, respectively.</p>
+<ol type="1">
+<li>Fill in the “<span class="math inline">\(\cdots\)</span>” in (<a href="../lectures/L17.html#eq-svd-rank-one-sum" class="quarto-xref"><span>17.3</span></a>): show that <span class="math inline">\(A = \sum_{j=1}^r \sigma_j u_j v_j^T\)</span>.</li>
+<li>Show that <span class="math inline">\(A_k\)</span> defined in (<a href="../lectures/L17.html#eq-svd-low-rank" class="quarto-xref"><span>17.4</span></a>) has rank <span class="math inline">\(\leq k\)</span>.</li>
+<li>How many numbers do we need to store in order to store <span class="math inline">\(A_k\)</span>?</li>
+</ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li>The only non-zero entries of <span class="math inline">\(\Sigma\)</span> are <span class="math inline">\(\Sigma_{jj} = \sigma_j\)</span> for <span class="math inline">\(j \leq r\)</span>, so the <span class="math inline">\(j^\text{th}\)</span> column of <span class="math inline">\(U\Sigma\)</span> is <span class="math inline">\(\sigma_j u_j\)</span> for <span class="math inline">\(j\leq r\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(j &gt; r\)</span>. Since row <span class="math inline">\(j\)</span> of <span class="math inline">\(V^\top\)</span> is <span class="math inline">\(v_j^\top\)</span>, <span class="math display">\[
+\begin{align}
+A &amp;= (U\Sigma)V^\top
+%
+\nonumber\\&amp;
+%
+= \sum_{j=1}^n (U\Sigma)_{\bullet,j} v_j^\top
+%
+\nonumber\\&amp;
+%
+= \sum_{j=1}^r \sigma_j u_j v_j^\top.
+\end{align}
+\]</span></li>
+<li>For any <span class="math inline">\(x\)</span>, <span class="math inline">\(A_k x = \sum_{j=1}^k \sigma_j (v_j^\top x) u_j\)</span> which belongs to the span of <span class="math inline">\(\{u_1, \dots, u_k\}\)</span>. That is, the range of <span class="math inline">\(A_k\)</span> has dimension <span class="math inline">\(\leq k\)</span>.</li>
+<li>We need <span class="math inline">\(\sigma_1,\dots,\sigma_k\)</span>, and <span class="math inline">\(u_1, \dots, u_k \in \mathbb R^m\)</span> and <span class="math inline">\(v_1,\dots,v_k\in\mathbb R^n\)</span>: that is <span class="math inline">\(k(m+n+1)\)</span> numbers instead of <span class="math inline">\(mn\)</span>.</li>
+</ol>
+</div>
+</div>
+<!-- L17 -->
+<div id="bank-exr-l16-svd-exists" class="exercise-box difficult">
+<p><strong><a href="../lectures/L17.html#exr-l16-svd-exists" class="quarto-xref">Exercise&nbsp;<span>17.7</span></a></strong></p>
+<p>In the notes, we assumed that every <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> has an SVD. Prove this.</p>
+<div class="exercise-hint" style="display: none;">
+<p><span class="math inline">\(A^\top A\)</span> is symmetric and so has an orthonormal basis of eigenvectors <span class="math inline">\(v_1, \dots, v_n\)</span> with eigenvalues <span class="math inline">\(\lambda_1 \geq \dots \geq \lambda_n \geq 0\)</span>. Let <span class="math inline">\(\sigma_j := \sqrt{\lambda_j}\)</span> and consider <span class="math inline">\(u_j := A v_j / \sigma_j\)</span> for <span class="math inline">\(\sigma_j &gt; 0\)</span>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Let <span class="math inline">\(v_1, \dots, v_n\)</span> and <span class="math inline">\(\lambda_j\)</span> be as in the hint (<span class="math inline">\(\lambda_j \geq 0\)</span> since <span class="math inline">\(\lambda_j |v_j|^2 = v_j^\top A^\top Av_j = |Av_j|^2\)</span>). For <span class="math inline">\(\sigma_j &gt; 0\)</span>, the vectors <span class="math inline">\(u_j := Av_j/\sigma_j\)</span> are orthonormal: <span class="math display">\[
+\begin{align}
+    u_i^\top u_j
+    %
+    &amp;= \frac{v_i^\top A^\top A v_j}{\sigma_i\sigma_j}
+    %
+    \nonumber\\&amp;
+    %
+    = \frac{\lambda_j v_i^\top v_j}{\sigma_i \sigma_j}
+    %
+    = \delta_{ij}.
+\end{align}
+\]</span> We can extend to an orthonormal basis <span class="math inline">\(u_1, \dots, u_m\)</span> of <span class="math inline">\(\mathbb R^m\)</span>. If <span class="math inline">\(\sigma_j = 0\)</span> then <span class="math inline">\(|Av_j|^2 = \lambda_j = 0\)</span> and so <span class="math inline">\(Av_j = 0\)</span>. Therefore, <span class="math inline">\(Av_j = \sigma_j u_j\)</span> for all <span class="math inline">\(j\)</span> and so <span class="math inline">\(AV = U\Sigma\)</span> where <span class="math inline">\(U = (u_1 |\cdots | u_m)\)</span>, <span class="math inline">\(V = (v_1| \cdots |v_n)\)</span> and <span class="math inline">\(\Sigma \in \mathbb R^{m\times n}\)</span> is diagonal with entries <span class="math inline">\(\sigma_j\)</span>. Since <span class="math inline">\(V\)</span> is orthogonal, <span class="math inline">\(A = U\Sigma V^T\)</span>.</p>
+</div>
+<div class="exr-difficult" tabindex="0" aria-label="This exercise is more difficult">
+<span class="exr-difficult-icon" aria-hidden="true">◆</span>
+<div class="exr-difficult-tip" role="tooltip">
+<p><strong>This exercise is more difficult</strong></p>
+</div>
+</div>
+</div>
+<!-- L17 -->
+<div id="bank-exr-l16-pseudoinverse" class="exercise-box">
+<p><strong><a href="../lectures/L17.html#exr-l16-pseudoinverse" class="quarto-xref">Exercise&nbsp;<span>17.8</span></a></strong></p>
+<p>Let <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> (<span class="math inline">\(m \geq n\)</span>) have linearly independent columns and reduced SVD <span class="math inline">\(A = U\Sigma V^\top\)</span> (with <span class="math inline">\(U \in \mathbb R^{m\times n}\)</span>, <span class="math inline">\(U^\top U = I\)</span> and <span class="math inline">\(\Sigma = \mathrm{diag}(\sigma_1, \dots, \sigma_n)\)</span>).</p>
+<ol type="1">
+<li>Show that the pseudoinverse (Lecture 15) is <span class="math inline">\(A^+ = (A^\top A)^{-1}A^\top = V\Sigma^{-1}U^\top\)</span>,</li>
+<li>Deduce that the solution of the least squares problem <span class="math inline">\(\min|Ax - b|\)</span> is <span class="math display">\[
+\begin{align}\nonumber
+x = \sum_{j=1}^n \frac{u_j \cdot b}{\sigma_j}\, v_j,
+\end{align}
+\]</span></li>
+<li>Suppose that <span class="math inline">\(b\)</span> is perturbed to <span class="math inline">\(b + \delta b\)</span>. Show that <span class="math inline">\(|\delta x| \leq |\delta b| / \sigma_n\)</span>. Which components of <span class="math inline">\(\delta b\)</span> are amplified the most?</li>
+</ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p><span class="math inline">\(A^\top A = V\Sigma U^\top U \Sigma V^\top = V\Sigma^2V^\top\)</span> and so <span class="math inline">\((A^\top A)^{-1} = V\Sigma^{-2}V^\top\)</span> (since <span class="math inline">\(V\)</span> is square and orthogonal and <span class="math inline">\(\sigma_n &gt; 0\)</span>). Then <span class="math display">\[
+\begin{align}
+(A^\top A)^{-1}A^\top
+%
+&amp;= V\Sigma^{-2}V^\top V\Sigma U^\top
+%
+\nonumber\\&amp;
+%
+= V\Sigma^{-1}U^\top.
+\end{align}
+\]</span></p></li>
+<li><p><span class="math inline">\(x = A^+b = V\Sigma^{-1}U^\top b\)</span>. The vector <span class="math inline">\(U^\top b\)</span> has entries <span class="math inline">\(u_j \cdot b\)</span> and multiplying by <span class="math inline">\(\Sigma^{-1}\)</span> divides the <span class="math inline">\(j\)</span>-th entry by <span class="math inline">\(\sigma_j\)</span>. Finally, multiplying by <span class="math inline">\(V\)</span> gives the equation in the question.</p></li>
+<li><p>We have <span class="math display">\[
+\begin{align}
+\delta x &amp;= A^+\delta b
+%
+\nonumber\\&amp;
+%
+= \sum_j \frac{u_j\cdot\delta b}{\sigma_j} v_j
+\end{align}
+\]</span> and so <span class="math display">\[
+\begin{align}
+|\delta x|^2 &amp;= \sum_j \frac{(u_j \cdot \delta b)^2}{\sigma_j^2}
+%
+\nonumber\\&amp;
+%
+\leq \frac{1}{\sigma_n^2}\sum_j (u_j\cdot\delta b)^2
+%
+\nonumber\\&amp;
+%
+\leq \frac{|\delta b|^2}{\sigma_n^2}.
+\end{align}
+\]</span> Here, we used the fact that <span class="math inline">\(u_1, \dots, u_n\)</span> are orthonormal.</p></li>
+</ol>
+<p>The component of <span class="math inline">\(\delta b\)</span> along <span class="math inline">\(u_n\)</span> is amplified the most, by a factor <span class="math inline">\(1/\sigma_n\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="lecture-18" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-18">Lecture 18</h2>
+<!-- L18 -->
+<div id="bank-exr-l16-rgb-shapes" class="exercise-box">
+<p><strong><a href="../lectures/L18.html#exr-l16-rgb-shapes" class="quarto-xref">Exercise&nbsp;<span>18.1</span></a></strong></p>
+<p>Consider the following images:</p>
+<details>
+<summary>
+Code
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>[img[<span class="fl">15</span>], img[<span class="fl">16</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<table>
+<tbody>
+<tr>
+<td style="text-align:center;vertical-align:middle; margin: 0.5em;border:1px #90999f solid;border-collapse:collapse">
+<img style="max-width: 100px; max-height:100px;display:inline" src="data:image/png;base64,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">
+</td>
+<td style="text-align:center;vertical-align:middle; margin: 0.5em;border:1px #90999f solid;border-collapse:collapse">
+<img style="max-width: 100px; max-height:100px;display:inline" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAACcCAYAAACKuMJNAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAA/tJREFUeAHtwcFrHQYBx/Fv2t9rEsjgIbUe1mEPQfQ69N5LYbfdRoc77ORFpCc9VojePA1R3K0HheJfMOilG17UdBMvbhBwgwSW7FEzt/iS9CXPf2CMJfB+r+/x/XwC3AZuI83e4wC3gV8iFQSpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEXhEgLcBTbRLEw2Nni4tsbOaMSyCZcQ4MfAK2gWjjc22B4O2RmNWDZBKgpSUZCKglQUpKIgFQWpKCyZwyEcDlloJ98+Y/zCMzjmuTaYDDj/9JyzyRnfVFgyD96E396Dayyoczg/f8ru2iFMeK69tPsSX7z+BZ/tfsY3FZbM50P41i24DwxYQE/g4A9n/OLXZ/zvJs+1AQOu5ioXEZbQdeAOsMYCGsHHf4H1MUspSEVBKgpSUZCKglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKglQUpKJQdM4V3udlRlxnVnZ2YPQOPAIGLKAncHAE43eBD5md6yN4+X24ck5TKDrlGlvc5+/cYchsjN45ZLx9ws+5wQorLJyjMc/2n/L0V9+BQZiJQ+BHj+DPr8HaMU2h7BkD7rLGPWbjrTce8sG9f/A2b7PKKgvnvb+xu7XF6w8esHvzJjPxFvCva8xDmIMhcIvZGA4/Z/3WPt9lyhoL6KMxDPbIzQncYjaGzE2QioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqSjMxSFwyGwcwngMB5/AdJWFs78P0ynLKlzSM+CYizkGzoAJf+SY3zELE0acbY85/tmrcLLCwhmPOVlfZ7qywjIKl3AKbAG/52LOgA+Af/MK22wyCzv8icMffMhrv7nP1bMBi2i8vs7BjRsso3AJ58A2lzdikx02mY2/wvURj+7cAdbQ8yVIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKwlIaA58Aq+irDJmXsGwmV+H4n8CrwAr6CpOfsjL9HpysMOXypidTptMpFxGWzcO7sP1D9DV2NnnxhROOfjLkP/8dc1l74z0mBxMuIiybnU3Y2URfb+P7HzN5bxU+5dKOOOKiglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKQtU58ATN35df7nNyMqYtVJ0CW8AVNF97e1PglLZQd4rmbzplLoJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakowGOkjsf/By5o2PSO5dOAAAAAAElFTkSuQmCC">
+</td>
+</tr>
+</tbody>
+</table>
+<div>
+<small>(a vector displayed as a row to save space)</small>
+</div>
+<ol type="1">
+<li>What do the RGB channels look like?</li>
+<li>How quickly do you expect the singular values to decay?</li>
+<li>For which image can we use a lower rank approximation?</li>
+</ol>
+</div>
+<!-- L18 -->
+<div id="bank-exr-l16-lsa" class="exercise-box" name="Latent semantic analysis">
+<p><strong><a href="../lectures/L18.html#exr-l16-lsa" class="quarto-xref">Exercise&nbsp;<span>18.2</span></a></strong></p>
+<p>Given <span class="math inline">\(n\)</span> documents which use <span class="math inline">\(m\)</span> different words, the <em>document–term matrix</em> <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> has entries <span class="math inline">\(A_{ij} :=\)</span> the proportion of the words in document <span class="math inline">\(j\)</span> which are equal to word <span class="math inline">\(i\)</span>. Documents about similar things have similar columns. <em>Latent semantic analysis</em> (LSA) compares documents using the truncated SVD <span class="math inline">\(A_k = U_k\Sigma_kV_k^\top\)</span>: the columns <span class="math inline">\(u_1, \dots, u_k\)</span> of <span class="math inline">\(U_k\)</span> are “topics” (combinations of words) and document <span class="math inline">\(j\)</span> is represented by the <span class="math inline">\(j\)</span>-th column of <span class="math inline">\(\Sigma_k V_k^\top \in \mathbb R^{k\times n}\)</span> (its coordinates with respect to these topics).</p>
+<ol type="1">
+<li>Form the document–term matrix <span class="math inline">\(A \in \mathbb R^{8\times 4}\)</span> for the four documents “the quick brown fox”, “jumped over the”, “lazy dog” and “the quick brown fox jumped over the lazy dog”,</li>
+<li>Show that <span class="math inline">\(\mathrm{rank}\, A = 3\)</span>, so that <span class="math inline">\(\sigma_4 = 0\)</span>. Why?</li>
+<li>Compute the SVD of <span class="math inline">\(A\)</span> with <code>svd</code> and plot the four documents in the plane, using the two rows of <span class="math inline">\(\Sigma_2 V_2^\top\)</span> as coordinates. Which documents are close to each other?</li>
+<li>In last year’s assignment <a href="https://jack.thomaslabs.co.uk/teaching/Math5485-Fall-2025/A9.html">A9: Latent Semantic Analysis</a>, the same is done for classic books from Project Gutenberg (Frankenstein, Dracula, Edgar Allan Poe, Sherlock Holmes, Shakespeare, …). Work through it: can the SVD tell the authors apart?</li>
+</ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>With the words ordered as (the, quick, brown, fox, jumped, over, lazy, dog), <span class="math display">\[
+A = \frac{1}{36}\begin{pmatrix}
+9 &amp; 12 &amp; 0 &amp; 8 \\
+9 &amp; 0 &amp; 0 &amp; 4 \\
+9 &amp; 0 &amp; 0 &amp; 4 \\
+9 &amp; 0 &amp; 0 &amp; 4 \\
+0 &amp; 12 &amp; 0 &amp; 4 \\
+0 &amp; 12 &amp; 0 &amp; 4 \\
+0 &amp; 0 &amp; 18 &amp; 4 \\
+0 &amp; 0 &amp; 18 &amp; 4
+\end{pmatrix}.
+\]</span></p></li>
+<li><p>Document 4 is documents 1–3 put together: <span class="math inline">\(a_4 = \frac{4a_1 + 3a_2 + 2a_3}{9}\)</span>. The first three columns are linearly independent and so <span class="math inline">\(\mathrm{rank}\, A = 3\)</span> and, by <a href="../lectures/L17.html#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>, exactly three singular values are non-zero.</p></li>
+<li><p>Up to signs (which depend on the computation), the columns of <span class="math inline">\(\Sigma_2V_2^\top\)</span> are approximately <span class="math inline">\((0.22, -0.29)\)</span>, <span class="math inline">\((0.29, -0.41)\)</span>, <span class="math inline">\((0.57, 0.41)\)</span> and <span class="math inline">\((0.32, -0.17)\)</span>. Documents 1 and 2 are close (they share “the”), document 3 is far from both, and document 4 lies in between (it is a weighted average of the other three).</p></li>
+</ol>
+</div>
+</div>
+<!-- L18 -->
+<div id="bank-exr-l16-pca-small" class="exercise-box" name="Principal component analysis">
+<p><strong><a href="../lectures/L18.html#exr-l16-pca-small" class="quarto-xref">Exercise&nbsp;<span>18.3</span></a></strong></p>
+<p>Suppose we have <span class="math inline">\(N\)</span> data points <span class="math inline">\(x_1, \dots, x_N \in \mathbb R^d\)</span> with mean <span class="math inline">\(\bar x := \frac1N \sum_i x_i\)</span>, and let <span class="math inline">\(X \in \mathbb R^{N\times d}\)</span> be the <em>centred</em> data matrix, whose <span class="math inline">\(i\)</span>-th row is <span class="math inline">\((x_i - \bar x)^\top\)</span>. For a unit vector <span class="math inline">\(v\)</span>, the spread of the data in the direction <span class="math inline">\(v\)</span> is <span class="math inline">\(\sum_{i} \big((x_i - \bar x)\cdot v\big)^2 = |Xv|^2\)</span> and, by <a href="../lectures/L17.html#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>, this is largest for <span class="math inline">\(v = v_1\)</span>, the first right singular vector of <span class="math inline">\(X\)</span>. The right singular vectors <span class="math inline">\(v_1, v_2, \dots\)</span> of <span class="math inline">\(X\)</span> are the <em>principal components</em> of the data, and the <em>variance</em> of the data in the direction <span class="math inline">\(v_j\)</span> is <span class="math inline">\(\sigma_j^2/(N-1)\)</span>.</p>
+<p>Consider the <span class="math inline">\(N = 4\)</span> points <span class="math inline">\(x_1 = (5, 4)\)</span>, <span class="math inline">\(x_2 = (-1, -2)\)</span>, <span class="math inline">\(x_3 = (3, 0)\)</span> and <span class="math inline">\(x_4 = (1, 2)\)</span> in <span class="math inline">\(\mathbb R^2\)</span>.</p>
+<ol type="1">
+<li>Compute <span class="math inline">\(\bar x\)</span> and the centred data matrix <span class="math inline">\(X \in \mathbb R^{4\times 2}\)</span>,</li>
+<li>Compute <span class="math inline">\(X^\top X\)</span> and its eigenvalues and eigenvectors. Hence find the singular values <span class="math inline">\(\sigma_1 \geq \sigma_2\)</span> of <span class="math inline">\(X\)</span> and the principal components <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span> (<a href="../lectures/L17.html#thm-svd-ATA" class="quarto-xref">Theorem&nbsp;<span>17.3</span></a>),</li>
+<li>Sketch the points, the mean <span class="math inline">\(\bar x\)</span> and the principal components. What are the variances in the directions <span class="math inline">\(v_1\)</span> and <span class="math inline">\(v_2\)</span>?</li>
+<li>Replace each point by its projection <span class="math inline">\(\bar x + \big((x_i - \bar x)\cdot v_1\big) v_1\)</span> onto the line <span class="math inline">\(\bar x + \mathrm{span}\{v_1\}\)</span>. Show that the sum of the squared distances moved is <span class="math inline">\(\sigma_2^2\)</span>,</li>
+<li>Check your answers with <code>svd</code>.</li>
+</ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 2, the columns of <span class="math inline">\(V\)</span> are eigenvectors of <span class="math inline">\(X^\top X\)</span> with eigenvalues <span class="math inline">\(\sigma_j^2\)</span> (<a href="../lectures/L17.html#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>).</p>
+<p>For 5, <code>data = [5 4; -1 -2; 3 0; 1 2]</code>, <code>X = data .- sum(data, dims = 1) / 4</code> and <code>F = svd(X)</code>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p><span class="math inline">\(\bar x = (2, 1)\)</span> and <span class="math display">\[
+X = \begin{pmatrix} 3 &amp; 3 \\ -3 &amp; -3 \\ 1 &amp; -1 \\ -1 &amp; 1 \end{pmatrix}.
+\]</span></p></li>
+<li><p><span class="math inline">\(X^\top X = \begin{pmatrix} 20 &amp; 16 \\ 16 &amp; 20 \end{pmatrix}\)</span>, which has eigenvalues <span class="math inline">\(36\)</span> (eigenvector <span class="math inline">\((1,1)\)</span>) and <span class="math inline">\(4\)</span> (eigenvector <span class="math inline">\((1,-1)\)</span>). So <span class="math inline">\(\sigma_1 = 6\)</span>, <span class="math inline">\(\sigma_2 = 2\)</span>, <span class="math inline">\(v_1 = \frac{1}{\sqrt2}(1, 1)\)</span> and <span class="math inline">\(v_2 = \frac{1}{\sqrt2}(1, -1)\)</span>.</p></li>
+<li><p>The points <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span> lie on the line through <span class="math inline">\(\bar x\)</span> in the direction <span class="math inline">\(v_1\)</span>, at distance <span class="math inline">\(3\sqrt2\)</span> on either side of <span class="math inline">\(\bar x\)</span>, and <span class="math inline">\(x_3\)</span>, <span class="math inline">\(x_4\)</span> lie on the line through <span class="math inline">\(\bar x\)</span> in the direction <span class="math inline">\(v_2\)</span>, at distance <span class="math inline">\(\sqrt2\)</span>. The variances are <span class="math inline">\(\sigma_1^2/3 = 12\)</span> and <span class="math inline">\(\sigma_2^2/3 = \frac43\)</span>.</p></li>
+<li><p><span class="math inline">\((x_i - \bar x)\cdot v_1 = 3\sqrt2, -3\sqrt2, 0, 0\)</span>, so <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> do not move and <span class="math inline">\(x_3\)</span>, <span class="math inline">\(x_4\)</span> both move to <span class="math inline">\(\bar x = (2,1)\)</span>, a distance <span class="math inline">\(\sqrt 2\)</span> each. The sum of the squared distances is <span class="math inline">\(2 + 2 = 4 = \sigma_2^2\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<!-- L18 -->
+<div id="bank-exr-l16-pca" class="exercise-box">
+<p><strong><a href="../lectures/L18.html#exr-l16-pca" class="quarto-xref">Exercise&nbsp;<span>18.4</span></a></strong></p>
+<p>Let <span class="math inline">\(X \in \mathbb R^{N\times d}\)</span> be a centred data matrix with SVD <span class="math inline">\(X = U\Sigma V^\top\)</span>, and let <span class="math inline">\(V_k \in \mathbb R^{d\times k}\)</span> hold the first <span class="math inline">\(k\)</span> columns of <span class="math inline">\(V\)</span>.</p>
+<ol type="1">
+<li>Show that the sum of the squared distances from the (centred) data points to <span class="math inline">\(\mathrm{span}\{v_1, \dots, v_k\}\)</span> is <span class="math inline">\(\|X - XV_kV_k^\top\|_{\rm F}^2 = \sum_{j &gt; k}\sigma_j^2\)</span>,</li>
+<li>Show that <span class="math inline">\(\frac{1}{N-1}X^\top X\)</span> (the <em>covariance matrix</em> of the data) has eigenvectors <span class="math inline">\(v_j\)</span> and eigenvalues <span class="math inline">\(\sigma_j^2/(N-1)\)</span>,</li>
+<li>Why do we centre the data first? What is <span class="math inline">\(v_1\)</span> if we use the uncentred data in <a href="../lectures/L18.html#exr-l16-pca-small" class="quarto-xref">Exercise&nbsp;<span>18.3</span></a>?</li>
+</ol>
+<div class="exercise-hint" style="display: none;">
+<p>For 1, the distance from a point <span class="math inline">\(y\)</span> to the subspace is <span class="math inline">\(|y - V_kV_k^\top y|\)</span>, and <span class="math inline">\(XV_kV_k^\top = \sum_{j\leq k}\sigma_j u_j v_j^\top\)</span>.</p>
+<p>For 2, use <a href="../lectures/L17.html#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>The <span class="math inline">\(i\)</span>-th row of <span class="math inline">\(XV_kV_k^\top\)</span> is <span class="math inline">\((V_kV_k^\top y_i)^\top\)</span> where <span class="math inline">\(y_i := x_i - \bar x\)</span>, which is the orthogonal projection of <span class="math inline">\(y_i\)</span> onto <span class="math inline">\(\mathrm{span}\{v_1, \dots, v_k\}\)</span>. So the sum of the squared distances is <span class="math display">\[
+\begin{align}
+\sum_i |y_i - V_kV_k^\top y_i|^2 = \|X - XV_kV_k^\top\|_{\rm F}^2.
+\end{align}
+\]</span> Since <span class="math inline">\(Xv_j = \sigma_j u_j\)</span>, we have <span class="math inline">\(XV_kV_k^\top = \sum_{j \leq k} \sigma_j u_j v_j^\top\)</span> and so <span class="math inline">\(X - XV_kV_k^\top = \sum_{j &gt; k}\sigma_j u_jv_j^\top\)</span>. The squared Frobenius norm is the sum of the squared entries, and <span class="math inline">\(\|M\|_{\rm F}^2 = \mathrm{Tr}(M^\top M)\)</span>; here <span class="math inline">\(M^\top M = \sum_{j&gt;k}\sigma_j^2 v_jv_j^\top\)</span> (as <span class="math inline">\(u_i\cdot u_j = \delta_{ij}\)</span>), whose trace is <span class="math inline">\(\sum_{j&gt;k}\sigma_j^2\)</span> (as <span class="math inline">\(|v_j| = 1\)</span>).</p></li>
+<li><p>By <a href="../lectures/L17.html#exr-l16-svd-properties" class="quarto-xref">Exercise&nbsp;<span>17.3</span></a>, <span class="math inline">\(X^\top X = V(\Sigma^\top\Sigma)V^\top\)</span>, so <span class="math inline">\(X^\top X v_j = \sigma_j^2 v_j\)</span>.</p></li>
+<li><p>Without centring, the direction of largest <span class="math inline">\(\sum_i (x_i\cdot v)^2\)</span> is dominated by the mean: if the mean is far from the origin, <span class="math inline">\(v_1 \approx \bar x/|\bar x|\)</span>, which says where the data is rather than how it varies.</p></li>
+</ol>
+</div>
+</div>
+<!-- L18 -->
+<div id="bank-exr-l16-own-images" class="exercise-box">
+<p><strong><a href="../lectures/L18.html#exr-l16-own-images" class="quarto-xref">Exercise&nbsp;<span>18.5</span></a></strong></p>
+<p>Download this notebook and play around with your own images!</p>
+</div>
+<!-- L18 -->
+<div id="bank-exr-l18-bayes" class="exercise-box">
+<p><strong><a href="../lectures/L18.html#exr-l18-bayes" class="quarto-xref">Exercise&nbsp;<span>18.6</span></a></strong></p>
+<p>Suppose that a drawing <span class="math inline">\(x\)</span> of the digit <span class="math inline">\(d\)</span> is a point of the subspace <span class="math inline">\(\mathrm{span}\{u_1, \dots, u_k\}\)</span> of <span class="math inline">\(d\)</span> plus noise, so that its probability density is <span class="math display">\[
+\begin{align}\nonumber
+    p(x \mid d) = c\, e^{-r_d^2/2\tau^2},
+\end{align}
+\]</span> where <span class="math inline">\(r_d\)</span> is the distance from <span class="math inline">\(x\)</span> to the subspace of <span class="math inline">\(d\)</span> and the constant <span class="math inline">\(c\)</span> is the same for every <span class="math inline">\(d\)</span>.</p>
+<ol type="1">
+<li>Recall <em>Bayes’ rule</em>: <span class="math inline">\(P(d \mid x) = \frac{p(x\mid d)\, P(d)}{\sum_{e} p(x \mid e)\, P(e)}\)</span>. Show that, if every digit is equally likely (<span class="math inline">\(P(d) = \frac1{10}\)</span>), then <span class="math display">\[
+\begin{align}\nonumber
+P(d \mid x) = \frac{e^{-r_d^2/2\tau^2}}{\sum_{e=0}^9 e^{-r_e^2/2\tau^2}},
+\end{align}
+\]</span></li>
+<li>Show that <span class="math inline">\(P(d\mid x) / P(e \mid x) = e^{-(r_d^2 - r_e^2)/2\tau^2}\)</span>. What happens to <span class="math inline">\(P(d\mid x)\)</span> as <span class="math inline">\(\tau \to 0\)</span> and as <span class="math inline">\(\tau \to \infty\)</span>?</li>
+<li>For the residuals <span class="math inline">\(3.03, 5.04, 5.98, 6.11, 6.14, 6.22, 6.24, 6.26, 6.82, 6.92\)</span> and <span class="math inline">\(\tau = 1.15\)</span>, compute <span class="math inline">\(P(d \mid x)\)</span> for the two digits with the smallest residuals. Compare with <span class="math inline">\(\frac{1/r_d}{\sum_e 1/r_e}\)</span>,</li>
+<li>How does the formula change if some digits are more common than others?</li>
+</ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li>The constant <span class="math inline">\(c\)</span> and <span class="math inline">\(P(d) = \frac{1}{10}\)</span> appear in every term of the numerator and the denominator, so they cancel.</li>
+<li>As <span class="math inline">\(\tau \to 0\)</span>, every <span class="math inline">\(P(e\mid x)/P(d \mid x) \to 0\)</span> for <span class="math inline">\(e \neq d\)</span>, where <span class="math inline">\(d\)</span> has the smallest residual (assuming it is unique), so <span class="math inline">\(P(d \mid x) \to 1\)</span>: the classifier is always certain. As <span class="math inline">\(\tau \to \infty\)</span>, every ratio <span class="math inline">\(\to 1\)</span>, so <span class="math inline">\(P(d \mid x) \to \frac{1}{10}\)</span> for every <span class="math inline">\(d\)</span>: it is never sure.</li>
+</ol>
+</div>
 </div>
 </section>
 </div>
@@ -7091,6 +8155,67 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
 
 </script>
 
+<style>
+  .visitor-digits canvas { height: 1.6em; vertical-align: middle; }
+</style>
+<script>
+// Visitor counter in the sidebar, under "Edit this page": the number of browsers that have opened
+// this website, written with handwritten digits drawn by the class at https://thomaslabs.co.uk/digits
+// (the server side is visit.php in the input-digits project). Each browser is counted once: it
+// remembers this in localStorage. The server stores only the number.
+(function () {
+  const URL = 'https://thomaslabs.co.uk/digits/visit.php';
+  const KEY = 'math5485-visitor-counted';
+  const lists = document.querySelectorAll('.toc-actions ul');
+  if (!lists.length) return;
+
+  let isNew = false;
+  try { isNew = !localStorage.getItem(KEY); } catch (e) { /* no localStorage: only read */ }
+
+  // a 28x28 handwritten digit (0 = background, 255 = ink), in the colour of the text, side margins trimmed
+  function glyph(px, color) {
+    let j0 = 28, j1 = -1;
+    for (let i = 0; i < 28; i++) for (let j = 0; j < 28; j++)
+      if (px[28 * i + j] > 0) { if (j < j0) j0 = j; if (j > j1) j1 = j; }
+    if (j1 < 0) { j0 = 0; j1 = 27; }
+    j0 = Math.max(0, j0 - 2); j1 = Math.min(27, j1 + 2);
+    const w = j1 - j0 + 1, c = document.createElement('canvas');
+    c.width = w; c.height = 28;
+    const g = c.getContext('2d'), im = g.createImageData(w, 28);
+    const rgb = (color.match(/\d+/g) || [0, 0, 0]).map(Number);
+    for (let i = 0; i < 28; i++) for (let j = 0; j < w; j++) {
+      const k = 4 * (w * i + j);
+      im.data[k] = rgb[0]; im.data[k + 1] = rgb[1]; im.data[k + 2] = rgb[2];
+      im.data[k + 3] = px[28 * i + j0 + j];
+    }
+    g.putImageData(im, 0, 0);
+    return c;
+  }
+
+  fetch(URL, { method: isNew ? 'POST' : 'GET', cache: 'no-store' })
+    .then(r => r.json())
+    .then(res => {
+      if (typeof res.count !== 'number') return;
+      if (isNew) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+      lists.forEach(ul => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'toc-action'; a.href = 'https://thomaslabs.co.uk/digits/';
+        a.title = 'Visitors to this website, written with digits drawn by the class. Draw some more!';
+        a.innerHTML = '<i class="bi bi-people"></i>Visitors: ';
+        li.appendChild(a); ul.appendChild(li);
+        const span = document.createElement('span'); span.className = 'visitor-digits';
+        const color = getComputedStyle(a).color;
+        String(res.count).split('').forEach((ch, i) => {
+          const px = res.glyphs && res.glyphs[i];
+          span.appendChild(px ? glyph(px, color) : document.createTextNode(ch));
+        });
+        a.appendChild(span);
+      });
+    })
+    .catch(() => { /* offline or server down: no counter */ });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -7620,8 +8745,8 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
   </script>
 <nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../lectures/L16.html" class="pagination-link" aria-label="QR factorisations">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span>
+      <a href="../lectures/L18.html" class="pagination-link" aria-label="SVD examples">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">SVD examples</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

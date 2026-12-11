@@ -470,11 +470,31 @@ div.cell-output-stdout pre {
 #quarto-sidebar a[href$="L11.html"],
 #quarto-sidebar a[href$="L12.html"] { --ch: #7c3aed; }
 
+/* Chapter buttons on the home page (index.qmd): outlined in the chapter colour, filled on hover
+   (the same colours as the sidebar circles; keep them in step) */
+.btn.btn-chapter {
+  --bs-btn-color: var(--ch);
+  --bs-btn-border-color: var(--ch);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--ch);
+  --bs-btn-hover-border-color: var(--ch);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--ch);
+  --bs-btn-active-border-color: var(--ch);
+  --bs-btn-bg: transparent;
+}
+.btn-ch1 { --ch: #2563eb; }
+.btn-ch2 { --ch: #b45309; }
+.btn-ch3 { --ch: #047857; }
+.btn-ch4 { --ch: #7c3aed; }
+.btn-ch5 { --ch: #dc2626; }
+
 /* Chapter 5: linear systems of equations (including the private L16–L19) */
 #quarto-sidebar a[href$="L13.html"],
 #quarto-sidebar a[href$="L14.html"],
 #quarto-sidebar a[href$="L15.html"],
 #quarto-sidebar a[href$="L16.html"],
 #quarto-sidebar a[href$="L17.html"],
+#quarto-sidebar a[href$="L18.html"],
 #quarto-sidebar a[href$="L18-nn.html"],
 #quarto-sidebar a[href$="L19-nn.html"] { --ch: #dc2626; }

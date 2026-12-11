@@ -5074,6 +5074,33 @@ $$
 $$
 
 Moreover, show that, if $p$ is the polynomial interpolation of $f$ on $X \subset [a,b]$, then $\tilde{p}$ is the polynomial interpolation of $\tilde{f}$ on $\tilde{X} \subset [-1,1]$ where $\tilde{X} = \{ \frac{2}{b-a} \left( x - \frac{a + b}{2} \right) : x \in X \}$. As a result, we may without loss of generality consider the interval $[-1,1]$.
+
+::: {.exercise-solution style="display: none;"}
+
+Define $\phi(y) := \frac{b-a}{2} y + \frac{a+b}{2}$, a linear function with $\phi(-1) = a$ and $\phi(1) = b$. 
+
+For $x = \phi(y)$, we have $\mathrm{d}x = \phi'(y) \mathrm{d}y = \frac{b-a}{2} \mathrm{d}y$ and so
+$$
+\begin{align}
+    \int_a^b f(x) \mathrm{d}x 
+    %
+    &= \int_{-1}^{1} f(\phi(y)) \, \frac{b-a}{2} \mathrm{d}y 
+    %
+    \nonumber\\&
+    %
+    = \int_{-1}^1 \tilde{f}(y) \mathrm{d}y.
+\end{align}
+$$
+
+Let $X = \{x_0, \dots, x_n\} \subset [a,b]$ (distinct points) and $p \in \mathcal P_n$ with $p(x_j) = f(x_j)$ for all $j$. Define $\tilde{p}(y) := \frac{b-a}{2} p(\phi(y))$ in the same way as $\tilde{f}$, and let $y_j := \phi^{-1}(x_j) = \frac{2}{b-a} \left( x_j - \frac{a + b}{2} \right)$, so that $\tilde{X} = \{y_0, \dots, y_n\}$. Then:
+
+- $\tilde{X} \subset [-1,1]$ and the $y_j$ are distinct, because $\phi^{-1} \colon [a,b] \to [-1,1]$ is a bijection;
+- $\tilde{p} \in \mathcal P_n$: if $p(x) = \sum_{k=0}^n c_k x^k$ then $p(\phi(y)) = \sum_{k=0}^n c_k \big( \frac{b-a}{2} y + \frac{a+b}{2} \big)^k$ and each term is a polynomial in $y$ of degree at most $k \leq n$;
+- $\tilde{p}$ interpolates $\tilde{f}$ on $\tilde{X}$: $\tilde{p}(y_j) = \frac{b-a}{2} p(x_j) = \frac{b-a}{2} f(x_j) = \tilde{f}(y_j)$.
+
+Since the polynomial interpolation of degree at most $n$ on $n+1$ distinct points is unique, $\tilde{p}$ is the polynomial interpolation of $\tilde{f}$ on $\tilde{X}$.
+
+:::
 :::
 
 <!-- L12 -->
@@ -5305,9 +5332,27 @@ Suppose that $p_k \in \mathcal P_k$ are monic polynomials of degree exactly $k$.
 
 ::: {.exercise-solution .draft style="display: none;"}
 
-Let's use the hint: if $p_k$ are monic of degree exactly $k$ and $q = \sum_{k=0}^n \alpha_k p_k = 0$, then the coefficient of $x^n$ is $\alpha_n$ and must be zero and $q = \sum_{k=0}^{n-1} \alpha_k p_k = 0$. Continuing in this way, gives $\alpha_n = \alpha_{n-1} = ... = \alpha_0 = 0$.
+In both definitions, $P_n$ is monic of degree exactly $n$. We first use the hint: if $p_k$ are monic of degree exactly $k$ and $q = \sum_{k=0}^n \alpha_k p_k = 0$, then the coefficient of $x^n$ in $q$ is $\alpha_n$ (only $p_n$ contains $x^n$), so $\alpha_n = 0$ and $q = \sum_{k=0}^{n-1} \alpha_k p_k = 0$. Continuing in this way gives $\alpha_n = \alpha_{n-1} = \dots = \alpha_0 = 0$. Therefore $p_0, \dots, p_n$ are $n+1$ linearly independent elements of $\mathcal P_n$, which has dimension $n+1$, so they form a basis of $\mathcal P_n$.
 
-....
+*First definition $\Rightarrow$ second.* If $(P_n, q)_{L^2} = 0$ for all $q \in \mathcal P_{n-1}$, then, in particular we have $(P_n, P_m)_{L^2} = 0$ for $m < n$. Since $(f, g)_{L^2} = (g, f)_{L^2}$ we have $$(P_n, P_m)_{L^2} = 0$ for all $m\not=n$.
+
+*Second definition $\Rightarrow$ first.* Suppose $(P_n, P_m)_{L^2} = 0$ for all $n \not= m$, and let $q \in \mathcal P_{n-1}$. Since $P_0, \dots, P_{n-1}$ is a basis of $\mathcal P_{n-1}$, we have $q = \sum_{k=0}^{n-1} \alpha_k P_k$ for some $\alpha_k$. Hence
+$$
+\begin{align}
+    (P_n, q)_{L^2} = \sum_{k=0}^{n-1} \alpha_k (P_n, P_k)_{L^2} = 0,
+\end{align}
+$$
+as required.
+
+*Remark (uniqueness).* The first definition determines $P_n$ uniquely, so it makes sense to speak of *the* Legendre polynomial. Indeed, if $P$ and $Q$ are both monic of degree $n$ and orthogonal to $\mathcal P_{n-1}$, then $P - Q \in \mathcal P_{n-1}$ (the $x^n$ terms cancel), and
+$$
+\begin{align}
+    \int_{-1}^1 (P - Q)^2 \mathrm{d}x 
+    %
+    &= (P, P - Q)_{L^2} - (Q, P-Q)_{L^2} = 0 - 0 = 0.
+\end{align}
+$$
+The integral of a polynomial positive on the domain of integration is $\geq 0$. It is zero exactly when the polynomial is zero. That is, $P = Q$ and we have uniqueness.
 
 :::
 :::
@@ -5316,7 +5361,7 @@ Let's use the hint: if $p_k$ are monic of degree exactly $k$ and $q = \sum_{k=0}
 ::: {.exercise-box #bank-exr-l11-max-degree}
 **@exr-l11-max-degree**
 
-Show that Gauss quadrature with nodes $X = \{x_0, \dots, x_n\}$ is **never** exact for all polynomials of degree $N > 2n+1$.
+Show that Gauss quadrature with nodes $X = \{x_0, \dots, x_n\}$ is *never* exact for all polynomials of degree $N > 2n+1$.
 
 ::: {.exercise-hint style="display: none;"}
 
@@ -5324,11 +5369,11 @@ Apply the quadrature rule to $\ell_X(x)^2$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-Let $\ell_X(x) := \prod_{j=0}^n (x - x_j)$. Then $\ell_X^2$ has degree exactly $2n+2$, and so $\ell_X^2 \in \mathcal P_N$ whenever $N > 2n+1$. Applying the quadrature rule gives $\sum_{j=0}^n w_j \ell_X(x_j)^2 = 0$ since $\ell_X(x_j) = 0$ for every node. However, $\ell_X^2 \geq 0$ vanishes only at the $n+1$ nodes, so $\int_{-1}^1 \ell_X(x)^2 \mathrm{d}x > 0$. Therefore the rule is not exact for $\ell_X^2 \in \mathcal P_N$.
+Let $\ell_X(x) := \prod_{j=0}^n (x - x_j)$. Then $\ell_X^2 \in \mathcal P_{2n+2}$. Since $\ell_X(x_j) = 0$ for every node, applying the quadrature rule gives $\sum_{j=0}^n w_j \ell_X(x_j)^2 = 0$. On the other hand, $\ell_X^2 \geq 0$ and only vanishes at the $n+1$ nodes and so $\int_{-1}^1 \ell_X(x)^2 \mathrm{d}x > 0$. Therefore the rule is not exact for polynomials of degree $2n+2$.
 
-This argument never uses the particular nodes or weights: **no** quadrature rule with $n+1$ nodes is exact on $\mathcal P_{2n+2}$, and so Gaussian quadrature has the maximal possible degree of exactness.
+*Remark.* This argument never uses the particular nodes or weights: *no* quadrature rule with $n+1$ distinct nodes can be exact on $\mathcal P_{2n+2}$.
 
 :::
 :::
@@ -5341,35 +5386,79 @@ This argument never uses the particular nodes or weights: **no** quadrature rule
 2. What is the absolute error in approximating $\log 2$ using the $n=2$ scheme and following the same arguments as in class (see @exr-gauss-log2)? 
 3. How would you prove an error bound for the $n=2$ rule in general?
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
-For 1, find the monic $P_3(x) = x^3 + a x^2 + bx + c$ orthogonal to $1, x, x^2$ and compute $w_j = \int_{-1}^1 \ell_j$. For 3, copy the argument for $n=1$ with the Hermite interpolant on $\{\{x_0,x_0,x_1,x_1,x_2,x_2\}\}$.
+For 1, find the monic $P_3(x) = x^3 + a x^2 + bx + c$ which is orthogonal to $1, x$, and $x^2$ and compute the weights $w_j = \int_{-1}^1 \ell_j$. 
+
+For 3, copy the argument for $n=1$ with the Hermite interpolant on $\{\{x_0,x_0,x_1,x_1,x_2,x_2\}\}$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-1. Orthogonality of $P_3(x) = x^3 + ax^2 + bx + c$ to $1, x, x^2$ gives $\frac{2a}{3} + 2c = 0$, $\frac25 + \frac{2b}{3} = 0$ and $\frac{2a}{5} + \frac{2c}{3} = 0$, so $a = c = 0$, $b = -\frac35$ and $P_3(x) = x\big( x^2 - \frac35 \big)$. The nodes are $\{-\sqrt{3/5}, 0, \sqrt{3/5}\}$. With $c := \sqrt{3/5}$,
+1. Since $P_3(x) = x^3 + ax^2 + bx + c$ is orthogonal to $1, x$, and $x^2$, we have 
 $$
-    w_1 = \int_{-1}^1 \frac{x^2 - c^2}{-c^2} \mathrm{d}x = \int_{-1}^1 \Big( 1 - \tfrac53 x^2 \Big) \mathrm{d}x = \frac89, \qquad w_0 = \int_{-1}^1 \frac{x(x-c)}{2c^2} \mathrm{d}x = \frac56 \cdot \frac23 = \frac59,
+\begin{align}
+    \frac{2a}{3} + 2c &= 0
+    %
+    \nonumber\\
+    %
+    \frac25 + \frac{2b}{3} &= 0 
+    %
+    \nonumber\\
+    %
+    \frac{2a}{5} + \frac{2c}{3} &= 0.
+\end{align}
 $$
-and $w_2 = \frac59$ by symmetry (check: $\sum_j w_j = 2$, see @lem-gauss-weights). So
+This gives $a = c = 0$, $b = -\frac35$ and thus $P_3(x) = x\big( x^2 - \frac35 \big)$. The nodes are the roots of this polynomial; $X = \{-\sqrt{3/5}, 0, \sqrt{3/5}\}$. The weights are given by the following: for $c := \sqrt{3/5}$,
 $$
-    \int_{-1}^1 f \approx \frac59 f\Big( -\sqrt{\tfrac35} \Big) + \frac89 f(0) + \frac59 f\Big( \sqrt{\tfrac35} \Big),
+\begin{align}
+    w_1 &= \int_{-1}^1 \frac{x^2 - c^2}{-c^2} \mathrm{d}x 
+    %
+    \nonumber\\
+    %
+    &= \int_{-1}^1 \Big( 1 - \tfrac53 x^2 \Big) \mathrm{d}x 
+    %
+    = \frac89, 
+    %
+    \nonumber\\
+    %
+    w_0 &= \int_{-1}^1 \frac{x(x-c)}{2c^2} \mathrm{d}x 
+    %
+    \nonumber\\
+    %
+    &= \frac56 \cdot \frac23 = \frac59,
+\end{align}
 $$
-which is exact on $\mathcal P_5$ by @thm-gauss-exactness.
+and $w_2 = \frac59$ by symmetry (check: $\sum_j w_j = 2$, see @lem-gauss-weights). 
 
 2. With $f(t) = \frac{1}{3+t}$ (as in @exr-gauss-log2), and using $\frac{1}{3-c} + \frac{1}{3+c} = \frac{6}{9 - c^2} = \frac57$,
 $$
-    \log 2 \approx \frac89 \cdot \frac13 + \frac59 \cdot \frac57 = \frac{131}{189} \approx 0.6931217,
+\begin{align}
+    \log 2 
+    %
+    &= \int_{-1}^1 \frac1{3+t} \mathrm{d}t 
+    %
+    \nonumber\\&
+    %
+    \approx \frac89 \cdot \frac13 + \frac59 \cdot \frac57 = \frac{131}{189} \approx 0.6931217.
+\end{align}
 $$
-with absolute error $\log 2 - \frac{131}{189} \approx 2.55 \times 10^{-5}$ (about $33$ times smaller than for $n=1$). Using part 3 with $f^{(6)}(t) = \frac{720}{(3+t)^7}$, the error is $\frac{8}{175} (3 + \xi)^{-7} \in \big[ \frac{8}{175 \cdot 4^7}, \frac{8}{175 \cdot 2^7} \big] \approx [2.79 \times 10^{-6}, 3.57 \times 10^{-4}]$, and the actual error lies in this interval.
+This approximation has absolute error $\log 2 - \frac{131}{189} \approx 2.55 \times 10^{-5}$ (about $33$ times smaller than for $n=1$). Using part 3 with $f^{(6)}(t) = \frac{720}{(3+t)^7}$, the error is $\frac{8}{175} (3 + \xi)^{-7} \in \big[ \frac{8}{175 \cdot 4^7}, \frac{8}{175 \cdot 2^7} \big] \approx [2.79 \times 10^{-6}, 3.57 \times 10^{-4}]$ (which contains the actual error).
 
 3. Let $p \in \mathcal P_5$ be the Hermite interpolant of $f$ with $p(x_j) = f(x_j)$ and $p'(x_j) = f'(x_j)$ for $j = 0,1,2$. Since the rule is exact on $\mathcal P_5$ and $f(x_j) = p(x_j)$, the error is $\int_{-1}^1 (f - p)$, and $f(x) - p(x) = \frac{f^{(6)}(\xi_x)}{6!} P_3(x)^2$ (@exr-l09-hermite-error). Since $P_3^2 \geq 0$, the mean value theorem gives
 $$
-    \int_{-1}^1 f - \sum_{j=0}^2 w_j f(x_j) = \frac{f^{(6)}(\xi)}{720} \int_{-1}^1 P_3(x)^2 \mathrm{d}x = \frac{8}{175} \cdot \frac{f^{(6)}(\xi)}{720},
+\begin{align}
+    \int_{-1}^1 f - \sum_{j=0}^2 w_j f(x_j) 
+    %
+    &= \frac{f^{(6)}(\xi)}{720} \int_{-1}^1 P_3(x)^2 \mathrm{d}x 
+    %
+    \nonumber\\&
+    %
+    = \frac{8}{175} \cdot \frac{f^{(6)}(\xi)}{720}
+\end{align}
 $$
-using $\int_{-1}^1 \big( x^6 - \frac65 x^4 + \frac{9}{25} x^2 \big) \mathrm{d}x = \frac27 - \frac{12}{25} + \frac{6}{25} = \frac{8}{175}$. Therefore the error is at most $\frac{1}{15750} \|f^{(6)}\|_{L^\infty([-1,1])}$.
+for some $\xi \in [-1,1]$. Here, we used $\int_{-1}^1 \big( x^6 - \frac65 x^4 + \frac{9}{25} x^2 \big) \mathrm{d}x = \frac27 - \frac{12}{25} + \frac{6}{25} = \frac{8}{175}$. Therefore the error is at most $\frac{1}{15750} \|f^{(6)}\|_{L^\infty([-1,1])}$.
 
 :::
 :::
@@ -5380,19 +5469,19 @@ using $\int_{-1}^1 \big( x^6 - \frac65 x^4 + \frac{9}{25} x^2 \big) \mathrm{d}x 
 
 Show that the roots of $P_{n+1}$ are real, distinct, and lie in the open interval $(-1,1)$ (compare with the proof of @lem-legendre-roots).
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 Let $y_1 < \dots < y_m$ be the points in $(-1,1)$ where $P_{n+1}$ changes sign. If $m \leq n$, consider $q(x) := \prod_{i=1}^m (x - y_i)$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-Let $y_1 < \dots < y_m$ be the roots of $P_{n+1}$ in $(-1,1)$ of odd multiplicity (i.e. the points where $P_{n+1}$ changes sign). Suppose, for contradiction, that $m \leq n$ and let $q(x) := \prod_{i=1}^m (x - y_i)$ ($q = 1$ if $m = 0$). Then $q \in \mathcal P_n$ and so $\int_{-1}^1 P_{n+1} q = 0$. On the other hand, $P_{n+1} = q g$ where every root of $g$ in $(-1,1)$ has even multiplicity, so $g$ does not change sign on $(-1,1)$. Therefore, $P_{n+1} q = q^2 g$ has one sign on $[-1,1]$ and vanishes only at finitely many points, so its integral is non-zero, a contradiction.
+Let $y_1 < \dots < y_m$ be the roots of $P_{n+1}$ in $(-1,1)$ of odd multiplicity (that is, the points where $P_{n+1}$ changes sign). Suppose that $m \leq n$ and let $q(x) := \prod_{i=1}^m (x - y_i)$. 
 
-Therefore $m = n+1$: $P_{n+1}$ has $n+1$ distinct roots in $(-1,1)$. Since $P_{n+1}$ has degree $n+1$, these are all of its roots, and they are real and simple.
+Since $q \in \mathcal P_m \subseteq \mathcal P_n$, we have $\int_{-1}^1 P_{n+1} q = 0$. On the other hand, $P_{n+1} = q g$ where every root of $g$ in $(-1,1)$ has even multiplicity, so $g$ does not change sign on $(-1,1)$. Therefore, $P_{n+1} q = q^2 g$ does not change sign on $[-1,1]$ and vanishes only at finitely many points. Therefore, $\int_{-1}^{+1} P_{n+1} q \not=0$, a contradiction.
 
-(The proof of @lem-legendre-roots assumes the roots are real. Without this argument, one can rule out non-real roots directly: they come in conjugate pairs $x_k, \overline{x_k}$, and $q := P_{n+1} / \big( (x - x_k)(x - \overline{x_k}) \big)$ is a real polynomial of degree $n-1$ with $0 = \int_{-1}^1 P_{n+1} q = \int_{-1}^1 \frac{P_{n+1}(x)^2}{|x - x_k|^2} \mathrm{d}x > 0$.)
+We have therefore shown that $m = n+1$ and thus $P_{n+1}$ has $n+1$ distinct roots in $(-1,1)$. Since $P_{n+1}$ has degree $n+1$, these are all of its roots, and they are real and simple.
 
 :::
 :::
@@ -5437,22 +5526,18 @@ $$
 \end{align*}
 $$
 
-2. The determinant of $A$ is non-zero.
-
-:::
-
-::: {.exercise-solution .draft style="display: none;"}
-
-2. Expanding along the first row, $\det A = 3\big((-1)(1) - (-1)(1)\big) + \big(1 - 0\big) + \big(1 - 0\big) = 2 \not= 0$, so $A$ is invertible and $A\mathbf x = \mathbf b$ has exactly one solution $\mathbf x = A^{-1} \mathbf b$ (for every $\mathbf b$).
+2. The determinant of $A$ is non-zero: Expanding along the first row, 
+$$
+\begin{align}
+    \det A = 3\big((-1)(1) - (-1)(1)\big) + \big(1 - 0\big) + \big(1 - 0\big) = 2 \not= 0.
+\end{align}
+$$
+Therefore $A$ is invertible and $A x = b$ has exactly one solution $x = A^{-1} b$.
 
 3. The cofactors $C_{ij} = (-1)^{i+j} M_{ij}$ (where $M_{ij}$ is the determinant after deleting row $i$ and column $j$) are
 $$
 \begin{align*}
-    \begin{pmatrix}
-        C_{11} & C_{12} & C_{13} \\
-        C_{21} & C_{22} & C_{23} \\
-        C_{31} & C_{32} & C_{33}
-    \end{pmatrix}
+    C
     = 
     \begin{pmatrix}
         0 & -1 & 1 \\
@@ -5469,7 +5554,7 @@ $$
 \end{align*}
 $$
 
-4. $\mathbf x = A^{-1} \mathbf b = \big( 0 + 3 + 0, -\tfrac12 + \tfrac92 + 0, \tfrac12 - \tfrac92 + 0 \big)^\intercal = (3, 4, -4)^\intercal$. Check: $9 - 4 - 4 = 1$, $3 - 4 + 4 = 3$, $4 - 4 = 0$.
+4. $x = A^{-1} b = (3, 4, -4)^\top$. Check: $9 - 4 - 4 = 1$, $3 - 4 + 4 = 3$, $4 - 4 = 0$.
 
 :::
 :::
@@ -5500,33 +5585,47 @@ $$
 \end{align*}
 $$
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 *(i)* 
 $$
 \begin{align*}
-\begin{pmatrix} 1 & -1 & 2 &|& -8\\ 2 & -2 & 3 &|& -20\\ 0 & 0 & 1 &|& 0\end{pmatrix}
-\stackrel{\mathbf r_2 \to \mathbf r_2 - 2\mathbf r_1}{\longrightarrow}
-\begin{pmatrix} 1 & -1 & 2 &|& -8\\ 0 & 0 & -1 &|& -4\\ 0 & 0 & 1 &|& 0\end{pmatrix}
-\stackrel{\mathbf r_3 \to \mathbf r_3 + \mathbf r_2}{\longrightarrow}
-\begin{pmatrix} 1 & -1 & 2 &|& -8\\ 0 & 0 & -1 &|& -4\\ 0 & 0 & 0 &|& -4\end{pmatrix}.
+    \begin{pmatrix} 1 & -1 & 2 &|& -8\\ 2 & -2 & 3 &|& -20\\ 0 & 0 & 1 &|& 0\end{pmatrix}
+    %
+    &\stackrel{\mathbf r_2 \to \mathbf r_2 - 2\mathbf r_1}{\longrightarrow}
+    \begin{pmatrix} 1 & -1 & 2 &|& -8\\ 0 & 0 & -1 &|& -4\\ 0 & 0 & 1 &|& 0\end{pmatrix}
+    %
+    \nonumber\\&
+    %
+    \stackrel{\mathbf r_3 \to \mathbf r_3 + \mathbf r_2}{\longrightarrow}
+    \begin{pmatrix} 1 & -1 & 2 &|& -8\\ 0 & 0 & -1 &|& -4\\ 0 & 0 & 0 &|& -4\end{pmatrix}.
 \end{align*}
 $$
-After the first step the $(2,2)$ pivot is $0$ (and no row swap helps since the rest of the second column is zero), and the last row reads $0 = -4$. The system is *inconsistent*: there is no solution (row 2 says $z = 4$ but equation 3 says $z = 0$). The matrix is singular: its first two columns are negatives of each other.
+The last row reads $0 = -4$ and the system is inconsistent: there is no solution. The matrix is singular.
 
 *(ii)*
 $$
 \begin{align*}
-\begin{pmatrix} 1 & -1 & 1 &|& 4\\ 0 & 2 & -1 &|& -2\\ 3 & 3 & 0 &|& 6\end{pmatrix}
-\stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_1}{\longrightarrow}
-\begin{pmatrix} 1 & -1 & 1 &|& 4\\ 0 & 2 & -1 &|& -2\\ 0 & 6 & -3 &|& -6\end{pmatrix}
-\stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_2}{\longrightarrow}
-\begin{pmatrix} 1 & -1 & 1 &|& 4\\ 0 & 2 & -1 &|& -2\\ 0 & 0 & 0 &|& 0\end{pmatrix}.
+    \begin{pmatrix} 1 & -1 & 1 &|& 4\\ 0 & 2 & -1 &|& -2\\ 3 & 3 & 0 &|& 6\end{pmatrix}
+    %
+    &\stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_1}{\longrightarrow}
+    %
+    \begin{pmatrix} 1 & -1 & 1 &|& 4\\ 0 & 2 & -1 &|& -2\\ 0 & 6 & -3 &|& -6\end{pmatrix}
+    %
+    \nonumber\\&
+    \stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_2}{\longrightarrow}
+    \begin{pmatrix} 1 & -1 & 1 &|& 4\\ 0 & 2 & -1 &|& -2\\ 0 & 0 & 0 &|& 0\end{pmatrix}.
 \end{align*}
 $$
-Now the third pivot is $0$ but the last row reads $0 = 0$: the system is consistent but underdetermined, and there are infinitely many solutions. Taking $z = t$ as a free parameter, back substitution gives $y = \frac{t-2}{2}$ and $x = 4 + y - z = 3 - \frac{t}{2}$, i.e. $(x,y,z) = (3,-1,0) + t\big(-\tfrac12, \tfrac12, 1\big)$ for $t \in \mathbb R$.
+The last row reads $0 = 0$: the system is consistent but underdetermined and there are infinitely many solutions. The general solution is given by 
+$$
+\begin{align}
+    (x,y,z) = (3,-1,0) + t\big(-\tfrac12, \tfrac12, 1\big)
+\end{align}
+$$
+for any $t \in \mathbb R$.
 
-In both cases elimination produces a zero pivot that cannot be removed by swapping rows: this is how Gaussian elimination detects a singular matrix. Whether there is no solution or infinitely many depends on the right-hand side.
+In both cases elimination produces a zero pivot that cannot be removed by swapping rows. Whether there is no solution or infinitely many depends on the right-hand side.
 
 :::
 :::
@@ -5559,7 +5658,7 @@ $$
 \end{align*}
 $$
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 Forward substitution, $Ly = b$:
 $$
@@ -5579,7 +5678,7 @@ $$
     x_1 &= \tfrac14 (1 - x_2) = \tfrac{19}{8}.
 \end{align*}
 $$
-So $x = \big(\tfrac{19}{8}, -\tfrac{17}{2}, 1, \tfrac{13}{2}\big)^\intercal$, which agrees with the code below.
+So $x = \big(\tfrac{19}{8}, -\tfrac{17}{2}, 1, \tfrac{13}{2}\big)^\top$, which agrees with the code below.
 
 :::
 :::
@@ -5590,15 +5689,15 @@ So $x = \big(\tfrac{19}{8}, -\tfrac{17}{2}, 1, \tfrac{13}{2}\big)^\intercal$, wh
 
 Show that forward substitution for solving $Ly = b$ (where $L \in \mathbb R^{n \times n}$ is lower triangular with non-zero diagonal entries) requires exactly $n^2$ arithmetic operations (additions, subtractions, multiplications, and divisions). How many does backward substitution require?
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 Look at `forwardSub`: count the operations needed to compute `y[i]`.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-Computing $y_i = \big( b_i - \sum_{j=1}^{i-1} L_{ij} y_j \big) / L_{ii}$ requires $i-1$ multiplications, $i-2$ additions (for $i \geq 2$) and $1$ subtraction (i.e. $i-1$ additions/subtractions in total), and $1$ division: that is, $2i - 1$ operations. Therefore, the total is
+Computing $y_i = \big( b_i - \sum_{j=1}^{i-1} L_{ij} y_j \big) / L_{ii}$ requires $i-1$ multiplications, $i-2$ additions (for $i \geq 2$) and $1$ subtraction, and $1$ division: that is, $2i - 1$ operations. Therefore, the total is
 $$
 \begin{align*}
     \sum_{i=1}^n (2i - 1) = n(n+1) - n = n^2.
@@ -5616,21 +5715,43 @@ By symmetry, backward substitution also requires $n^2$ operations. This is much 
 1. Check that $p(x) = \det(xI - C)$ in @exm-l12-companion when $n = 2$.
 2. Use `eigvals` (from `LinearAlgebra`) to compute the roots of $p(x) = x^3 - 6x^2 + 11x - 6$ and compare with `roots` from `Polynomials.jl`.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 1. When $n = 2$, $p(x) = a_0 + a_1 x + x^2$ and 
 $$
 \begin{align*}
-    \det( xI - C ) = \det \begin{pmatrix} x & a_0 \\ -1 & x + a_1 \end{pmatrix} = x(x + a_1) + a_0 = p(x).
+    \det( xI - C ) &= \det \begin{pmatrix} x & a_0 \\ -1 & x + a_1 \end{pmatrix} 
+    %
+    \nonumber\\&
+    %
+    = x(x + a_1) + a_0 = p(x).
 \end{align*}
 $$
 
 2. Here $a_0 = -6$, $a_1 = 11$, $a_2 = -6$:
 
+<details><summary>Code</summary>
+
 ```julia
 C = [0 0 6; 1 0 -11; 0 1 6]
-eigvals(C)                         # 1, 2, 3
-roots(Polynomial([-6, 11, -6, 1])) # 1, 2, 3
+display(eigvals(C))                         # 1, 2, 3
+display(roots(Polynomial([-6, 11, -6, 1]))) # 1, 2, 3
+```
+</details>
+
+
+```
+3-element Vector{Float64}:
+ 0.9999999999999978
+ 2.000000000000007
+ 2.9999999999999925
+```
+
+```
+3-element Vector{Float64}:
+ 1.0000000000000002
+ 1.999999999999998
+ 3.0000000000000018
 ```
 
 Indeed $p(x) = (x-1)(x-2)(x-3)$.
@@ -5662,24 +5783,51 @@ x\\y\\z
 \end{align}
 $$
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-*Step 1.* $u_1 = (2,3,4)$ and $\ell_1 = (1, 2, 2)^\intercal$ (the first column divided by $2$). Then
+*Step 1.* $u_1 = (2,3,4)$ and $\ell_1 = (1, 2, 2)^\top$ (the first column divided by $2$). Then
 $$
-A^{(2)} = A - \ell_1 u_1 = \begin{pmatrix} 2&3&4\\4&5&10\\4&8&2\end{pmatrix} - \begin{pmatrix} 2&3&4\\4&6&8\\4&6&8\end{pmatrix} = \begin{pmatrix} 0&0&0\\0&-1&2\\0&2&-6\end{pmatrix}.
+\begin{align}
+    A^{(2)} &= A - \ell_1 u_1 
+    %
+    \nonumber\\&
+    %
+    = \begin{pmatrix} 2&3&4\\4&5&10\\4&8&2\end{pmatrix} - \begin{pmatrix} 2&3&4\\4&6&8\\4&6&8\end{pmatrix} 
+    %
+    \nonumber\\&
+    %
+    = \left(\begin{array}{c|cc} 0&0&0\\ \hline 0&-1&2\\0&2&-6\end{array}\right).
+\end{align}
 $$
-*Step 2.* $u_2 = (0,-1,2)$ and $\ell_2 = (0, 1, -2)^\intercal$ (the second column divided by $-1$), so that $A^{(3)} = A^{(2)} - \ell_2 u_2 = \mathrm{diag}(0,0,-2)$.
+*Step 2.* $u_2 = (0,-1,2)$ and $\ell_2 = (0, 1, -2)^\top$ (the second column divided by $-1$), so that $A^{(3)} = A^{(2)} - \ell_2 u_2 = \mathrm{diag}(0,0,-2)$.
 
-*Step 3.* $u_3 = (0,0,-2)$ and $\ell_3 = (0,0,1)^\intercal$. Hence
+*Step 3.* $u_3 = (0,0,-2)$ and $\ell_3 = (0,0,1)^\top$. Hence
 $$
 L = \begin{pmatrix} 1&0&0\\2&1&0\\2&-2&1\end{pmatrix},\qquad U = \begin{pmatrix} 2&3&4\\0&-1&2\\0&0&-2\end{pmatrix}.
 $$
 
-*Forwards substitution* ($Ly = b$): $y_1 = 1$, $y_2 = 0 - 2y_1 = -2$, $y_3 = -1 - 2y_1 + 2y_2 = -7$.
+*Forwards substitution* ($Ly = b$): 
+$$
+\begin{align}
+    y_1 &= 1 \nonumber\\ 
+    %
+    y_2 &= 0 - 2y_1 = -2, \nonumber\\ 
+    %
+    y_3 &= -1 - 2y_1 + 2y_2 = -7.
+\end{align}
+$$
 
-*Backwards substitution* ($U(x,y,z)^\intercal = (y_1,y_2,y_3)^\intercal$): $z = \frac{-7}{-2} = \frac72$, then $-y + 2z = -2$ gives $y = 9$, and $2x + 3y + 4z = 1$ gives $x = \frac{1 - 27 - 14}{2} = -20$.
+*Backwards substitution* ($Ux = y$): 
+$$
+\begin{align}
+    x_3 &= \frac{-7}{-2} = \frac72, \nonumber\\
+    -x_2 + 2x_3 &= -2, \nonumber\\
+    2x_1 + 3x_2 + 4x_3 &= 1.
+\end{align}
+$$
+This gives $x_2 = 9$ and $x_1 = \frac{1 - 27 - 14}{2} = -20$.
 
-So $(x,y,z) = (-20, 9, \frac72)$. Julia's `lu(A)` (below) returns a *different* factorisation because it pivots (see below): it chooses the largest entry, $4$, in the first column as the first pivot.
+So $x = (-20, 9, \frac72)^\top$.
 
 :::
 :::
@@ -5696,15 +5844,15 @@ $$
 $$
 by hand, and check your answer with `LU_decomp`.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-Step 1: $\mathbf u_1 = (1, 2, -3)$ (first row) and $\mathbf l_1 = (1, 0, 1)^\intercal$ (first column divided by $u_{11} = 1$). Then
+Step 1: $u_1 = (1, 2, -3)$ (first row) and $\ell_1 = (1, 0, 1)^\top$ (first column divided by $u_{11} = 1$). Then
 $$
 \begin{align*}
-    A - \mathbf l_1 \mathbf u_1 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & -1 & 3 \end{pmatrix}.
+    A - \ell_1 u_1 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & -1 & 3 \end{pmatrix}.
 \end{align*}
 $$
-Step 2: $\mathbf u_2 = (0, 1, -1)$ and $\mathbf l_2 = (0, 1, -1)^\intercal$, leaving $u_{33} = 3 - 1 = 2$. Therefore
+Step 2: $u_2 = (0, 1, -1)$ and $\ell_2 = (0, 1, -1)^\top$, leaving $u_{33} = 3 - 1 = 2$. Therefore
 $$
 \begin{align*}
     L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & -1 & 1 \end{pmatrix}, \qquad 
@@ -5730,7 +5878,7 @@ $$
 
 ::: {.exercise-solution style="display: none;"}
 
-The first row of $U$ is $u_1 = (2, 0, 4, 3)$ and so the first column of $L$ is $\ell_1 = (1, -1, 1/2, -2)^\intercal$ (the first column of $A$ divided by $(u_1)_1$). Therefore, we have 
+The first row of $U$ is $u_1 = (2, 0, 4, 3)$ and so the first column of $L$ is $\ell_1 = (1, -1, 1/2, -2)^\top$ (the first column of $A$ divided by $(u_1)_1$). Therefore, we have 
 
 $$
 \begin{align}
@@ -5743,23 +5891,6 @@ A^{(2)} := A - \ell_1 u_1 &= \begin{pmatrix} 2 & 0 & 4 & 3 \\ -2 & 0 & 2 & -13 \
 $$
 
 Now we have a problem! In the algorithm above, we would set $u_2 = (0, 0, 6, -10)$ and then let $\ell_2$ be the second column of $A^{(2)}$ divided by $(u_2)_2$ but this is zero! 
-
-:::
-
-::: {.exercise-solution .draft style="display: none;"}
-
-This is not just bad luck: $A$ has no factorisation $A = LU$ (with $L$ unit lower triangular and $U$ upper triangular) at all. If $A = LU$, then the leading $2\times 2$ blocks satisfy $A_{1:2,1:2} = L_{1:2,1:2} U_{1:2,1:2}$ and so
-$$
-u_{11}u_{22} = \det\begin{pmatrix} 2 & 0\\ -2 & 0\end{pmatrix} = 0.
-$$
-However, $\det A = \det L \det U = u_{11}u_{22}u_{33}u_{44}$ and $\det A = 60 \not= 0$, a contradiction.
-
-The fix is to *pivot* (see below): at step 2, use the row of $A^{(2)}$ with the largest entry (in absolute value) in column 2, which is row 3. This gives $u_2 = (0,15,0,-6)$ and $\ell_2 = (0,0,1,\frac13)^\intercal$. At step 3 the largest entry in column 3 of $A^{(3)} = A^{(2)} - \ell_2 u_2$ is $6$ in row 2, so $u_3 = (0,0,6,-10)$, $\ell_3 = (0,1,0,\frac16)^\intercal$, and finally $u_4 = (0,0,0,-\frac13)$, $\ell_4 = (0,0,0,1)^\intercal$ with $p = (1,3,2,4)$:
-$$
-PL = \begin{pmatrix} 1 & 0 & 0 & 0\\ \tfrac12 & 1 & 0 & 0\\ -1 & 0 & 1 & 0\\ -2 & \tfrac13 & \tfrac16 & 1\end{pmatrix},\qquad
-U = \begin{pmatrix} 2 & 0 & 4 & 3\\ 0 & 15 & 0 & -6\\ 0 & 0 & 6 & -10\\ 0 & 0 & 0 & -\tfrac13\end{pmatrix},\qquad PA = (PL)\,U .
-$$
-(Julia's `lu(A)` pivots from the very first step, choosing $-4$ in row 4, and so returns a different, equally valid, factorisation with $p = (4,3,2,1)$.)
 
 :::
 :::
@@ -5778,21 +5909,21 @@ $$
 \end{align}
 $$
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
-$Pb = (b_{p(1)}, b_{p(2)}, b_{p(3)})^\intercal$.
+$Pb = (b_{p(1)}, b_{p(2)}, b_{p(3)})^\top$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-By @exm-l13-plu, $p = (3,2,1)$ and so $Pb = (b_3, b_2, b_1)^\intercal = (-1, 1, 0)^\intercal$. 
+By @exm-l13-plu, $p = (3,2,1)$ and so $Pb = (b_3, b_2, b_1)^\top = (-1, 1, 0)^\top$. 
 
 *Forwards substitution* ($(PL)y = Pb$): $y_1 = -1$, $y_2 = 1$, $y_3 = 0 - \frac12 y_1 = \frac12$.
 
-*Backwards substitution* ($U(x,y,z)^\intercal = (y_1,y_2,y_3)^\intercal$): $\frac12 z = \frac12$ gives $z = 1$, then $2y + z = 1$ gives $y = 0$, and $2x + 3z = -1$ gives $x = -2$.
+*Backwards substitution* ($Ux = y$): $\frac12 x_3 = \frac12$ gives $x_3 = 1$, then $2x_2 + x_3 = 1$ gives $x_2 = 0$, and $2x_1 + 3x_3 = -1$ gives $x_1 = -2$.
 
-So $(x,y,z) = (-2, 0, 1)$. Check: $-2 + 2 = 0$, $0 + 1 = 1$, $-4 + 3 = -1$.
+So $x = (-2, 0, 1)^\top$. You can check: $-2 + 2 = 0$, $0 + 1 = 1$, $-4 + 3 = -1$.
 
 :::
 :::
@@ -5818,33 +5949,49 @@ $$
 5. A real matrix $A$ is symmetric (i.e. $A^T = A$) if and only if there exists orthogonal $P$ (i.e. $P^{-1} = P^T$) and diagonal $\Lambda$ such that $A = P\Lambda P^T$. Show that the columns of $P$ are eigenvectors of $A$,
 6. Show that, for symmetric matrices $A$, the operator norm $\|A\|$ is equal to $\max_i |\lambda_i|$ where $(\lambda_i)$ are the eigenvalues of $A$.
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
-For 1, $\|A\| \geq |Ae_j|$ for each standard basis vector $e_j$; apply this to $A$ and to $A^{-1}$. For 6, use that $|Px| = |x|$ for orthogonal $P$.
+For 1, $\|A\| \geq |Ae_j|$ for each standard basis vector $e_j$; apply this to $A$ and to $A^{-1}$. 
+
+For 6, use that $|Px| = |x|$ for orthogonal $P$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-**1.** Let $0 < \epsilon < 1$. For $L_\epsilon = \begin{pmatrix} 1 & 0\\ -\epsilon^{-1} & 1\end{pmatrix}$ we have $L_\epsilon^{-1} = \begin{pmatrix} 1 & 0\\ \epsilon^{-1} & 1\end{pmatrix}$ and so
+*1.* Let $0 < \epsilon < 1$. For $L_\epsilon = \begin{pmatrix} 1 & 0\\ -\epsilon^{-1} & 1\end{pmatrix}$ we have $L_\epsilon^{-1} = \begin{pmatrix} 1 & 0\\ \epsilon^{-1} & 1\end{pmatrix}$ and so
 $$
-\|L_\epsilon\| \geq |L_\epsilon e_1| = \sqrt{1 + \epsilon^{-2}}, \qquad \|L_\epsilon^{-1}\| \geq |L_\epsilon^{-1}e_1| = \sqrt{1+\epsilon^{-2}},
+\begin{align}
+    \|L_\epsilon\| &\geq |L_\epsilon e_1| = \sqrt{1 + \epsilon^{-2}}, 
+    %
+    \nounumber\\ 
+    %
+    \|L_\epsilon^{-1}\| &\geq |L_\epsilon^{-1}e_1| = \sqrt{1+\epsilon^{-2}}.
+\end{align}
 $$
-which means $\kappa(L_\epsilon) \geq 1 + \epsilon^{-2} \to \infty$ as $\epsilon\to0$. For $U_\epsilon = \begin{pmatrix} -\epsilon & 1\\ 0 & \epsilon^{-1} - 1\end{pmatrix}$, we have
+This means $\kappa(L_\epsilon) \geq 1 + \epsilon^{-2} \to \infty$ as $\epsilon\to0$. 
+
+Moreover, we have
 $$
-U_\epsilon^{-1} = \begin{pmatrix} -\epsilon^{-1} & \frac{1}{1-\epsilon}\\ 0 & \frac{\epsilon}{1-\epsilon}\end{pmatrix}
+\begin{align}
+    U_\epsilon = \begin{pmatrix} -\epsilon & 1\\ 0 & \epsilon^{-1} - 1\end{pmatrix},
+    %
+    \quad \text{and} \quad 
+    %
+    U_\epsilon^{-1} = \begin{pmatrix} -\epsilon^{-1} & \frac{1}{1-\epsilon}\\ 0 & \frac{\epsilon}{1-\epsilon}\end{pmatrix}
+\end{align}
 $$
-and so $\|U_\epsilon\| \geq |U_\epsilon e_2| > \epsilon^{-1} - 1$ and $\|U_\epsilon^{-1}\| \geq |U_\epsilon^{-1} e_1| = \epsilon^{-1}$. Therefore, $\kappa(U_\epsilon) > \epsilon^{-1}(\epsilon^{-1} - 1) \to\infty$. (In contrast, $\kappa(M(\epsilon)) \to \frac{3+\sqrt5}{2} \approx 2.618$ as $\epsilon \to 0$, by part 6.)
+and so $\|U_\epsilon\| \geq |U_\epsilon e_2| > \epsilon^{-1} - 1$ and $\|U_\epsilon^{-1}\| \geq |U_\epsilon^{-1} e_1| = \epsilon^{-1}$. Therefore, $\kappa(U_\epsilon) > \epsilon^{-1}(\epsilon^{-1} - 1) \to\infty$. 
 
-**2.** For $x\not= 0$, $\hat x := x/|x|$ satisfies $|\hat x| = 1$ and $\frac{|Ax|}{|x|} = |A\hat x|$. Therefore, the set of values $\{ |Ax|/|x| : x \not= 0 \}$ is equal to $\{ |Ay| : |y| = 1\}$ and so the maxima agree.
+*2.* For $x\not= 0$, $\hat x := \frac{x}{|x|}$ satisfies $|\hat x| = 1$ and $\frac{|Ax|}{|x|} = |A\hat x|$. Therefore, the set of values $\{ \frac{|Ax|}{|x|} : x \not= 0 \}$ is equal to $\{ |Ay| : |y| = 1\}$ and so taking the max over each gives the same value.
 
-**3.** For all $x$, $|ABx| \leq \|A\|\,|Bx| \leq \|A\|\,\|B\|\,|x|$. Dividing by $|x|$ and maximising gives $\|AB\|\leq\|A\|\|B\|$. By induction, $\|A^{k}\| \leq \|A\|\,\|A^{k-1}\| \leq \|A\|^k$.
+*3.* For all $x$, $|ABx| \leq \|A\|\,|Bx| \leq \|A\|\,\|B\|\,|x|$. Dividing by $|x|$ and maximising gives $\|AB\|\leq\|A\|\|B\|$. By iterating this inequality, we get $\|A^{k}\| \leq \|A\|\,\|A^{k-1}\| \leq \|A\|^k$.
 
-**4.** Let $D = \mathrm{diag}(d_1,\dots,d_n)$. Then $|Dx|^2 = \sum_i d_i^2x_i^2 \leq (\max_i |d_i|)^2|x|^2$ and so $\|D\| \leq \max_i|d_i|$. Choosing $x = e_{i^\star}$ where $|d_{i^\star}| = \max_i |d_i|$ shows that $\|D\| = \max_i|d_i|$.
+*4.* Let $D = \mathrm{diag}(d_1,\dots,d_n)$. Then $|Dx|^2 = \sum_i d_i^2x_i^2 \leq (\max_i |d_i|)^2|x|^2$ and so $\|D\| \leq \max_i|d_i|$. Choosing $x = e_{i^\star}$ where $|d_{i^\star}| = \max_i |d_i|$ shows that $\|D\| = \max_i|d_i|$.
 
-**5.** If $A = P\Lambda P^T$ with $P^T = P^{-1}$, then $AP = P\Lambda$. The $i$-th column of this equation reads $A p_i = \Lambda_{ii} p_i$ where $p_i$ is the $i$-th column of $P$. Since $P$ is invertible, $p_i \not= 0$ and so $p_i$ is an eigenvector of $A$ with eigenvalue $\lambda_i = \Lambda_{ii}$. Moreover, $\det(\lambda I - A) = \det\big(P(\lambda I - \Lambda)P^T\big) = \prod_i(\lambda - \lambda_i)$, so these are all of the eigenvalues of $A$.
+*5.* If $A = P\Lambda P^T$ with $P^T = P^{-1}$, then $AP = P\Lambda$. The $i$-th column of this equation reads $A p_i = \Lambda_{ii} p_i$ where $p_i$ is the $i$-th column of $P$. Since $P$ is invertible, $p_i \not= 0$ and so $p_i$ is an eigenvector of $A$ with eigenvalue $\lambda_i = \Lambda_{ii}$. Moreover, $\det(\lambda I - A) = \det\big(P(\lambda I - \Lambda)P^T\big) = \prod_i(\lambda - \lambda_i)$, so these are all of the eigenvalues of $A$.
 
-**6.** For any $x$, let $y = P^Tx$. Then $|y|^2 = x^T P P^T x = |x|^2$ and $|Ax| = |P\Lambda y| = |\Lambda y|$. As $x$ runs over all nonzero vectors, so does $y$, and therefore $\|A\| = \|\Lambda\| = \max_i|\lambda_i|$ by 4 and 5.
+*6.* We have $|P^\top x|^2 = x^\top P P^\top x = |x|^2$ and $|Ax| = |P\Lambda P^\top x| = |\Lambda (P^\top x)|$. As $x$ runs over all nonzero vectors, so does $P^\top x$, and therefore $\|A\| = \|\Lambda\| = \max_i|\lambda_i|$ by 4 and 5.
 
 (The same proof works for *normal* matrices ($A^*A = AA^*$) over $\mathbb C$, which are exactly the matrices $A = U\Lambda U^*$ with $U$ unitary.)
 
@@ -5863,18 +6010,20 @@ C = \begin{pmatrix} 0 & 6 & -10 \\ 15 & 0 & -6 \\ 5 & 1 & -4 \end{pmatrix}
 $$
 using the largest pivot at each step, and check your answer with `lu(C)`. Use your answer to compute $\det C$.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-*Step 1.* The largest entry in column 1 is $15$, so $p(1) = 2$, $u_1 = (15, 0, -6)$ and $\ell_1 = (0, 1, \frac13)^\intercal$. Then $A^{(2)} = C - \ell_1 u_1$ has rows $(0,6,-10)$, $(0,0,0)$, $(0,1,-2)$.
+*Step 1.* The largest entry in column 1 is $15$, so $p(1) = 2$, $u_1 = (15, 0, -6)$ and $\ell_1 = (0, 1, \frac13)^\top$. Then $A^{(2)} = C - \ell_1 u_1$ has rows $(0,6,-10)$, $(0,0,0)$, $(0,1,-2)$.
 
-*Step 2.* The largest entry in column 2 is $6$, so $p(2) = 1$, $u_2 = (0,6,-10)$ and $\ell_2 = (1, 0, \frac16)^\intercal$. Then $A^{(3)} = A^{(2)} - \ell_2 u_2$ has only one nonzero entry: $A^{(3)}_{33} = -2 + \frac{10}{6} = -\frac13$.
+*Step 2.* The largest entry in column 2 is $6$, so $p(2) = 1$, $u_2 = (0,6,-10)$ and $\ell_2 = (1, 0, \frac16)^\top$. Then $A^{(3)} = A^{(2)} - \ell_2 u_2$ has only one nonzero entry: $A^{(3)}_{33} = -2 + \frac{10}{6} = -\frac13$.
 
-*Step 3.* $p(3) = 3$, $u_3 = (0, 0, -\frac13)$ and $\ell_3 = (0,0,1)^\intercal$. Therefore, $p = (2,1,3)$ and
+*Step 3.* $p(3) = 3$, $u_3 = (0, 0, -\frac13)$ and $\ell_3 = (0,0,1)^\top$. Therefore, $p = (2,1,3)$ and
 $$
 PL = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ \frac13 & \frac16 & 1 \end{pmatrix}, \qquad
 U = \begin{pmatrix} 15 & 0 & -6 \\ 0 & 6 & -10 \\ 0 & 0 & -\frac13 \end{pmatrix},
 $$
-which agrees with `lu(C)` (`F.L` is $PL$, `F.U` is $U$ and `F.p` is $p$). Since $PC = (PL)U$ and $\det P = -1$ (one swap), $\det C = -15 \cdot 6 \cdot (-\frac13) = 30$.
+which agrees with `lu(C)` (`F.L` is $PL$, `F.U` is $U$ and `F.p` is $p$). 
+
+We have $\det P = -1$ (we swap one pair of rows), $\det L = 1$ (product of the eigenvalues = $1 \cdot 1 \cdot 1$), and $\det U = 15\cdot 6 \cdot (-\frac13)$ and so $\det C = -30$.
 
 :::
 :::
@@ -5889,13 +6038,13 @@ Let $A$ be invertible.
 2. Show that, if $A$ is symmetric with eigenvalues $(\lambda_i)$, then $\kappa(A) = \max_i |\lambda_i| / \min_i |\lambda_i|$,
 3. Compute $\kappa(A)$ for $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and check your answer with `cond(A)`.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 1. By @exr-l13-norms, $1 = \|I\| = \|A A^{-1}\| \leq \|A\| \|A^{-1}\| = \kappa(A)$. Also $\|\alpha A\| = |\alpha| \|A\|$ and $(\alpha A)^{-1} = \alpha^{-1} A^{-1}$, so $\kappa(\alpha A) = |\alpha| |\alpha|^{-1} \|A\|\|A^{-1}\| = \kappa(A)$.
 
 2. If $A = P\Lambda P^T$, then $A^{-1} = P\Lambda^{-1}P^T$ is symmetric with eigenvalues $(\lambda_i^{-1})$. By @exr-l13-norms, $\|A\| = \max_i |\lambda_i|$ and $\|A^{-1}\| = \max_i |\lambda_i|^{-1} = 1/\min_i |\lambda_i|$.
 
-3. The eigenvalues are $3$ (eigenvector $(1,1)^\intercal$) and $1$ (eigenvector $(1,-1)^\intercal$), so $\kappa(A) = 3$.
+3. The eigenvalues are $3$ (eigenvector $(1,1)^\top$) and $1$ (eigenvector $(1,-1)^\top$), so $\kappa(A) = 3$.
 
 :::
 :::
@@ -5908,18 +6057,36 @@ Let $A$ be invertible.
 
 Let $A$ and $b$ be as in @exm-l14-overdetermined and $x = (\frac23, \frac23)^\top$. Compute the residual $r := A x - b$, show that $|r| = \frac{\sqrt3}{3}$, and check that $r$ is orthogonal to both columns of $A$ (i.e. $A^\top r = 0$).
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 We have
 $$
-r = Ax - b = \begin{pmatrix} \tfrac23 \\ \tfrac23 \\ \tfrac43\end{pmatrix} - \begin{pmatrix} 1\\1\\1\end{pmatrix} = \begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix},
-\qquad |r| = \sqrt{3\cdot\tfrac19} = \frac{1}{\sqrt3} = \frac{\sqrt3}{3}.
+\begin{align}
+    r &= Ax - b 
+    %
+    = \begin{pmatrix} \tfrac23 \\ \tfrac23 \\ \tfrac43\end{pmatrix} - \begin{pmatrix} 1\\1\\1\end{pmatrix} 
+    \nonumber\\
+    %
+    &= \begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix},
+    %
+    \nonumber\\
+    %
+    |r| &= \sqrt{3\cdot\tfrac19} = \frac{1}{\sqrt3} = \frac{\sqrt3}{3}.
+\end{align}
 $$
 Moreover,
 $$
-A^\top r = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}\begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix} = \begin{pmatrix} -\tfrac13 + \tfrac13\\ -\tfrac13+\tfrac13\end{pmatrix} = 0 .
+\begin{align}
+    A^\top r 
+    %
+    &= \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}\begin{pmatrix} -\tfrac13 \\ -\tfrac13 \\ \tfrac13\end{pmatrix} 
+    %
+    \nonumber\\
+    %
+    &= \begin{pmatrix} -\tfrac13 + \tfrac13\\ -\tfrac13+\tfrac13\end{pmatrix} = 0.
+\end{align}
 $$
-That is, $x$ solves $A^\top A x = A^\topb$ (here $A^\top A = \begin{pmatrix} 2 & 1\\ 1 & 2\end{pmatrix}$ and $A^\top b = (2, 2)^\intercal$): these are the normal equations of @thm-normal-equations.
+That is, $x$ solves $A^\top A x = A^\top b$ (here $A^\top A = \begin{pmatrix} 2 & 1\\ 1 & 2\end{pmatrix}$ and $A^\top b = \begin{pmatrix} 2\\2 \end{pmatrix}$): these are the normal equations of @thm-normal-equations.
 
 :::
 :::
@@ -5930,17 +6097,33 @@ That is, $x$ solves $A^\top A x = A^\topb$ (here $A^\top A = \begin{pmatrix} 2 &
 
 Fill in the details in @rem-l14-normal-equations: for $A \in \mathbb R^{m\times n}$ and $b \in \mathbb R^m$, show that $\frac{\partial}{\partial x_k} |Ax - b|^2 = 2\big(A^\top(Ax - b)\big)_k$.
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 Write $r_i := (Ax - b)_i = \sum_{j=1}^n A_{ij} x_j - b_i$ and notice that $\frac{\partial r_i}{\partial x_k} = A_{ik}$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 With $r_i = \sum_{j=1}^n A_{ij}x_j - b_i$ for $i = 1,\dots,m$, we have $\frac{\partial r_i}{\partial x_k} = A_{ik}$ and so, by the chain rule,
 $$
-\frac{\partial}{\partial x_k}\sum_{i=1}^{m} r_i^2 = \sum_{i=1}^{m} 2r_i\frac{\partial r_i}{\partial x_k} = 2\sum_{i=1}^{m} A_{ik}\,(A x - b)_i = 2\sum_{i=1}^m (A^\top)_{ki}(A x-b)_i = 2\big(A^\top(A x - b)\big)_k .
+\begin{align}
+    \frac{\partial}{\partial x_k}\sum_{i=1}^{m} r_i^2 
+    %
+    &= \sum_{i=1}^{m} 2r_i\frac{\partial r_i}{\partial x_k} 
+    %
+    \nonumber\\&
+    %
+    = 2\sum_{i=1}^{m} A_{ik}\,(A x - b)_i 
+    %
+    \nonumber\\&
+    %
+    = 2\sum_{i=1}^m (A^\top)_{ki}(A x-b)_i 
+    %
+    \nonumber\\&
+    %
+    = 2\big(A^\top(A x - b)\big)_k.
+\end{align}
 $$
 That is, $\nabla |Ax - b|^2 = 2A^\top (Ax - b)$, and the critical points are exactly the solutions of the normal equations $A^\top Ax = A^\top b$. By @thm-normal-equations, every critical point is a global minimiser.
 
@@ -5959,13 +6142,15 @@ If $Rv = 0$, what is $Av$?
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-If $Rv = 0$ then $Av = QRv = 0$. Since the columns of $A$ are linearly independent, $v = 0$. Therefore $R$ (and hence $R^\top$) is invertible (equivalently, all of the diagonal entries of $R$ are non-zero). By the calculation above, $A^\top A = R^\top R$ and $A^\top b = R^\top Q^\top b$, so multiplying by $(R^\top)^{-1}$ (or by $R^\top$) gives
+If $Rv = 0$ then $Av = QRv = 0$. Since the columns of $A$ are linearly independent, we have $v = 0$. Therefore $R$ (and hence $R^\top$) is invertible. Equivalently, all of the diagonal entries of $R$ are non-zero. 
+
+By the calculation above, $A^\top A = R^\top R$ and $A^\top b = R^\top Q^\top b$, so multiplying by $(R^\top)^{-1}$ gives
 $$
-A^\top Ax = A^\top b \iff R^\top Rx = R^\top Q^\top b \iff Rx = Q^\top b .
+    A^\top Ax = A^\top b \iff R^\top Rx = R^\top Q^\top b \iff Rx = Q^\top b .
 $$
-This is an upper triangular $n\times n$ system which we can solve by backwards substitution, and we never have to form $A^\top A$. In Julia, `F = qr(A)` computes such a factorisation (`Matrix(F.Q)` is the $m\times n$ matrix $Q$ and `F.R` is $R$).
+This is an upper triangular $n\times n$ system which we can solve by backwards substitution, and we never have to form $A^\top A$. 
 
 :::
 :::
@@ -5976,18 +6161,35 @@ This is an upper triangular $n\times n$ system which we can solve by backwards s
 
 Use the normal equations to find the straight line $p(t) = c_1 + c_2 t$ which best fits (in the least squares sense) the data $(0,1)$, $(1,3)$, $(2,4)$, $(3,4)$. Compute the residual and check that it is orthogonal to the columns of $A$. Check your answer using `A \ b` in Julia.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 We have
 $$
-A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}, \quad b = \begin{pmatrix} 1 \\ 3 \\ 4 \\ 4 \end{pmatrix}, \quad
-A^\top A = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}, \quad A^\top b = \begin{pmatrix} 12 \\ 23 \end{pmatrix}.
+\begin{align}
+    A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}
+    %
+    \quad \text{and} \quad 
+    %
+    b = \begin{pmatrix} 1 \\ 3 \\ 4 \\ 4 \end{pmatrix}.
+\end{align}
 $$
-Since $\det A^\top A = 20$,
+We have $A^\top A = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}$ and $A^\top b = \begin{pmatrix} 12 \\ 23 \end{pmatrix}$.
+
+Since $\det A^\top A = 20$, we may solve $A^\top A c = A^\top b$ by computing the inverse of $A^\top A$:
 $$
-\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = \frac{1}{20}\begin{pmatrix} 14 & -6 \\ -6 & 4 \end{pmatrix}\begin{pmatrix} 12 \\ 23 \end{pmatrix} = \frac{1}{20}\begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} \frac32 \\ 1 \end{pmatrix},
+\begin{align}
+    \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} 
+    %
+    &= \frac{1}{20}\begin{pmatrix} 14 & -6 \\ -6 & 4 \end{pmatrix}\begin{pmatrix} 12 \\ 23 \end{pmatrix} 
+    %
+    \nonumber\\
+    %
+    &= \frac{1}{20}\begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} \frac32 \\ 1 \end{pmatrix}. 
+\end{align}
 $$
-i.e. $p(t) = \frac32 + t$. The residual is $Ac - b = (\frac12, -\frac12, -\frac12, \frac12)^\intercal$ with $|Ac - b| = 1$, and $A^\top (Ac-b) = (0, 0)^\intercal$. In Julia, `[1 0; 1 1; 1 2; 1 3] \ [1, 3, 4, 4]` returns `[1.5, 1.0]` (up to rounding).
+That is, $p(t) = \frac32 + t$. 
+
+The residual is $Ac - b = (\frac12, -\frac12, -\frac12, \frac12)^\top$ with $|Ac - b| = 1$, and $A^\top (Ac-b) = (0, 0)^\top$.
 
 :::
 :::
@@ -5998,17 +6200,19 @@ i.e. $p(t) = \frac32 + t$. The residual is $Ac - b = (\frac12, -\frac12, -\frac1
 
 Let $A \in \mathbb R^{m\times n}$. Show that $A^\top A$ is invertible if and only if $A$ has linearly independent columns. Deduce that, in this case, the least squares problem $\min_{x} |Ax - b|$ has a unique solution.
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 If $A^\top Av = 0$ then $v^\top A^\top Av = |Av|^2 = 0$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-If $A^\top Av = 0$ then $0 = v^\top A^\top Av = |Av|^2$ and so $Av = 0$. Conversely, $Av = 0$ implies $A^\top Av = 0$. Therefore $\ker(A^\top A) = \ker A$, and so the square matrix $A^\top A$ is invertible if and only if $\ker A = \{0\}$, i.e. if and only if the columns of $A$ are linearly independent.
+If $A^\top Av = 0$ then $0 = v^\top A^\top Av = |Av|^2$ and so $Av = 0$. Conversely, $Av = 0$ implies $A^\top Av = 0$.
 
-In this case, the normal equations have exactly one solution $x$, which is a minimiser by @thm-normal-equations. Moreover, the proof of @thm-normal-equations shows that $|A(x + \delta x) - b|^2 = |Ax - b|^2 + |A\delta x|^2$, which is strictly larger than $|Ax-b|^2$ whenever $\delta x \not= 0$ (because then $A \delta x \not= 0$). Hence the minimiser is unique.
+Therefore $\ker(A^\top A) = \ker A$, and so the square matrix $A^\top A$ is invertible if and only if $\ker A = \{0\}$, i.e. if and only if the columns of $A$ are linearly independent.
+
+In this case, the normal equations have exactly one solution $x$, which is a minimiser by @thm-normal-equations. Moreover, the proof of @thm-normal-equations shows that $|A(x + \delta x) - b|^2 = |Ax - b|^2 + |A\delta x|^2$, which is strictly larger than $|Ax-b|^2$ whenever $\delta x \not= 0$. Hence the minimiser is unique.
 
 :::
 :::
@@ -6023,23 +6227,45 @@ Let $A \in \mathbb R^{n\times n}$ be invertible.
 2. Show that $\|A^\top \| = \|A\|$,
 3. Deduce that $\kappa(A^\top A) = \kappa(A)^2$ and check this numerically in Julia for a matrix of your choice (using `cond`).
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 For 1, use $|Ax|^2 = x^\top A^\top Ax \leq |x| \, |A^\top Ax|$ (Cauchy–Schwarz).
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-1. Since $\|AB\| \leq \|A\| \|B\|$, we have $\|A^\top A\| \leq \|A^\top \| \|A\|$. On the other hand, by Cauchy–Schwarz, $|Ax|^2 = x^\top A^\top Ax \leq |x|\,|A^\top Ax| \leq \|A^\top A\| \, |x|^2$ and so $\|A\|^2 \leq \|A^\top A\|$. (The upper bound $\|A^\top A\| \leq \|A\|^2$ follows once we know 2.)
-
-2. From 1, $\|A\|^2 \leq \|A^\top A\| \leq \|A^\top \| \|A\|$ and so $\|A\| \leq \|A^\top \|$. Applying this to $A^\top$ gives $\|A^\top \| \leq \|A\|$. Therefore $\|A^\top \| = \|A\|$ and $\|A^\top A\| = \|A\|^2$.
-
-3. Let $C := A^{-1}$. Then $(A^\top A)^{-1} = C C^\top  = (C^\top )^\top  C^\top$ and so, by 1 and 2 applied to $C^\top$, $\|(A^\top A)^{-1}\| = \|C^\top \|^2 = \|A^{-1}\|^2$. Therefore
+1. ($\|A\|^2 \leq \|A^\top A\|$) Since $\|AB\| \leq \|A\| \|B\|$, we have $\|A^\top A\| \leq \|A^\top \| \|A\|$. On the other hand, by Cauchy–Schwarz, 
 $$
-\kappa(A^\top A) = \|A^\top A\| \, \|(A^\top A)^{-1}\| = \|A\|^2 \|A^{-1}\|^2 = \kappa(A)^2.
+\begin{align}
+    |Ax|^2 &= x^\top A^\top Ax 
+    %
+    \nonumber\\
+    &\leq |x|\,|A^\top Ax| 
+    %
+    \nonumber\\&
+    %
+    &\leq \|A^\top A\| \, |x|^2
+\end{align}
 $$
-For example, with `B = [1 2; 3 4.0]`, `cond(B'B)` and `cond(B)^2` both give $\approx 223.0$.
+and so $\|A\|^2 \leq \|A^\top A\|$.
+
+2. From 1, $\|A\|^2 \leq \|A^\top A\| \leq \|A^\top \| \|A\|$ and so $\|A\| \leq \|A^\top \|$. Applying this to $A^\top$ gives $\|A^\top \| \leq \|A\|$. Therefore $\|A^\top \| = \|A\|$.
+
+1. ($\|A\|^2 \geq \|A^\top A\|$) To complete the proof of 1, we use 2: $\|A^\top A\| \leq \|A^\top\|\|A\| = \|A\|^2$.
+
+3. We have $(A^\top A)^{-1} = A^{-1} (A^{-1})^\top  = ((A^{-1})^\top )^\top  (A^{-1})^\top$ and so, by 1 and 2 applied to $(A^{-1})^\top$, we have $\|(A^\top A)^{-1}\| = \|(A^{-1})^\top\|^2 = \|A^{-1}\|^2$. Therefore
+$$
+\begin{align}
+    \kappa(A^\top A) 
+    %
+    &= \|A^\top A\| \, \|(A^\top A)^{-1}\| 
+    %
+    \nonumber\\&
+    %
+    = \|A\|^2 \|A^{-1}\|^2 = \kappa(A)^2.
+\end{align}
+$$
 
 :::
 :::
@@ -6058,19 +6284,19 @@ $$
 $$
 for all $j = 1,...,n$.
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 Compare the $i$-th entries of the $j$-th columns of $A$ and $QR$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 Since $Q_{ik} = (q_k)_i$ and $R_{kj} = 0$ for $k > j$, the $(i,j)$ entry of $QR$ is
 $$
 (QR)_{ij} = \sum_{k=1}^n Q_{ik} R_{kj} = \sum_{k=1}^j (q_k)_i R_{kj}.
 $$
-That is, the $j$-th column of $QR$ is $\sum_{k=1}^j R_{kj} q_k$: a linear combination of the columns of $Q$ with coefficients given by the $j$-th column of $R$. Two matrices are equal if and only if all of their columns are equal and so $A = QR$ if and only if $a_j = \sum_{k=1}^j R_{kj} q_k$ for all $j$.
+That is, the $j$-th column of $QR$ is $\sum_{k=1}^j R_{kj} q_k$; a linear combination of the columns of $Q$.
 
 :::
 :::
@@ -6081,15 +6307,25 @@ That is, the $j$-th column of $QR$ is $\sum_{k=1}^j R_{kj} q_k$: a linear combin
 
 Let $Q = \begin{pmatrix} q_1 | \cdots | q_n\end{pmatrix} \in \mathbb R^{m\times n}$. Show that $(Q^\top Q)_{ij} = q_i \cdot q_j$.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 We have
 $$
-(Q^\top Q)_{ij} = \sum_{k=1}^m (Q^\top)_{ik} Q_{kj} = \sum_{k=1}^m Q_{ki} Q_{kj} = \sum_{k=1}^m (q_i)_k (q_j)_k = q_i \cdot q_j.
+\begin{align}
+    (Q^\top Q)_{ij} 
+    %
+    &= \sum_{k=1}^m (Q^\top)_{ik} Q_{kj} 
+    %
+    \nonumber\\&
+    %
+    = \sum_{k=1}^m Q_{ki} Q_{kj} 
+    %
+    \nonumber\\&
+    %
+    = \sum_{k=1}^m (q_i)_k (q_j)_k = q_i \cdot q_j.
+\end{align}
 $$
 Since $I_{ij} = \delta_{ij}$, we have $Q^\top Q = I$ if and only if $q_i \cdot q_j = \delta_{ij}$ for all $i, j$. That is, $|q_i| = 1$ for all $i$ and $q_i \cdot q_j = 0$ for $i \not= j$.
-
-(Notice that, if $m > n$, then $QQ^\top \not= I$ since $QQ^\top$ has rank at most $n < m$.)
 
 :::
 :::
@@ -6106,21 +6342,86 @@ $$
 $$
 for all $i$ and $j$.
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 Use @exr-l15-QR-columns and @exr-l15-QtQ.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 By @exr-l15-QR-columns and since $q_i \cdot q_k = \delta_{ik}$ (@exr-l15-QtQ), we have
 $$
-q_i \cdot a_j = q_i \cdot \sum_{k=1}^j R_{kj} q_k = \sum_{k=1}^j R_{kj}\, q_i \cdot q_k = \sum_{k=1}^j R_{kj} \delta_{ik} = \begin{cases} R_{ij} & \text{if } i \leq j \\ 0 & \text{if } i > j \end{cases} = R_{ij},
+\begin{align}
+    q_i \cdot a_j 
+    %
+    &= q_i \cdot \sum_{k=1}^j R_{kj} q_k 
+    %
+    \nonumber\\&
+    %
+    = \sum_{k=1}^j R_{kj}\, q_i \cdot q_k 
+    %
+    \nonumber\\&
+    %
+    = \sum_{k=1}^j R_{kj} \delta_{ik} 
+    %
+    \nonumber\\&
+    %
+    = \begin{cases} R_{ij} & \text{if } i \leq j \\ 0 & \text{if } i > j \end{cases}.
+\end{align}
 $$
-because $R_{ij} = 0$ for $i > j$.
+This is $R_{ij}$ because $R_{ij} = 0$ for $i > j$.
 
 In matrix form: $(Q^\top A)_{ij} = q_i \cdot a_j$ (as in @exr-l15-QtQ) and so this says that $R = Q^\top A$. Indeed, $Q^\top A = Q^\top Q R = R$.
+
+:::
+:::
+
+<!-- L16 -->
+::: {.exercise-box #bank-exr-l15-gs-worked}
+**@exr-l15-gs-worked**
+
+Compute the QR factorisation of $A = \Big( \begin{smallmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1\end{smallmatrix}\Big)$. Use it to solve $\min |Ax - b|^2$ with $b = \Big(\begin{smallmatrix}1\\1\\1\end{smallmatrix}\Big)$. 
+
+::: {.exercise-solution style="display: none;"}
+
+Gram–Schmidt gives $R_{11} = |a_1| = \sqrt2$, $q_1 = \frac{1}{\sqrt2}(1, 1, 0)^\top$, $R_{12} = q_1 \cdot a_2 = \frac{1}{\sqrt2}$ and
+$$
+\begin{align}
+    v_2 &= a_2 - R_{12} q_1 
+    %
+    \nonumber\\&
+    %
+    = (1, 0, 1)^\top - \tfrac12 (1, 1, 0)^\top 
+    %
+    \nonumber\\&
+    %
+    = \tfrac12 (1, -1, 2)^\top,
+\end{align}
+$$
+so that $R_{22} = |v_2| = \sqrt{3/2}$ and $q_2 = \frac{1}{\sqrt6}(1, -1, 2)^\top$. That is,
+$$
+\begin{align}
+    Q &= 
+    %
+    \begin{pmatrix} \frac{1}{\sqrt2} & \frac{1}{\sqrt6} \\ \frac{1}{\sqrt2} & -\frac{1}{\sqrt6} \\ 0 & \frac{2}{\sqrt6} \end{pmatrix}, 
+    %
+    \nonumber\\
+    %
+    R &= \begin{pmatrix} \sqrt2 & \frac{1}{\sqrt2} \\ 0 & \sqrt{3/2} \end{pmatrix}
+\end{align}
+$$
+
+Then $Q^\top b = (\sqrt2, \frac{2}{\sqrt6})^\top$ and backwards substitution in $Rx = Q^\top b$ gives 
+$$
+\begin{align}
+    x_2 &= \frac{2/\sqrt6}{\sqrt{3/2}} = \frac23 \nonumber\\
+    %
+    x_1 &= \frac{\sqrt2 - x_2/\sqrt2}{\sqrt2} = 1 - \frac13 = \frac23. 
+\end{align}
+$$ 
+
+(Check: the normal equations $\begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix} x = \begin{pmatrix} 2 \\ 2 \end{pmatrix}$ give the same $x = (\frac23, \frac23)^\top$.)
 
 :::
 :::
@@ -6131,15 +6432,29 @@ In matrix form: $(Q^\top A)_{ij} = q_i \cdot a_j$ (as in @exr-l15-QtQ) and so th
 
 Let $Q \in \mathbb R^{n\times n}$ be orthogonal. Show that $\kappa(Q) = 1$.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 Let $Q \in \mathbb R^{n\times n}$ with $Q^\top Q = I$. For all $x$, we have
 $$
-|Qx|^2 = (Qx)^\top Qx = x^\top Q^\top Q x = x^\top x = |x|^2,
+\begin{align}
+    |Qx|^2 
+    %
+    &= (Qx)^\top Qx 
+    %
+    \nonumber\\&
+    %
+    = x^\top Q^\top Q x 
+    %
+    \nonumber\\&
+    %
+    = x^\top x = |x|^2,
+\end{align}
 $$
-and so $|Qx| = |x|$ and $\|Q\| = \max_{x\not=0} \frac{|Qx|}{|x|} = 1$. Since $Q$ is square and $Q^\top Q = I$, we have $Q^{-1} = Q^\top$ and so $QQ^\top = I$. That is, $Q^{-1} = Q^\top$ is also orthogonal and, by the same argument, $\|Q^{-1}\| = 1$. Therefore $\kappa(Q) = \|Q\|\,\|Q^{-1}\| = 1$.
+and so $|Qx| = |x|$ and $\|Q\| = \max_{x\not=0} \frac{|Qx|}{|x|} = 1$. 
 
-In particular, $|Q(x + \delta x) - Qx| = |Q \delta x| = |\delta x|$: multiplying by an orthogonal matrix does not amplify errors.
+Since $Q$ is square and $Q^\top Q = I$, we have $Q^{-1} = Q^\top$ and so $QQ^\top = I$. That is, $Q^{-1} = Q^\top$ is also orthogonal and, by the same argument, $\|Q^{-1}\| = 1$. Therefore $\kappa(Q) = \|Q\|\,\|Q^{-1}\| = 1$.
+
+In particular, multiplying by an orthogonal matrix does not amplify errors.
 
 :::
 :::
@@ -6153,13 +6468,24 @@ Let $v \in \mathbb R^m$ with $|v| = 1$ and $P := I - 2vv^\top$.
 1. Show that $P$ is symmetric and orthogonal, and that $P^2 = I$,
 2. Show that $Pv = -v$ and that $Pw = w$ for all $w \in v^\perp$ (i.e. with $v \cdot w = 0$).
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 1. Since $(vv^\top)^\top = vv^\top$, we have $P^\top = P$. Moreover, since $v^\top v = |v|^2 = 1$,
 $$
-P^\top P = P^2 = I - 4vv^\top + 4v(v^\top v)v^\top = I.
+\begin{align}
+    P^\top P 
+    %
+    &= P^2 
+    %
+    \nonumber\\&
+    %
+    = I - 4vv^\top + 4v(v^\top v)v^\top = I.
+\end{align}
 $$
-2. $Pv = v - 2v(v^\top v) = -v$ and, if $v \cdot w = 0$, then $Pw = w - 2v(v^\top w) = w$. That is, $P$ is the reflection across the hyperplane perpendicular to $v$ (and reflecting twice gives $P^2 = I$).
+
+2. $Pv = v - 2v(v^\top v) = -v$ and, if $v \cdot w = 0$, then $Pw = w - 2v(v^\top w) = w$. 
+
+That is, $P$ is the reflection across the hyperplane perpendicular to $v$ (and reflecting twice gives $P^2 = I$).
 
 :::
 :::
@@ -6168,21 +6494,28 @@ $$
 ::: {.exercise-box #bank-exr-l15-householder-vector}
 **@exr-l15-householder-vector**
 
-Let $a, z \in \mathbb R^m$ with $|a| = |z|$ and $a \not= z$, and let $P := I - 2vv^\top$ with $v := (a - z)/|a - z|$. Show that $Pa = z$. Deduce that, for every $a \not= 0$, there is a Householder reflection $P$ with $Pa = |a| e_1$ or $Pa = -|a| e_1$.
+Let $a, z \in \mathbb R^m$ with $|a| = |z|$ and $a \not= z$, and let $P := I - 2vv^\top$ with $v := (a - z)/|a - z|$. Show that $Pa = z$. Deduce that, for every $a \not= 0$, there is a Householder reflection $P$ with $Pa = \pm|a| e_1$.
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 Compute $(a + z) \cdot (a - z)$ and write $a = \frac12(a + z) + \frac12(a - z)$.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
 Since $|a| = |z|$, we have $(a + z) \cdot (a - z) = |a|^2 - |z|^2 = 0$ and so $(a + z) \cdot v = 0$. By @exr-l15-householder-reflection, $P(a + z) = a + z$ and, since $a - z = |a - z|\, v$, $P(a - z) = -(a - z)$. Therefore
 $$
-Pa = \tfrac12 P(a + z) + \tfrac12 P(a - z) = \tfrac12 (a + z) - \tfrac12 (a - z) = z.
+\begin{align}
+    Pa &= \tfrac12 P(a + z) + \tfrac12 P(a - z) 
+    %
+    \nonumber\\&
+    %
+    = \tfrac12 (a + z) - \tfrac12 (a - z) = z.
+\end{align}
 $$
-For $a \not= 0$, the vectors $z_\pm := \pm|a| e_1$ have the same length as $a$, and $a$ cannot be equal to both of them. So we can apply the above with $z = z_+$ or $z = z_-$.
+
+We choose $z = +|a| e_1$ or $-|a| e_1$.
 
 :::
 :::
@@ -6201,14 +6534,24 @@ for all $\alpha \in \mathbb R$, $b \in \mathbb R^{n-1}$ and $B \in \mathbb R^{(m
 2. Show that, if $P_1, \dots, P_n$ are orthogonal, then so is $P_n \cdots P_1$,
 3. Deduce that the process described above gives $Q^\top = P_n \cdots P_1$ orthogonal and $R = Q^\top A$ upper triangular.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-1. By block multiplication, $P^\top P = \begin{pmatrix} 1 & 0 \\ 0 & \hat P^\top \hat P \end{pmatrix} = I$ and
+1. First note that $P^\top P = \big(\begin{smallmatrix} 1 & 0 \\ 0 & \hat P^\top \hat P \end{smallmatrix}\big) = I$ and
 $$
-\begin{pmatrix} 1 & 0 \\ 0 & \hat P \end{pmatrix} \begin{pmatrix} \alpha & b^\top \\ 0 & B \end{pmatrix} = \begin{pmatrix} \alpha & b^\top \\ \hat P\, 0 & \hat P B \end{pmatrix} = \begin{pmatrix} \alpha & b^\top \\ 0 & \hat P B \end{pmatrix}.
+\begin{align}
+    \begin{pmatrix} 1 & 0 \\ 0 & \hat P \end{pmatrix} \begin{pmatrix} \alpha & b^\top \\ 0 & B \end{pmatrix} 
+    %
+    &= \begin{pmatrix} \alpha & b^\top \\ \hat P\, 0 & \hat P B \end{pmatrix} 
+    %
+    \nonumber\\&
+    %
+    = \begin{pmatrix} \alpha & b^\top \\ 0 & \hat P B \end{pmatrix}.
+\end{align}
 $$
-2. If $P, P'$ are orthogonal, then $(PP')^\top PP' = P'^\top P^\top P P' = P'^\top P' = I$. The general case follows by induction.
-3. At step $k$, we use $P_k = \begin{pmatrix} I_{k-1} & 0 \\ 0 & \hat P_k \end{pmatrix}$ where $\hat P_k$ maps the first column of $A^{(k)}$ to a multiple of $e_1$. Applying 1 (with $I_{k-1}$ in place of $1$) shows that $P_k$ is orthogonal and does not change the first $k - 1$ rows, or the zeros below the diagonal in the first $k - 1$ columns, while it creates zeros below the diagonal in column $k$. So, after $n$ steps, $P_n \cdots P_1 A$ is upper triangular and, by 2, $P_n \cdots P_1$ is orthogonal.
+
+2. If $P, Q$ are orthogonal, then $(PQ)^\top PQ = Q^\top P^\top P Q = Q^\top Q = I$. The general case follows by induction.
+
+3. At step $k$, we use $P_k = \big(\begin{smallmatrix} I_{k-1} & 0 \\ 0 & \hat P_k \end{smallmatrix}\big)$ where $\hat P_k$ maps the first column of $A^{(k)}$ to a multiple of $e_1$. Applying 1 (with $I_{k-1}$ in place of $1$) shows that $P_k$ is orthogonal and does not change the first $k - 1$ rows, or the zeros below the diagonal in the first $k - 1$ columns, while it creates zeros below the diagonal in column $k$. So, after $n$ steps, $P_n \cdots P_1 A$ is upper triangular and, by 2, $P_n \cdots P_1$ is orthogonal.
 
 :::
 :::
@@ -6219,17 +6562,17 @@ $$
 
 Which sign should you choose in $z = \pm|a| e_1$?
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
 Only the first entry of $a - z$ depends on the choice. What happens to it when $a$ is almost a multiple of $e_1$?
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-We have $(a - z)_1 = a_1 \mp |a|$, and all of the other entries of $a - z$ are equal to those of $a$. If $z$ has the same sign as $a_1$, then $(a - z)_1 = a_1 - \mathrm{sign}(a_1) |a|$ is the difference of two numbers with the same sign. When $a$ is almost a multiple of $e_1$ (that is, $|a| \approx |a_1|$), this suffers from cancellation, $|a - z|$ is tiny, and $v = (a - z)/|a - z|$ is inaccurate (if $a = |a| e_1$ exactly, then $a - z = 0$ and $v$ is not defined).
+If $z = \pm|a| e_1$, then $(a - z)_1 = a_1 \mp |a|$, and $(a - z)_j = a_j$ for all $j>1$. This suffers from subtractive cancellation when $|a - z|$ is tiny and $v = (a - z)/|a - z|$ becomes inaccurate.
 
-Instead, choose $z := -\mathrm{sign}(a_1) |a| e_1$ (with $\mathrm{sign}(0) := 1$). Then $(a - z)_1 = \mathrm{sign}(a_1)\big(|a_1| + |a|\big)$, there is no cancellation, and $|a - z| \geq |a| > 0$. This is what LAPACK (and therefore `qr`) does: for $A$ above, the first column $(2, 1, 0)^\top$ has positive first entry and so `qr(A).R` has $R_{11} = -\sqrt5 \approx -2.236$.
+Therefore, in practice one chooses $z := -\mathrm{sign}(a_1) |a| e_1$ so that $(a - z)_1 = \mathrm{sign}(a_1)\big(|a_1| + |a|\big)$ and there is no cancellation.
 
 :::
 :::
@@ -6240,9 +6583,37 @@ Instead, choose $z := -\mathrm{sign}(a_1) |a| e_1$ (with $\mathrm{sign}(0) := 1$
 
 Suppose that $Q\in \mathbb R^{m\times m}$ is orthogonal. Show that $B = Q^\top A Q$ has the same eigenvalues as $A$. Show that, if $A$ is symmetric, then so is $B$.
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-Since $Q_k^\top Q_k = I$, we have $R_k = Q_k^\top Q_k R_k = Q_k^\top A_k$ and so $A_{k+1} = R_k Q_k = Q_k^\top A_k Q_k$. Since $Q_k$ is square and orthogonal, $Q_k^\top = Q_k^{-1}$ and so $A_{k+1} = Q_k^{-1} A_k Q_k$ is similar to $A_k$: if $A_k v = \lambda v$ with $v \not= 0$, then $A_{k+1} (Q_k^\top v) = Q_k^\top A_k v = \lambda\, Q_k^\top v$ and $Q_k^\top v \not= 0$. Therefore $A_k$ and $A_{k+1}$ have the same eigenvalues and, by induction, so do $A_k$ and $A$. Finally, if $A_k^\top = A_k$, then $A_{k+1}^\top = Q_k^\top A_k^\top Q_k = A_{k+1}$ and so, by induction, every $A_k$ is symmetric if $A$ is.
+Suppose that $(\lambda, v)$ is an eigenpair of $A$. Then, we have 
+$$
+\begin{align}
+    B (Q^\top v) &= Q^{\top} A Q (Q^\top v) 
+    %
+    \nonumber\\&
+    %
+    = Q^{\top} A Q (Q^\top v)
+    %
+    \nonumber\\&
+    %
+    = Q^{\top} A v = \lambda (Q^\top v)
+\end{align}
+$$
+Here, we used the fact that $Q$ is orthogonal. That is, $(\lambda, Q^\top v)$ is an eigenpair of $B$.
+
+If $A$ is symmetric then 
+$$
+\begin{align}
+    B^\top &= (Q^\top A Q)^\top 
+    %
+    \nonumber\\&
+    %
+    = Q^\top A^\top Q
+    %
+    = Q^\top A Q = B
+\end{align}
+$$
+and so $B$ is symmetric.
 
 :::
 :::
@@ -6261,25 +6632,542 @@ with $Q \in \mathbb R^{m\times n}$, $q_{n+1} \in \mathbb R^m$, $R \in \mathbb R^
 2. Deduce that the solution $x$ of the least squares problem $\min|Ax - b|$ solves $Rx = z$, and that $|Ax - b| = \rho$,
 3. *Modified Gram–Schmidt* is `gram_schmidt` with `R[i, j] = Q[:, i]' * v` in place of `R[i, j] = Q[:, i]' * A[:, j]` (that is, we remove the component along $q_i$ from the updated vector $v$ rather than from $a_j$). Write a function `modified_gram_schmidt`, apply it to `[V b]` with $V$ and $b$ as in @exm-l15-gs-unstable ($d = 10$) and solve $Rx = z$ by backwards substitution. Compare the error $|x - c_{\rm exact}|$ with the methods above. What do you notice?
 
-::: {.exercise-hint .draft style="display: none;"}
+::: {.exercise-hint style="display: none;"}
 
-For 1, use @exr-l15-QR-columns and @exr-l15-qdota. For 2, use @exr-l14-qr.
+For 1, use @exr-l15-QR-columns and @exr-l15-qdota. 
+
+For 2, use @exr-l14-qr.
 
 :::
 
-::: {.exercise-solution .draft style="display: none;"}
+::: {.exercise-solution style="display: none;"}
 
-1. By @exr-l15-QR-columns, the first $n$ columns say that $a_j = \sum_{k=1}^j R_{kj} q_k$ for $j = 1, \dots, n$, that is, $A = QR$, and the last column says that $b = \sum_{k=1}^n z_k q_k + \rho q_{n+1} = Qz + \rho q_{n+1}$. Since the columns of $\begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix}$ are orthonormal (@thm-QR), @exr-l15-qdota gives $z_k = q_k \cdot b$, that is, $z = Q^\top b$.
+1. By @exr-l15-QR-columns, the first $n$ columns say that $a_j = \sum_{k=1}^j R_{kj} q_k$ for $j = 1, \dots, n$. That is, $A = QR$, and the last column says that 
+$$
+\begin{align}
+    b &= \sum_{k=1}^n z_k q_k + \rho q_{n+1} 
+    %
+    \nonumber\\&
+    %
+    = Qz + \rho q_{n+1}.
+\end{align}
+$$
+Since the columns of $\begin{pmatrix} Q \,|\, q_{n+1}\end{pmatrix}$ are orthonormal (@thm-QR), @exr-l15-qdota gives $z_k = q_k \cdot b$, that is, $z = Q^\top b$.
 
-2. The columns of $A$ are linearly independent and so, by @exr-l14-qr, $x$ solves the normal equations if and only if $Rx = Q^\top b = z$. Then $Ax - b = QRx - Qz - \rho q_{n+1} = -\rho q_{n+1}$ and so $|Ax - b| = |\rho|\,|q_{n+1}| = \rho$ (since $\rho = R_{n+1, n+1} > 0$).
+2. The columns of $A$ are linearly independent and so, by @exr-l14-qr, $x$ solves the normal equations if and only if $Rx = Q^\top b = z$. Then 
+$$
+\begin{align}
+    Ax - b &= QRx - Qz - \rho q_{n+1} 
+    %
+    \nonumber\\&
+    %
+    = -\rho q_{n+1}
+\end{align}
+$$ 
+and so $|Ax - b| = |\rho|\,|q_{n+1}| = \rho$ (since $\rho = R_{n+1, n+1} > 0$).
 
-3. For example:
+3. Modified Gram-Schmidt gives an error $|x - c_{\rm exact}| \approx 10^{-10}$, which is as good as `qr`. 
+
+This modification helps but Householder reflections are still more numerically stable.
+
+:::
+:::
+
+## Lecture 17
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-eig-defective}
+**@exr-l16-eig-defective**
+
+1. Show that $A = \big(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\big)$ does not have an eigenvalue decomposition,
+2. Let $\epsilon > 0$. Find an eigenvalue decomposition $A_\epsilon = S\Lambda S^{-1}$ of $A_\epsilon = \big(\begin{smallmatrix} 0 & 1 \\ 0 & \epsilon \end{smallmatrix}\big)$. What happens to $\kappa(S)$ as $\epsilon \to 0$?
+
+::: {.exercise-solution style="display: none;"}
+
+1. Since $A$ is upper triangular, its only eigenvalue is $0$ (twice). If $Av = 0$, then $v_2 = 0$ and so every eigenvector is a multiple of $e_1$. Therefore, there are not two linearly independent eigenvectors and no invertible $S$ with $AS = S\Lambda$.
+
+2. The eigenvalues are $0$ and $\epsilon$ with eigenvectors $(1, 0)^\top$ and $(1, \epsilon)^\top$. So $A_\epsilon = S\Lambda S^{-1}$ with
+$$
+\begin{align}
+    S = \begin{pmatrix} 1 & 1 \\ 0 & \epsilon \end{pmatrix}, 
+    %
+    \quad \Lambda = \begin{pmatrix} 0 & 0 \\ 0 & \epsilon \end{pmatrix}, 
+    %
+    \quad S^{-1} = \begin{pmatrix} 1 & -\epsilon^{-1} \\ 0 & \epsilon^{-1} \end{pmatrix}.
+\end{align}
+$$
+Since $\|S\| \geq |Se_2| \geq 1$ and $\|S^{-1}\| \geq |S^{-1}e_2| = \sqrt2\, \epsilon^{-1}$, we have $\kappa(S) \geq \sqrt 2\,\epsilon^{-1} \to \infty$ as $\epsilon \to 0$.
+
+:::
+:::
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-svd-column}
+**@exr-l16-svd-column**
+
+Find the SVD of $A = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+
+::: {.exercise-hint style="display: none;"}
+
+$U\in\mathbb R^{2\times2}$, $\Sigma \in \mathbb R^{2\times 1}$, and $V \in \mathbb R^{1\times 1}$. What are the $1\times 1$ orthogonal matrices?
+
+:::
+
+::: {.exercise-solution style="display: none;"}
+
+One SVD is
+$$
+    \begin{pmatrix} 1\\0\end{pmatrix} 
+    %
+    = \underbrace{\begin{pmatrix} 1 & 0\\ 0 & 1\end{pmatrix}}_{U} 
+    %
+    \; \underbrace{\begin{pmatrix} 1\\ 0\end{pmatrix}}_{\Sigma} 
+    %
+    \; \underbrace{\begin{pmatrix} 1\end{pmatrix}}_{V^\top},
+$$
+so the only singular value is $\sigma_1 = 1$. This makes sense as $A^TA = (1)$.
+
+The SVD is not unique: can you prove that all SVDs take the form
+$$
+\begin{align}
+    \begin{pmatrix} 1\\0\end{pmatrix} 
+    %
+    &= 
+    \begin{pmatrix} s & 0\\ 0 & t\end{pmatrix}
+    %
+    \; \begin{pmatrix} 1\\0\end{pmatrix}
+    %
+    \; (s)
+\end{align}
+$$
+where $s, t\in \{\pm1\}$?
+
+:::
+:::
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-svd-properties}
+**@exr-l16-svd-properties**
+
+Let $A = U\Sigma V^\top$ be an SVD of $A \in \mathbb R^{m\times n}$.
+
+1. Show that $AA^\top = U(\Sigma\Sigma^\top)U^\top$. Deduce that the columns of $V$ are eigenvectors of $A^\top A$ and the columns of $U$ are eigenvectors of $AA^\top$,
+2. Show that $\|A\| = \sigma_1$,
+3. Suppose that $A \in \mathbb R^{n\times n}$ is invertible. Show that $\sigma_n > 0$, that $A^{-1} = V \Sigma^{-1} U^\top$ and that $\kappa(A) = \frac{\sigma_1}{\sigma_n}$,
+4. Suppose that $m \geq n$ and that $A$ has linearly independent columns. Show that $\kappa(A^\top A) = (\frac{\sigma_1}{\sigma_n})^2$, 
+5. Show that the rank of $A$ is the number of non-zero singular values,
+6. Suppose that $A$ is symmetric with eigenvalues $\lambda_1, \dots, \lambda_n$. Show that the singular values of $A$ are $|\lambda_1|, \dots, |\lambda_n|$ (in decreasing order).
+
+Check 2 and 3 with `opnorm`, `cond` and `svdvals` for $A = \begin{pmatrix} 1 & 100 \\ 0 & 2 \end{pmatrix}$.
+
+::: {.exercise-hint style="display: none;"}
+
+For 2, use that $|Ux| = |x|$ and $|V^\top x| = |x|$ for orthogonal $U$, $V$, and @exr-l13-norms. 
+
+For 6, start from $A = P\Lambda P^\top$ (@thm-l16-spectral).
+:::
+
+::: {.exercise-solution style="display: none;"}
+
+1. Since $V^\top V = I$, we have 
+$$
+\begin{align}
+    AA^\top &= U\Sigma V^\top V \Sigma^\top U^\top 
+    %
+    \nonumber\\&
+    %
+    = U(\Sigma\Sigma^\top)U^\top
+\end{align}
+$$ 
+and $\Sigma\Sigma^\top \in \mathbb R^{m\times m}$ is diagonal. Similarly, $A^\top A = V(\Sigma^\top\Sigma)V^\top$. As in @exr-l13-norms, the columns of $U$ and $V$ are therefore eigenvectors of $AA^\top$ and $A^\top A$ with eigenvalues $\sigma_j^2$ (or $0$).
+
+2. For all $x$, let $y := V^\top x$, so that $|y| = |x|$. Then $|Ax| = |U\Sigma y| = |\Sigma y|$ and, as $x$ runs over all non-zero vectors, so does $y$. Therefore $\|A\| = \|\Sigma\| = \sigma_1$ (as for diagonal matrices in @exr-l13-norms: $|\Sigma y|^2 = \sum_{j \leq r} \sigma_j^2 y_j^2 \leq \sigma_1^2 |y|^2$ with equality for $y = e_1$).
+
+3. We know $\det U = \det V = 1$ and the determinant of diagonal matrices is the product of the diagonal so 
+$$
+\begin{align}
+    |\det A| 
+    %
+    &= |\det U|\, |\det \Sigma|\, |\det V|
+    %
+    \nonumber\\&
+    %
+    = \sigma_1 \cdots \sigma_n \not= 0
+\end{align}
+$$ 
+and so $\sigma_n > 0$. Moreover, 
+$$
+\begin{align}
+    (V\Sigma^{-1}U^\top)(U\Sigma V^\top) = V\Sigma^{-1}\Sigma V^\top = I.
+\end{align}
+$$ 
+The argument of 2 gives $\|A^{-1}\| = \|\Sigma^{-1}\| = \max_j \sigma_j^{-1} = \sigma_n^{-1}$. Therefore $\kappa(A) = \sigma_1/\sigma_n$.
+
+4. By 1, $A^\top A = V\,\mathrm{diag}(\sigma_1^2, \dots, \sigma_n^2)\,V^\top$, which is an SVD of $A^\top A$ (and $\sigma_n > 0$ since $A^\top A$ is invertible). By 3, $\kappa(A^\top A) = \sigma_1^2/\sigma_n^2$.
+
+5. Since $U$ and $V$ are invertible, $\mathrm{rank}\, A = \mathrm{rank}\, \Sigma$, which is the number of non-zero diagonal entries of $\Sigma$.
+
+6. By @thm-l16-spectral, $A = \sum_i \lambda_i v_i v_i^\top$. Let $s_i := \mathrm{sign}(\lambda_i)$ (with $\mathrm{sign}(0) := 1$). Then $A = \sum_i |\lambda_i| (s_i v_i) v_i^\top = \tilde P |\Lambda| P^\top$ where $\tilde P := \begin{pmatrix} s_1v_1 | \cdots | s_nv_n\end{pmatrix}$ is orthogonal. After reordering so that the $|\lambda_i|$ are decreasing, this is an SVD. 
+
+:::
+:::
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-svd-hand}
+**@exr-l16-svd-hand**
+
+Compute (by hand) an SVD of
+$$
+\begin{align}\nonumber
+    \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} \qquad \text{and} \qquad
+    \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix},
+\end{align}
+$$
+and check your answers with `svd`. (The second one has no eigenvalue decomposition (@exr-l16-eig-defective), but it does have an SVD.)
+
+::: {.exercise-hint style="display: none;"}
+
+Find the eigenvalues and orthonormal eigenvectors $v_j$ of $A^\top A$, and then $u_j = Av_j/\sigma_j$.
+
+:::
+
+::: {.exercise-solution style="display: none;"}
+
+1. $A^\top A = \big(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\big)$ has eigenvalues $2$ and $0$ with eigenvectors $v_1 = \frac{1}{\sqrt2}(1,1)^\top$ and $v_2 = \frac{1}{\sqrt2}(1,-1)^\top$. Therefore, $\sigma_1 = \sqrt2$, $\sigma_2 = 0$, $u_1 = Av_1/\sqrt2 = e_1$, and we complete with $u_2 = e_2$:
+$$
+    \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix} 
+    %
+    = \underbrace{\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}}_{U} \; 
+    %
+    \underbrace{\begin{pmatrix} \sqrt2 & 0 \\ 0 & 0 \end{pmatrix}}_{\Sigma} \;
+    %
+    \underbrace{\frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}}_{V^\top}.
+$$
+
+2. $A^\top A = \big(\begin{smallmatrix} 0 & 0 \\ 0 & 1 \end{smallmatrix}\big)$ has eigenvalues $1$ and $0$ with eigenvectors $v_1 = e_2$ and $v_2 = e_1$. So $\sigma_1 = 1$, $\sigma_2 = 0$, $u_1 = Ae_2 = e_1$ and $u_2 = e_2$:
+$$
+    \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+$$
+(You may have "seen" that this is a correct solution without any calculation.)
+
+:::
+:::
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-nearest-singular}
+**@exr-l16-nearest-singular**
+
+Suppose that $A \in \mathbb R^{n\times n}$ is invertible. Show that 
+$$
+\begin{align}
+    \sigma_n = \min_{\substack{B\in\mathbb R^{n\times n}:\\ B\text{ singular}}} \|A - B\|.
+\end{align}
+$$
+That is, $\sigma_n$ gives the distance from $A$ to the nearest singular matrix. Deduce that
+$$
+\begin{align}\nonumber
+    \frac{1}{\kappa(A)} = \min_{\substack{B\in\mathbb R^{n\times n}:\\ B\text{ singular}}} \frac{\|A - B\|}{\|A\|}.
+\end{align}
+$$
+That is, ill-conditioned matrices are close to singular, relative to their size.
+
+::: {.exercise-solution style="display: none;"}
+
+$B \in \mathbb R^{n\times n}$ is singular if and only if $\mathrm{rank}\, B \leq n - 1$. By @thm-l16-eckart-young with $k = n - 1$, the minimum is $\sigma_n$ (attained at $B = A_{n-1}$). Dividing by $\|A\| = \sigma_1$ and using $\kappa(A) = \sigma_1/\sigma_n$ (@exr-l16-svd-properties) gives the result.
+
+:::
+:::
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-rank-one}
+**@exr-l16-rank-one**
+
+Let $A = U\Sigma V^T$ be an SVD of $A \in \mathbb R^{m\times n}$ and let $u_j$ and $v_j$ be the $j^\text{th}$ columns of $U$ and $V$, respectively.
+
+1. Fill in the "$\cdots$" in @eq-svd-rank-one-sum: show that $A = \sum_{j=1}^r \sigma_j u_j v_j^T$.
+2. Show that $A_k$ defined in @eq-svd-low-rank has rank $\leq k$.
+3. How many numbers do we need to store in order to store $A_k$?
+
+::: {.exercise-solution style="display: none;"}
+
+1. The only non-zero entries of $\Sigma$ are $\Sigma_{jj} = \sigma_j$ for $j \leq r$, so the $j^\text{th}$ column of $U\Sigma$ is $\sigma_j u_j$ for $j\leq r$ and $0$ for $j > r$. Since row $j$ of $V^\top$ is $v_j^\top$,
+$$
+\begin{align}
+    A &= (U\Sigma)V^\top 
+    %
+    \nonumber\\&
+    %
+    = \sum_{j=1}^n (U\Sigma)_{\bullet,j} v_j^\top 
+    %
+    \nonumber\\&
+    %
+    = \sum_{j=1}^r \sigma_j u_j v_j^\top.
+\end{align}
+$$
+2. For any $x$, $A_k x = \sum_{j=1}^k \sigma_j (v_j^\top x) u_j$ which belongs to the span of $\{u_1, \dots, u_k\}$. That is, the range of $A_k$ has dimension $\leq k$.
+3. We need $\sigma_1,\dots,\sigma_k$, and $u_1, \dots, u_k \in \mathbb R^m$ and $v_1,\dots,v_k\in\mathbb R^n$: that is $k(m+n+1)$ numbers instead of $mn$.
+
+:::
+:::
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-svd-exists .difficult}
+**@exr-l16-svd-exists**
+
+In the notes, we assumed that every $A \in \mathbb R^{m\times n}$ has an SVD. Prove this.
+
+::: {.exercise-hint style="display: none;"}
+
+$A^\top A$ is symmetric and so has an orthonormal basis of eigenvectors $v_1, \dots, v_n$ with eigenvalues $\lambda_1 \geq \dots \geq \lambda_n \geq 0$. Let $\sigma_j := \sqrt{\lambda_j}$ and consider $u_j := A v_j / \sigma_j$ for $\sigma_j > 0$.
+
+:::
+
+::: {.exercise-solution style="display: none;"}
+
+Let $v_1, \dots, v_n$ and $\lambda_j$ be as in the hint ($\lambda_j \geq 0$ since $\lambda_j |v_j|^2 = v_j^\top A^\top Av_j = |Av_j|^2$). For $\sigma_j > 0$, the vectors $u_j := Av_j/\sigma_j$ are orthonormal:
+$$
+\begin{align}
+    u_i^\top u_j 
+    %
+    &= \frac{v_i^\top A^\top A v_j}{\sigma_i\sigma_j} 
+    %
+    \nonumber\\&
+    %
+    = \frac{\lambda_j v_i^\top v_j}{\sigma_i \sigma_j} 
+    %
+    = \delta_{ij}.
+\end{align}
+$$
+We can extend to an orthonormal basis $u_1, \dots, u_m$ of $\mathbb R^m$. If $\sigma_j = 0$ then $|Av_j|^2 = \lambda_j = 0$ and so $Av_j = 0$. Therefore, $Av_j = \sigma_j u_j$ for all $j$ and so $AV = U\Sigma$ where $U = (u_1 |\cdots | u_m)$, $V = (v_1| \cdots |v_n)$ and $\Sigma \in \mathbb R^{m\times n}$ is diagonal with entries $\sigma_j$. Since $V$ is orthogonal, $A = U\Sigma V^T$.
+
+:::
+:::
+
+<!-- L17 -->
+::: {.exercise-box #bank-exr-l16-pseudoinverse}
+**@exr-l16-pseudoinverse**
+
+Let $A \in \mathbb R^{m\times n}$ ($m \geq n$) have linearly independent columns and reduced SVD $A = U\Sigma V^\top$ (with $U \in \mathbb R^{m\times n}$, $U^\top U = I$ and $\Sigma = \mathrm{diag}(\sigma_1, \dots, \sigma_n)$).
+
+1. Show that the pseudoinverse (Lecture 15) is $A^+ = (A^\top A)^{-1}A^\top = V\Sigma^{-1}U^\top$,
+2. Deduce that the solution of the least squares problem $\min|Ax - b|$ is
+$$
+\begin{align}\nonumber
+    x = \sum_{j=1}^n \frac{u_j \cdot b}{\sigma_j}\, v_j,
+\end{align}
+$$
+3. Suppose that $b$ is perturbed to $b + \delta b$. Show that $|\delta x| \leq |\delta b| / \sigma_n$. Which components of $\delta b$ are amplified the most?
+
+::: {.exercise-solution style="display: none;"}
+
+1. $A^\top A = V\Sigma U^\top U \Sigma V^\top = V\Sigma^2V^\top$ and so $(A^\top A)^{-1} = V\Sigma^{-2}V^\top$ (since $V$ is square and orthogonal and $\sigma_n > 0$). Then 
+$$
+\begin{align}
+    (A^\top A)^{-1}A^\top 
+    %
+    &= V\Sigma^{-2}V^\top V\Sigma U^\top 
+    %
+    \nonumber\\&
+    %
+    = V\Sigma^{-1}U^\top.
+\end{align}
+$$
+
+2. $x = A^+b = V\Sigma^{-1}U^\top b$. The vector $U^\top b$ has entries $u_j \cdot b$ and multiplying by $\Sigma^{-1}$ divides the $j$-th entry by $\sigma_j$. Finally, multiplying by $V$ gives the equation in the question.
+
+3. We have 
+$$
+\begin{align}
+    \delta x &= A^+\delta b 
+    %
+    \nonumber\\&
+    %
+    = \sum_j \frac{u_j\cdot\delta b}{\sigma_j} v_j
+\end{align}
+$$ 
+and so 
+$$
+\begin{align}
+    |\delta x|^2 &= \sum_j \frac{(u_j \cdot \delta b)^2}{\sigma_j^2} 
+    %
+    \nonumber\\&
+    %
+    \leq \frac{1}{\sigma_n^2}\sum_j (u_j\cdot\delta b)^2 
+    %
+    \nonumber\\&
+    %
+    \leq \frac{|\delta b|^2}{\sigma_n^2}.
+\end{align}
+$$
+Here, we used the fact that $u_1, \dots, u_n$ are orthonormal. 
+
+The component of $\delta b$ along $u_n$ is amplified the most, by a factor $1/\sigma_n$.
+
+:::
+:::
+
+## Lecture 18
+
+<!-- L18 -->
+::: {.exercise-box #bank-exr-l16-rgb-shapes}
+**@exr-l16-rgb-shapes**
+
+Consider the following images:
+
+<details><summary>Code</summary>
+
 ```julia
-Q̃, R̃ = modified_gram_schmidt([V b])
-x = UpperTriangular(R̃[1:end-1, 1:end-1]) \ R̃[1:end-1, end]
-norm(x - c)
+[img[15], img[16]]
 ```
-gives an error of about $10^{-10}$, which is as good as `qr` (compared to about $10^{-2}$ for modified Gram–Schmidt with $Rx = Q^\top b$, and for the normal equations). The vector $z$ is computed by the same process as $R$, so the errors from the loss of orthogonality of $Q$ cancel, and we never use $Q$ at all (Björck, 1967). Here $b = Vc$ is in the range of $V$, so the last column of $\begin{pmatrix} V \,|\, b\end{pmatrix}$ is linearly dependent on the others in exact arithmetic ($\rho = 0$); in floating point arithmetic, $\rho$ is tiny but non-zero, and $q_{n+1}$ is never used.
+</details>
+
+
+<table><tbody><tr><td style='text-align:center;vertical-align:middle; margin: 0.5em;border:1px #90999f solid;border-collapse:collapse'><img style='max-width: 100px; max-height:100px;display:inline' src="data:image/png;base64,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"></td><td style='text-align:center;vertical-align:middle; margin: 0.5em;border:1px #90999f solid;border-collapse:collapse'><img style='max-width: 100px; max-height:100px;display:inline' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAACcCAYAAACKuMJNAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAA/tJREFUeAHtwcFrHQYBx/Fv2t9rEsjgIbUe1mEPQfQ69N5LYbfdRoc77ORFpCc9VojePA1R3K0HheJfMOilG17UdBMvbhBwgwSW7FEzt/iS9CXPf2CMJfB+r+/x/XwC3AZuI83e4wC3gV8iFQSpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEXhEgLcBTbRLEw2Nni4tsbOaMSyCZcQ4MfAK2gWjjc22B4O2RmNWDZBKgpSUZCKglQUpKIgFQWpKCyZwyEcDlloJ98+Y/zCMzjmuTaYDDj/9JyzyRnfVFgyD96E396Dayyoczg/f8ru2iFMeK69tPsSX7z+BZ/tfsY3FZbM50P41i24DwxYQE/g4A9n/OLXZ/zvJs+1AQOu5ioXEZbQdeAOsMYCGsHHf4H1MUspSEVBKgpSUZCKglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKglQUpKJQdM4V3udlRlxnVnZ2YPQOPAIGLKAncHAE43eBD5md6yN4+X24ck5TKDrlGlvc5+/cYchsjN45ZLx9ws+5wQorLJyjMc/2n/L0V9+BQZiJQ+BHj+DPr8HaMU2h7BkD7rLGPWbjrTce8sG9f/A2b7PKKgvnvb+xu7XF6w8esHvzJjPxFvCva8xDmIMhcIvZGA4/Z/3WPt9lyhoL6KMxDPbIzQncYjaGzE2QioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqSjMxSFwyGwcwngMB5/AdJWFs78P0ynLKlzSM+CYizkGzoAJf+SY3zELE0acbY85/tmrcLLCwhmPOVlfZ7qywjIKl3AKbAG/52LOgA+Af/MK22wyCzv8icMffMhrv7nP1bMBi2i8vs7BjRsso3AJ58A2lzdikx02mY2/wvURj+7cAdbQ8yVIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKwlIaA58Aq+irDJmXsGwmV+H4n8CrwAr6CpOfsjL9HpysMOXypidTptMpFxGWzcO7sP1D9DV2NnnxhROOfjLkP/8dc1l74z0mBxMuIiybnU3Y2URfb+P7HzN5bxU+5dKOOOKiglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKQtU58ATN35df7nNyMqYtVJ0CW8AVNF97e1PglLZQd4rmbzplLoJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakowGOkjsf/By5o2PSO5dOAAAAAAElFTkSuQmCC"></td></tr></tbody></table><div><small>(a vector displayed as a row to save space)</small></div>
+
+1. What do the RGB channels look like?
+2. How quickly do you expect the singular values to decay?
+3. For which image can we use a lower rank approximation?
+:::
+
+<!-- L18 -->
+::: {.exercise-box #bank-exr-l16-lsa name="Latent semantic analysis"}
+**@exr-l16-lsa**
+
+Given $n$ documents which use $m$ different words, the *document–term matrix* $A \in \mathbb R^{m\times n}$ has entries $A_{ij} :=$ the proportion of the words in document $j$ which are equal to word $i$. Documents about similar things have similar columns. *Latent semantic analysis* (LSA) compares documents using the truncated SVD $A_k = U_k\Sigma_kV_k^\top$: the columns $u_1, \dots, u_k$ of $U_k$ are "topics" (combinations of words) and document $j$ is represented by the $j$-th column of $\Sigma_k V_k^\top \in \mathbb R^{k\times n}$ (its coordinates with respect to these topics).
+
+1. Form the document–term matrix $A \in \mathbb R^{8\times 4}$ for the four documents "the quick brown fox", "jumped over the", "lazy dog" and "the quick brown fox jumped over the lazy dog",
+2. Show that $\mathrm{rank}\, A = 3$, so that $\sigma_4 = 0$. Why?
+3. Compute the SVD of $A$ with `svd` and plot the four documents in the plane, using the two rows of $\Sigma_2 V_2^\top$ as coordinates. Which documents are close to each other?
+4. In last year's assignment [A9: Latent Semantic Analysis](https://jack.thomaslabs.co.uk/teaching/Math5485-Fall-2025/A9.html), the same is done for classic books from Project Gutenberg (Frankenstein, Dracula, Edgar Allan Poe, Sherlock Holmes, Shakespeare, ...). Work through it: can the SVD tell the authors apart?
+
+::: {.exercise-solution style="display: none;"}
+
+1. With the words ordered as (the, quick, brown, fox, jumped, over, lazy, dog),
+$$
+A = \frac{1}{36}\begin{pmatrix}
+9 & 12 & 0 & 8 \\
+9 & 0 & 0 & 4 \\
+9 & 0 & 0 & 4 \\
+9 & 0 & 0 & 4 \\
+0 & 12 & 0 & 4 \\
+0 & 12 & 0 & 4 \\
+0 & 0 & 18 & 4 \\
+0 & 0 & 18 & 4
+\end{pmatrix}.
+$$
+
+2. Document 4 is documents 1–3 put together: $a_4 = \frac{4a_1 + 3a_2 + 2a_3}{9}$. The first three columns are linearly independent and so $\mathrm{rank}\, A = 3$ and, by @exr-l16-svd-properties, exactly three singular values are non-zero.
+
+3. Up to signs (which depend on the computation), the columns of $\Sigma_2V_2^\top$ are approximately $(0.22, -0.29)$, $(0.29, -0.41)$, $(0.57, 0.41)$ and $(0.32, -0.17)$. Documents 1 and 2 are close (they share "the"), document 3 is far from both, and document 4 lies in between (it is a weighted average of the other three).
+
+:::
+:::
+
+<!-- L18 -->
+::: {.exercise-box #bank-exr-l16-pca-small name="Principal component analysis"}
+**@exr-l16-pca-small**
+
+Suppose we have $N$ data points $x_1, \dots, x_N \in \mathbb R^d$ with mean $\bar x := \frac1N \sum_i x_i$, and let $X \in \mathbb R^{N\times d}$ be the *centred* data matrix, whose $i$-th row is $(x_i - \bar x)^\top$. For a unit vector $v$, the spread of the data in the direction $v$ is $\sum_{i} \big((x_i - \bar x)\cdot v\big)^2 = |Xv|^2$ and, by @exr-l16-svd-properties, this is largest for $v = v_1$, the first right singular vector of $X$. The right singular vectors $v_1, v_2, \dots$ of $X$ are the *principal components* of the data, and the *variance* of the data in the direction $v_j$ is $\sigma_j^2/(N-1)$.
+
+Consider the $N = 4$ points $x_1 = (5, 4)$, $x_2 = (-1, -2)$, $x_3 = (3, 0)$ and $x_4 = (1, 2)$ in $\mathbb R^2$.
+
+1. Compute $\bar x$ and the centred data matrix $X \in \mathbb R^{4\times 2}$,
+2. Compute $X^\top X$ and its eigenvalues and eigenvectors. Hence find the singular values $\sigma_1 \geq \sigma_2$ of $X$ and the principal components $v_1$, $v_2$ (@thm-svd-ATA),
+3. Sketch the points, the mean $\bar x$ and the principal components. What are the variances in the directions $v_1$ and $v_2$?
+4. Replace each point by its projection $\bar x + \big((x_i - \bar x)\cdot v_1\big) v_1$ onto the line $\bar x + \mathrm{span}\{v_1\}$. Show that the sum of the squared distances moved is $\sigma_2^2$,
+5. Check your answers with `svd`.
+
+::: {.exercise-hint style="display: none;"}
+
+For 2, the columns of $V$ are eigenvectors of $X^\top X$ with eigenvalues $\sigma_j^2$ (@exr-l16-svd-properties).
+
+For 5, `data = [5 4; -1 -2; 3 0; 1 2]`, `X = data .- sum(data, dims = 1) / 4` and `F = svd(X)`.
+
+:::
+
+::: {.exercise-solution style="display: none;"}
+
+1. $\bar x = (2, 1)$ and
+$$
+X = \begin{pmatrix} 3 & 3 \\ -3 & -3 \\ 1 & -1 \\ -1 & 1 \end{pmatrix}.
+$$
+
+2. $X^\top X = \begin{pmatrix} 20 & 16 \\ 16 & 20 \end{pmatrix}$, which has eigenvalues $36$ (eigenvector $(1,1)$) and $4$ (eigenvector $(1,-1)$). So $\sigma_1 = 6$, $\sigma_2 = 2$, $v_1 = \frac{1}{\sqrt2}(1, 1)$ and $v_2 = \frac{1}{\sqrt2}(1, -1)$.
+
+3. The points $x_1$, $x_2$ lie on the line through $\bar x$ in the direction $v_1$, at distance $3\sqrt2$ on either side of $\bar x$, and $x_3$, $x_4$ lie on the line through $\bar x$ in the direction $v_2$, at distance $\sqrt2$. The variances are $\sigma_1^2/3 = 12$ and $\sigma_2^2/3 = \frac43$.
+
+4. $(x_i - \bar x)\cdot v_1 = 3\sqrt2, -3\sqrt2, 0, 0$, so $x_1$ and $x_2$ do not move and $x_3$, $x_4$ both move to $\bar x = (2,1)$, a distance $\sqrt 2$ each. The sum of the squared distances is $2 + 2 = 4 = \sigma_2^2$.
+
+:::
+:::
+
+<!-- L18 -->
+::: {.exercise-box #bank-exr-l16-pca}
+**@exr-l16-pca**
+
+Let $X \in \mathbb R^{N\times d}$ be a centred data matrix with SVD $X = U\Sigma V^\top$, and let $V_k \in \mathbb R^{d\times k}$ hold the first $k$ columns of $V$.
+
+1. Show that the sum of the squared distances from the (centred) data points to $\mathrm{span}\{v_1, \dots, v_k\}$ is $\|X - XV_kV_k^\top\|_{\rm F}^2 = \sum_{j > k}\sigma_j^2$,
+2. Show that $\frac{1}{N-1}X^\top X$ (the *covariance matrix* of the data) has eigenvectors $v_j$ and eigenvalues $\sigma_j^2/(N-1)$,
+3. Why do we centre the data first? What is $v_1$ if we use the uncentred data in @exr-l16-pca-small?
+
+::: {.exercise-hint style="display: none;"}
+
+For 1, the distance from a point $y$ to the subspace is $|y - V_kV_k^\top y|$, and $XV_kV_k^\top = \sum_{j\leq k}\sigma_j u_j v_j^\top$. 
+
+For 2, use @exr-l16-svd-properties.
+
+:::
+
+::: {.exercise-solution style="display: none;"}
+
+1. The $i$-th row of $XV_kV_k^\top$ is $(V_kV_k^\top y_i)^\top$ where $y_i := x_i - \bar x$, which is the orthogonal projection of $y_i$ onto $\mathrm{span}\{v_1, \dots, v_k\}$. So the sum of the squared distances is 
+$$
+\begin{align}
+    \sum_i |y_i - V_kV_k^\top y_i|^2 = \|X - XV_kV_k^\top\|_{\rm F}^2.
+\end{align}
+$$
+Since $Xv_j = \sigma_j u_j$, we have $XV_kV_k^\top = \sum_{j \leq k} \sigma_j u_j v_j^\top$ and so $X - XV_kV_k^\top = \sum_{j > k}\sigma_j u_jv_j^\top$. The squared Frobenius norm is the sum of the squared entries, and $\|M\|_{\rm F}^2 = \mathrm{Tr}(M^\top M)$; here $M^\top M = \sum_{j>k}\sigma_j^2 v_jv_j^\top$ (as $u_i\cdot u_j = \delta_{ij}$), whose trace is $\sum_{j>k}\sigma_j^2$ (as $|v_j| = 1$).
+
+2. By @exr-l16-svd-properties, $X^\top X = V(\Sigma^\top\Sigma)V^\top$, so $X^\top X v_j = \sigma_j^2 v_j$.
+
+3. Without centring, the direction of largest $\sum_i (x_i\cdot v)^2$ is dominated by the mean: if the mean is far from the origin, $v_1 \approx \bar x/|\bar x|$, which says where the data is rather than how it varies.
+:::
+:::
+
+<!-- L18 -->
+::: {.exercise-box #bank-exr-l16-own-images}
+**@exr-l16-own-images**
+
+Download this notebook and play around with your own images!
+:::
+
+<!-- L18 -->
+::: {.exercise-box #bank-exr-l18-bayes}
+**@exr-l18-bayes**
+
+Suppose that a drawing $x$ of the digit $d$ is a point of the subspace $\mathrm{span}\{u_1, \dots, u_k\}$ of $d$ plus noise, so that its probability density is
+$$
+\begin{align}\nonumber
+    p(x \mid d) = c\, e^{-r_d^2/2\tau^2},
+\end{align}
+$$
+where $r_d$ is the distance from $x$ to the subspace of $d$ and the constant $c$ is the same for every $d$.
+
+1. Recall *Bayes' rule*: $P(d \mid x) = \frac{p(x\mid d)\, P(d)}{\sum_{e} p(x \mid e)\, P(e)}$. Show that, if every digit is equally likely ($P(d) = \frac1{10}$), then
+$$
+\begin{align}\nonumber
+    P(d \mid x) = \frac{e^{-r_d^2/2\tau^2}}{\sum_{e=0}^9 e^{-r_e^2/2\tau^2}},
+\end{align}
+$$
+2. Show that $P(d\mid x) / P(e \mid x) = e^{-(r_d^2 - r_e^2)/2\tau^2}$. What happens to $P(d\mid x)$ as $\tau \to 0$ and as $\tau \to \infty$?
+3. For the residuals $3.03, 5.04, 5.98, 6.11, 6.14, 6.22, 6.24, 6.26, 6.82, 6.92$ and $\tau = 1.15$, compute $P(d \mid x)$ for the two digits with the smallest residuals. Compare with $\frac{1/r_d}{\sum_e 1/r_e}$,
+4. How does the formula change if some digits are more common than others?
+
+::: {.exercise-solution style="display: none;"}
+
+1. The constant $c$ and $P(d) = \frac{1}{10}$ appear in every term of the numerator and the denominator, so they cancel.
+2. As $\tau \to 0$, every $P(e\mid x)/P(d \mid x) \to 0$ for $e \neq d$, where $d$ has the smallest residual (assuming it is unique), so $P(d \mid x) \to 1$: the classifier is always certain. As $\tau \to \infty$, every ratio $\to 1$, so $P(d \mid x) \to \frac{1}{10}$ for every $d$: it is never sure.
 
 :::
 :::

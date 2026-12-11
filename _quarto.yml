@@ -2,6 +2,7 @@ project:
   type: book
   output-dir: _book
   pre-render: julia --startup-file=no --project=extras extras/run-collect-exercises.jl   # rebuilds exercises/exercises.qmd
+  post-render: julia --startup-file=no extras/make-404.jl   # 404.html (from 404.qmd) with the book's sidebar
   resources:
     - /vendor/   # (leading / = only the project's own vendor/, else Quarto nests _book-private into _book) local copies of the CDN files (MathJax, jQuery, ...), see extras/offline-fallback.html
 
@@ -52,6 +53,8 @@ book:
       - lectures/L14.ipynb
       - lectures/L15.ipynb
       - lectures/L16.ipynb
+      - lectures/L17.ipynb
+      - lectures/L18.ipynb
       
     - exercises/bank.ipynb
 
@@ -132,6 +135,7 @@ format:
       - extras/tags.html
       - extras/timer.html
       - extras/theorem-titles.html
+      - extras/visitors.html   # visitor counter under "Edit this page" (server: thomaslabs.co.uk/digits/visit.php)
     code-tools:
       source: true           
       toggle: true

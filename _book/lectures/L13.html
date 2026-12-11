@@ -383,6 +383,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">QR factorisations</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Singular value decomposition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">SVD examples</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -547,6 +559,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
 
           <span class="banner-item" data-date="2026-12-01">Lecture 16: QR factorisation online</span>
 
@@ -1144,7 +1158,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L01.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L13.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear systems of equations</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Linear systems of equations</span></h1>
-<p class="subtitle lead">Lecture 13: Chapter 5: Linear systems of equations</p>
+<p class="subtitle lead">Lecture 13: Chapter 5: Numerical Linear Algebra</p>
 </div>
 
 
@@ -1289,7 +1303,28 @@ x \\ y \\ z
 \end{pmatrix}
 \end{align*}
 \]</span></p></li>
-<li><p>The determinant of <span class="math inline">\(A\)</span> is non-zero.</p></li>
+<li><p>The determinant of <span class="math inline">\(A\)</span> is non-zero: Expanding along the first row, <span class="math display">\[
+\begin{align}
+\det A = 3\big((-1)(1) - (-1)(1)\big) + \big(1 - 0\big) + \big(1 - 0\big) = 2 \not= 0.
+\end{align}
+\]</span> Therefore <span class="math inline">\(A\)</span> is invertible and <span class="math inline">\(A x = b\)</span> has exactly one solution <span class="math inline">\(x = A^{-1} b\)</span>.</p></li>
+<li><p>The cofactors <span class="math inline">\(C_{ij} = (-1)^{i+j} M_{ij}\)</span> (where <span class="math inline">\(M_{ij}\)</span> is the determinant after deleting row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>) are <span class="math display">\[
+\begin{align*}
+C
+=
+\begin{pmatrix}
+     0 &amp; -1 &amp; 1 \\
+     2 &amp; 3 &amp; -3 \\
+     2 &amp; 4 &amp; -2
+\end{pmatrix}
+\end{align*}
+\]</span> and <span class="math inline">\([A^{-1}]_{ij} = C_{ji} / \det A\)</span>, so <span class="math display">\[
+\begin{align*}
+A^{-1} = \frac12 \begin{pmatrix} 0 &amp; 2 &amp; 2 \\ -1 &amp; 3 &amp; 4 \\ 1 &amp; -3 &amp; -2 \end{pmatrix}
+= \begin{pmatrix} 0 &amp; 1 &amp; 1 \\ -\tfrac12 &amp; \tfrac32 &amp; 2 \\ \tfrac12 &amp; -\tfrac32 &amp; -1 \end{pmatrix}.
+\end{align*}
+\]</span></p></li>
+<li><p><span class="math inline">\(x = A^{-1} b = (3, 4, -4)^\top\)</span>. Check: <span class="math inline">\(9 - 4 - 4 = 1\)</span>, <span class="math inline">\(3 - 4 + 4 = 3\)</span>, <span class="math inline">\(4 - 4 = 0\)</span>.</p></li>
 </ol>
 </div>
 </div>
@@ -1561,6 +1596,39 @@ x \\ y \\ z
     3x + 3y &amp;= 6
 \end{align*}
 \]</span></p>
+<div class="exercise-solution" style="display: none;">
+<p><em>(i)</em> <span class="math display">\[
+\begin{align*}
+    \begin{pmatrix} 1 &amp; -1 &amp; 2 &amp;|&amp; -8\\ 2 &amp; -2 &amp; 3 &amp;|&amp; -20\\ 0 &amp; 0 &amp; 1 &amp;|&amp; 0\end{pmatrix}
+    %
+    &amp;\stackrel{\mathbf r_2 \to \mathbf r_2 - 2\mathbf r_1}{\longrightarrow}
+    \begin{pmatrix} 1 &amp; -1 &amp; 2 &amp;|&amp; -8\\ 0 &amp; 0 &amp; -1 &amp;|&amp; -4\\ 0 &amp; 0 &amp; 1 &amp;|&amp; 0\end{pmatrix}
+    %
+    \nonumber\\&amp;
+    %
+    \stackrel{\mathbf r_3 \to \mathbf r_3 + \mathbf r_2}{\longrightarrow}
+    \begin{pmatrix} 1 &amp; -1 &amp; 2 &amp;|&amp; -8\\ 0 &amp; 0 &amp; -1 &amp;|&amp; -4\\ 0 &amp; 0 &amp; 0 &amp;|&amp; -4\end{pmatrix}.
+\end{align*}
+\]</span> The last row reads <span class="math inline">\(0 = -4\)</span> and the system is inconsistent: there is no solution. The matrix is singular.</p>
+<p><em>(ii)</em> <span class="math display">\[
+\begin{align*}
+    \begin{pmatrix} 1 &amp; -1 &amp; 1 &amp;|&amp; 4\\ 0 &amp; 2 &amp; -1 &amp;|&amp; -2\\ 3 &amp; 3 &amp; 0 &amp;|&amp; 6\end{pmatrix}
+    %
+    &amp;\stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_1}{\longrightarrow}
+    %
+    \begin{pmatrix} 1 &amp; -1 &amp; 1 &amp;|&amp; 4\\ 0 &amp; 2 &amp; -1 &amp;|&amp; -2\\ 0 &amp; 6 &amp; -3 &amp;|&amp; -6\end{pmatrix}
+    %
+    \nonumber\\&amp;
+    \stackrel{\mathbf r_3 \to \mathbf r_3 - 3\mathbf r_2}{\longrightarrow}
+    \begin{pmatrix} 1 &amp; -1 &amp; 1 &amp;|&amp; 4\\ 0 &amp; 2 &amp; -1 &amp;|&amp; -2\\ 0 &amp; 0 &amp; 0 &amp;|&amp; 0\end{pmatrix}.
+\end{align*}
+\]</span> The last row reads <span class="math inline">\(0 = 0\)</span>: the system is consistent but underdetermined and there are infinitely many solutions. The general solution is given by <span class="math display">\[
+\begin{align}
+    (x,y,z) = (3,-1,0) + t\big(-\tfrac12, \tfrac12, 1\big)
+\end{align}
+\]</span> for any <span class="math inline">\(t \in \mathbb R\)</span>.</p>
+<p>In both cases elimination produces a zero pivot that cannot be removed by swapping rows. Whether there is no solution or infinitely many depends on the right-hand side.</p>
+</div>
 </div>
 <p>See also the exercises in <span class="citation" data-cites="Burden">Burden et al. (<a href="../references.html#ref-Burden" role="doc-biblioref">2016</a>)</span> (pg. 372).</p>
 <p>Notice that, if <span class="math inline">\(A\)</span> is invertible, then by doing row operations we get</p>
@@ -1618,6 +1686,23 @@ x \\ y \\ z
     \end{pmatrix}
 \end{align*}
 \]</span></p>
+<div class="exercise-solution" style="display: none;">
+<p>Forward substitution, <span class="math inline">\(Ly = b\)</span>: <span class="math display">\[
+\begin{align*}
+    y_1 &amp;= 1, \\
+    y_2 &amp;= 1 - 3y_1 = -2, \\
+    y_3 &amp;= 1 - 4y_1 - 2y_2 = 1, \\
+    y_4 &amp;= 1 - 7y_2 - 2y_3 = 13.
+\end{align*}
+\]</span> Backward substitution, <span class="math inline">\(Ux = y\)</span>: <span class="math display">\[
+\begin{align*}
+    x_4 &amp;= \tfrac{13}{2}, \\
+    x_3 &amp;= 1, \\
+    x_2 &amp;= -2 - x_4 = -\tfrac{17}{2}, \\
+    x_1 &amp;= \tfrac14 (1 - x_2) = \tfrac{19}{8}.
+\end{align*}
+\]</span> So <span class="math inline">\(x = \big(\tfrac{19}{8}, -\tfrac{17}{2}, 1, \tfrac{13}{2}\big)^\top\)</span>, which agrees with the code below.</p>
+</div>
 </div>
 <div id="51087ce1" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">forwardSub</span>(L, b)</span>
@@ -1716,6 +1801,16 @@ x \\ y \\ z
 <div id="exr-l12-forward-cost" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 13.4</strong></span> <a href="../exercises/bank.html#bank-exr-l12-forward-cost"></a></p>
 <p>Show that forward substitution for solving <span class="math inline">\(Ly = b\)</span> (where <span class="math inline">\(L \in \mathbb R^{n \times n}\)</span> is lower triangular with non-zero diagonal entries) requires exactly <span class="math inline">\(n^2\)</span> arithmetic operations (additions, subtractions, multiplications, and divisions). How many does backward substitution require?</p>
+<div class="exercise-hint" style="display: none;">
+<p>Look at <code>forwardSub</code>: count the operations needed to compute <code>y[i]</code>.</p>
+</div>
+<div class="exercise-solution" style="display: none;">
+<p>Computing <span class="math inline">\(y_i = \big( b_i - \sum_{j=1}^{i-1} L_{ij} y_j \big) / L_{ii}\)</span> requires <span class="math inline">\(i-1\)</span> multiplications, <span class="math inline">\(i-2\)</span> additions (for <span class="math inline">\(i \geq 2\)</span>) and <span class="math inline">\(1\)</span> subtraction, and <span class="math inline">\(1\)</span> division: that is, <span class="math inline">\(2i - 1\)</span> operations. Therefore, the total is <span class="math display">\[
+\begin{align*}
+    \sum_{i=1}^n (2i - 1) = n(n+1) - n = n^2.
+\end{align*}
+\]</span> By symmetry, backward substitution also requires <span class="math inline">\(n^2\)</span> operations. This is much cheaper than the <span class="math inline">\(O(n^3)\)</span> operations needed to compute the <span class="math inline">\(LU\)</span> decomposition.</p>
+</div>
 </div>
 <div id="exr-l12-companion" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 13.5</strong></span> <a href="../exercises/bank.html#bank-exr-l12-companion"></a></p>
@@ -1723,6 +1818,38 @@ x \\ y \\ z
 <li>Check that <span class="math inline">\(p(x) = \det(xI - C)\)</span> in <a href="#exm-l12-companion" class="quarto-xref">Example&nbsp;<span>13.3</span></a> when <span class="math inline">\(n = 2\)</span>.</li>
 <li>Use <code>eigvals</code> (from <code>LinearAlgebra</code>) to compute the roots of <span class="math inline">\(p(x) = x^3 - 6x^2 + 11x - 6\)</span> and compare with <code>roots</code> from <code>Polynomials.jl</code>.</li>
 </ol>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><p>When <span class="math inline">\(n = 2\)</span>, <span class="math inline">\(p(x) = a_0 + a_1 x + x^2\)</span> and <span class="math display">\[
+\begin{align*}
+\det( xI - C ) &amp;= \det \begin{pmatrix} x &amp; a_0 \\ -1 &amp; x + a_1 \end{pmatrix}
+%
+\nonumber\\&amp;
+%
+= x(x + a_1) + a_0 = p(x).
+\end{align*}
+\]</span></p></li>
+<li><p>Here <span class="math inline">\(a_0 = -6\)</span>, <span class="math inline">\(a_1 = 11\)</span>, <span class="math inline">\(a_2 = -6\)</span>:</p></li>
+</ol>
+<div id="666396ee" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> [<span class="fl">0</span> <span class="fl">0</span> <span class="fl">6</span>; <span class="fl">1</span> <span class="fl">0</span> <span class="op">-</span><span class="fl">11</span>; <span class="fl">0</span> <span class="fl">1</span> <span class="fl">6</span>]</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>(<span class="fu">eigvals</span>(C))                         <span class="co"># 1, 2, 3</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>(<span class="fu">roots</span>(<span class="fu">Polynomial</span>([<span class="op">-</span><span class="fl">6</span>, <span class="fl">11</span>, <span class="op">-</span><span class="fl">6</span>, <span class="fl">1</span>]))) <span class="co"># 1, 2, 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>3-element Vector{Float64}:
+ 0.9999999999999978
+ 2.000000000000007
+ 2.9999999999999925</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>3-element Vector{Float64}:
+ 1.0000000000000002
+ 1.999999999999998
+ 3.0000000000000018</code></pre>
+</div>
+</div>
+<p>Indeed <span class="math inline">\(p(x) = (x-1)(x-2)(x-3)\)</span>.</p>
+</div>
 </div>
 
 
@@ -2415,6 +2542,67 @@ document.querySelectorAll('.theorem > p:first-child > .theorem-title').forEach(f
 
 </script>
 
+<style>
+  .visitor-digits canvas { height: 1.6em; vertical-align: middle; }
+</style>
+<script>
+// Visitor counter in the sidebar, under "Edit this page": the number of browsers that have opened
+// this website, written with handwritten digits drawn by the class at https://thomaslabs.co.uk/digits
+// (the server side is visit.php in the input-digits project). Each browser is counted once: it
+// remembers this in localStorage. The server stores only the number.
+(function () {
+  const URL = 'https://thomaslabs.co.uk/digits/visit.php';
+  const KEY = 'math5485-visitor-counted';
+  const lists = document.querySelectorAll('.toc-actions ul');
+  if (!lists.length) return;
+
+  let isNew = false;
+  try { isNew = !localStorage.getItem(KEY); } catch (e) { /* no localStorage: only read */ }
+
+  // a 28x28 handwritten digit (0 = background, 255 = ink), in the colour of the text, side margins trimmed
+  function glyph(px, color) {
+    let j0 = 28, j1 = -1;
+    for (let i = 0; i < 28; i++) for (let j = 0; j < 28; j++)
+      if (px[28 * i + j] > 0) { if (j < j0) j0 = j; if (j > j1) j1 = j; }
+    if (j1 < 0) { j0 = 0; j1 = 27; }
+    j0 = Math.max(0, j0 - 2); j1 = Math.min(27, j1 + 2);
+    const w = j1 - j0 + 1, c = document.createElement('canvas');
+    c.width = w; c.height = 28;
+    const g = c.getContext('2d'), im = g.createImageData(w, 28);
+    const rgb = (color.match(/\d+/g) || [0, 0, 0]).map(Number);
+    for (let i = 0; i < 28; i++) for (let j = 0; j < w; j++) {
+      const k = 4 * (w * i + j);
+      im.data[k] = rgb[0]; im.data[k + 1] = rgb[1]; im.data[k + 2] = rgb[2];
+      im.data[k + 3] = px[28 * i + j0 + j];
+    }
+    g.putImageData(im, 0, 0);
+    return c;
+  }
+
+  fetch(URL, { method: isNew ? 'POST' : 'GET', cache: 'no-store' })
+    .then(r => r.json())
+    .then(res => {
+      if (typeof res.count !== 'number') return;
+      if (isNew) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+      lists.forEach(ul => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'toc-action'; a.href = 'https://thomaslabs.co.uk/digits/';
+        a.title = 'Visitors to this website, written with digits drawn by the class. Draw some more!';
+        a.innerHTML = '<i class="bi bi-people"></i>Visitors: ';
+        li.appendChild(a); ul.appendChild(li);
+        const span = document.createElement('span'); span.className = 'visitor-digits';
+        const color = getComputedStyle(a).color;
+        String(res.count).split('').forEach((ch, i) => {
+          const px = res.glyphs && res.glyphs[i];
+          span.appendChild(px ? glyph(px, color) : document.createTextNode(ch));
+        });
+        a.appendChild(span);
+      });
+    })
+    .catch(() => { /* offline or server down: no counter */ });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
