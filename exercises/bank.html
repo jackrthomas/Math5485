@@ -484,6 +484,12 @@ window.Quarto = {
  <span class="menu-text">Midterm study guide</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/final-studyguide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Final study guide</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -543,6 +549,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-11">Study guide available</span>
 
           <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
 
@@ -5572,7 +5580,7 @@ A^{(2)} := A - \ell_1 u_1 &amp;= \begin{pmatrix} 2 &amp; 0 &amp; 4 &amp; 3 \\ -2
 \begin{align}
     \|L_\epsilon\| &amp;\geq |L_\epsilon e_1| = \sqrt{1 + \epsilon^{-2}},
     %
-    \nounumber\\
+    \nonumber\\
     %
     \|L_\epsilon^{-1}\| &amp;\geq |L_\epsilon^{-1}e_1| = \sqrt{1+\epsilon^{-2}}.
 \end{align}
@@ -5609,7 +5617,7 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 PL = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ \frac13 &amp; \frac16 &amp; 1 \end{pmatrix}, \qquad
 U = \begin{pmatrix} 15 &amp; 0 &amp; -6 \\ 0 &amp; 6 &amp; -10 \\ 0 &amp; 0 &amp; -\frac13 \end{pmatrix},
 \]</span> which agrees with <code>lu(C)</code> (<code>F.L</code> is <span class="math inline">\(PL\)</span>, <code>F.U</code> is <span class="math inline">\(U\)</span> and <code>F.p</code> is <span class="math inline">\(p\)</span>).</p>
-<p>We have <span class="math inline">\(\det P = -1\)</span> (we swap one pair of rows), <span class="math inline">\(\det L = 1\)</span> (product of the eigenvalues = <span class="math inline">\(1 \cdot 1 \cdot 1\)</span>), and <span class="math inline">\(\det U = 15\cdot 6 \cdot (-\frac13)\)</span> and so <span class="math inline">\(\det C = -30\)</span>.</p>
+<p>We have <span class="math inline">\(\det P = -1\)</span> (we swap one pair of rows), <span class="math inline">\(\det PL = 1\)</span> (product of the eigenvalues = <span class="math inline">\(1 \cdot 1 \cdot 1\)</span>), and <span class="math inline">\(\det U = 15\cdot 6 \cdot (-\frac13)\)</span> and so <span class="math inline">\(\det C = 30\)</span>.</p>
 </div>
 </div>
 <!-- L14 -->
@@ -6171,7 +6179,7 @@ AA^\top &amp;= U\Sigma V^\top V \Sigma^\top U^\top
 \end{align}
 \]</span> and <span class="math inline">\(\Sigma\Sigma^\top \in \mathbb R^{m\times m}\)</span> is diagonal. Similarly, <span class="math inline">\(A^\top A = V(\Sigma^\top\Sigma)V^\top\)</span>. As in <a href="../lectures/L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>, the columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are therefore eigenvectors of <span class="math inline">\(AA^\top\)</span> and <span class="math inline">\(A^\top A\)</span> with eigenvalues <span class="math inline">\(\sigma_j^2\)</span> (or <span class="math inline">\(0\)</span>).</p></li>
 <li><p>For all <span class="math inline">\(x\)</span>, let <span class="math inline">\(y := V^\top x\)</span>, so that <span class="math inline">\(|y| = |x|\)</span>. Then <span class="math inline">\(|Ax| = |U\Sigma y| = |\Sigma y|\)</span> and, as <span class="math inline">\(x\)</span> runs over all non-zero vectors, so does <span class="math inline">\(y\)</span>. Therefore <span class="math inline">\(\|A\| = \|\Sigma\| = \sigma_1\)</span> (as for diagonal matrices in <a href="../lectures/L14.html#exr-l13-norms" class="quarto-xref">Exercise&nbsp;<span>14.5</span></a>: <span class="math inline">\(|\Sigma y|^2 = \sum_{j \leq r} \sigma_j^2 y_j^2 \leq \sigma_1^2 |y|^2\)</span> with equality for <span class="math inline">\(y = e_1\)</span>).</p></li>
-<li><p>We know <span class="math inline">\(\det U = \det V = 1\)</span> and the determinant of diagonal matrices is the product of the diagonal so <span class="math display">\[
+<li><p>We know <span class="math inline">\(|\det U| = |\det V| = 1\)</span> and the determinant of diagonal matrices is the product of the diagonal so <span class="math display">\[
 \begin{align}
 |\det A|
 %
@@ -6360,21 +6368,6 @@ Code
 </summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>[img[<span class="fl">15</span>], img[<span class="fl">16</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<table>
-<tbody>
-<tr>
-<td style="text-align:center;vertical-align:middle; margin: 0.5em;border:1px #90999f solid;border-collapse:collapse">
-<img style="max-width: 100px; max-height:100px;display:inline" src="data:image/png;base64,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">
-</td>
-<td style="text-align:center;vertical-align:middle; margin: 0.5em;border:1px #90999f solid;border-collapse:collapse">
-<img style="max-width: 100px; max-height:100px;display:inline" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAACcCAYAAACKuMJNAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAA/tJREFUeAHtwcFrHQYBx/Fv2t9rEsjgIbUe1mEPQfQ69N5LYbfdRoc77ORFpCc9VojePA1R3K0HheJfMOilG17UdBMvbhBwgwSW7FEzt/iS9CXPf2CMJfB+r+/x/XwC3AZuI83e4wC3gV8iFQSpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEXhEgLcBTbRLEw2Nni4tsbOaMSyCZcQ4MfAK2gWjjc22B4O2RmNWDZBKgpSUZCKglQUpKIgFQWpKCyZwyEcDlloJ98+Y/zCMzjmuTaYDDj/9JyzyRnfVFgyD96E396Dayyoczg/f8ru2iFMeK69tPsSX7z+BZ/tfsY3FZbM50P41i24DwxYQE/g4A9n/OLXZ/zvJs+1AQOu5ioXEZbQdeAOsMYCGsHHf4H1MUspSEVBKgpSUZCKglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKglQUpKJQdM4V3udlRlxnVnZ2YPQOPAIGLKAncHAE43eBD5md6yN4+X24ck5TKDrlGlvc5+/cYchsjN45ZLx9ws+5wQorLJyjMc/2n/L0V9+BQZiJQ+BHj+DPr8HaMU2h7BkD7rLGPWbjrTce8sG9f/A2b7PKKgvnvb+xu7XF6w8esHvzJjPxFvCva8xDmIMhcIvZGA4/Z/3WPt9lyhoL6KMxDPbIzQncYjaGzE2QioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqSjMxSFwyGwcwngMB5/AdJWFs78P0ynLKlzSM+CYizkGzoAJf+SY3zELE0acbY85/tmrcLLCwhmPOVlfZ7qywjIKl3AKbAG/52LOgA+Af/MK22wyCzv8icMffMhrv7nP1bMBi2i8vs7BjRsso3AJ58A2lzdikx02mY2/wvURj+7cAdbQ8yVIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKwlIaA58Aq+irDJmXsGwmV+H4n8CrwAr6CpOfsjL9HpysMOXypidTptMpFxGWzcO7sP1D9DV2NnnxhROOfjLkP/8dc1l74z0mBxMuIiybnU3Y2URfb+P7HzN5bxU+5dKOOOKiglQUpKIgFQWpKEhFQSoKUlGQioJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakoSEVBKgpSUZCKQtU58ATN35df7nNyMqYtVJ0CW8AVNF97e1PglLZQd4rmbzplLoJUFKSiIBUFqShIRUEqClJRkIqCVBSkoiAVBakowGOkjsf/By5o2PSO5dOAAAAAAElFTkSuQmCC">
-</td>
-</tr>
-</tbody>
-</table>
-<div>
-<small>(a vector displayed as a row to save space)</small>
-</div>
 <ol type="1">
 <li>What do the RGB channels look like?</li>
 <li>How quickly do you expect the singular values to decay?</li>
@@ -6489,6 +6482,361 @@ P(d \mid x) = \frac{e^{-r_d^2/2\tau^2}}{\sum_{e=0}^9 e^{-r_e^2/2\tau^2}},
 <ol type="1">
 <li>The constant <span class="math inline">\(c\)</span> and <span class="math inline">\(P(d) = \frac{1}{10}\)</span> appear in every term of the numerator and the denominator, so they cancel.</li>
 <li>As <span class="math inline">\(\tau \to 0\)</span>, every <span class="math inline">\(P(e\mid x)/P(d \mid x) \to 0\)</span> for <span class="math inline">\(e \neq d\)</span>, where <span class="math inline">\(d\)</span> has the smallest residual (assuming it is unique), so <span class="math inline">\(P(d \mid x) \to 1\)</span>: the classifier is always certain. As <span class="math inline">\(\tau \to \infty\)</span>, every ratio <span class="math inline">\(\to 1\)</span>, so <span class="math inline">\(P(d \mid x) \to \frac{1}{10}\)</span> for every <span class="math inline">\(d\)</span>: it is never sure.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="final-fall-2025" class="level2">
+<h2 class="anchored" data-anchor-id="final-fall-2025">Final (Fall 2025)</h2>
+<!-- final-2025 -->
+<div id="bank-final-2025-a1" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A1</strong></p>
+<p><em>Compulsory section, 2 pts.</em> Suppose that the speed of light in a vacuum is <span class="math inline">\(c = 2.9979 \times 10^8\)</span> meters per second (this is exact to <span class="math inline">\(5\)</span> significant digits). In Physics, <span class="math inline">\(c\)</span> is often approximated by <span class="math inline">\(3 \times 10^8\)</span> meters per second. Write down a formula for the relative error in this approximation. Don’t simplify your expression.</p>
+<div class="exercise-solution" style="display: none;">
+<p>The relative error is <span class="math display">\[
+\left| \frac{c - 3 \times 10^8}{c} \right| = \frac{3 - 2.9979}{2.9979}.
+\]</span></p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a2" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A2</strong></p>
+<p><em>Compulsory section, 2 pts.</em> Suppose that <span class="math inline">\(\xi = g(\xi)\)</span> is a fixed point of a twice continuously differentiable function <span class="math inline">\(g\)</span> with <span class="math inline">\(g'(\xi) = 0\)</span>. Further suppose that <span class="math inline">\(x_{n+1} = g(x_n)\)</span> converges to <span class="math inline">\(\xi\)</span>. What is the order of convergence?</p>
+<div class="exercise-solution" style="display: none;">
+<p>At least quadratic: by Taylor’s theorem, there exists <span class="math inline">\(\eta_n\)</span> between <span class="math inline">\(x_n\)</span> and <span class="math inline">\(\xi\)</span> such that <span class="math display">\[
+x_{n+1} - \xi = g(x_n) - g(\xi) = \frac{g''(\eta_n)}{2} (x_n - \xi)^2.
+\]</span></p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a4" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A4</strong></p>
+<p><em>Compulsory section, 5 pts.</em><br>
+<em>(i)</em> Show that <span class="math inline">\(f(x) = \cos(x) - 2x\)</span> has a root <span class="math inline">\(\xi \in [0, \frac\pi2]\)</span>,<br>
+<em>(ii)</em> Write the root as a fixed point of some contraction <span class="math inline">\(g \colon [0, \frac\pi2] \to [0, \frac\pi2]\)</span>,<br>
+<em>(iii)</em> Does the iteration <span class="math inline">\(x_{n+1} := g(x_n)\)</span> converge for all <span class="math inline">\(x_1 \in [0, \frac\pi2]\)</span>?</p>
+<div class="exercise-solution" style="display: none;">
+<p><em>(i)</em> <span class="math inline">\(f\)</span> is a continuous function on <span class="math inline">\([0, \frac\pi2]\)</span> that changes sign: <span class="math inline">\(f(0) = 1\)</span> and <span class="math inline">\(f(\frac\pi2) = -\pi\)</span>. Therefore, there exists a root <span class="math inline">\(\xi \in (0, \frac\pi2)\)</span>.</p>
+<p><em>(ii)</em> We have <span class="math inline">\(\xi = \frac12 \cos \xi\)</span>, and <span class="math inline">\(g \colon [0, \frac\pi2] \to [0, \frac12] \subset [0, \frac\pi2]\)</span> defined by <span class="math inline">\(g(x) = \frac12 \cos x\)</span> is a contraction: <span class="math inline">\(|g'(x)| = |{-\frac12} \sin x| \leq \frac12 &lt; 1\)</span>.</p>
+<p><em>(iii)</em> Yes, by the contraction mapping theorem.</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a5" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A5</strong></p>
+<p><em>Compulsory section, 2 pts.</em> True or false: there exists a continuous function <span class="math inline">\(f\)</span> with a root in <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(f(a) f(b) &gt; 0\)</span>? Why?</p>
+<div class="exercise-solution" style="display: none;">
+<p>True. Any continuous function with <span class="math inline">\(f(a), f(b) \neq 0\)</span> and exactly two roots in <span class="math inline">\([a,b]\)</span> satisfies these conditions (e.g.&nbsp;<span class="math inline">\(f(x) = x^2 - \frac14\)</span> on <span class="math inline">\([-1, 1]\)</span>).</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a6" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A6</strong></p>
+<p><em>Compulsory section, 2 pts.</em> True or false: all continuous functions <span class="math inline">\(f \colon [a,b] \to \mathbb R\)</span> have fixed points <span class="math inline">\(\xi = f(\xi)\)</span>? Why?</p>
+<div class="exercise-solution" style="display: none;">
+<p>False. For example, <span class="math inline">\(f(x) = x + 1\)</span> has no fixed points.</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a7" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A7</strong></p>
+<p><em>Compulsory section, 5 pts.</em> For a fixed constant <span class="math inline">\(\alpha &gt; 0\)</span>, consider the iteration <span class="math inline">\(x_{n+1} = 2x_n - \alpha x_n^2\)</span>.<br>
+<em>(i)</em> Suppose <span class="math inline">\((x_n) \to \xi\)</span>. Show that <span class="math inline">\(\xi\)</span> is either <span class="math inline">\(0\)</span> or <span class="math inline">\(\alpha^{-1}\)</span>.<br>
+<em>(ii)</em> Show that <span class="math inline">\((x_n) \to \alpha^{-1}\)</span> for all <span class="math inline">\(x_1\)</span> sufficiently close to <span class="math inline">\(\alpha^{-1}\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p><em>(i)</em> Because <span class="math inline">\(x \mapsto 2x - \alpha x^2\)</span> is continuous, we have <span class="math inline">\(\xi = 2\xi - \alpha \xi^2\)</span> and so <span class="math inline">\(\alpha \xi^2 = \xi\)</span>. Thus <span class="math inline">\(\xi = 0\)</span> or <span class="math inline">\(\xi = \alpha^{-1}\)</span>.</p>
+<p><em>(ii)</em> Define <span class="math inline">\(g(x) = 2x - \alpha x^2\)</span>. Since <span class="math inline">\(g'(\alpha^{-1}) = 2 - 2\alpha\alpha^{-1} = 0\)</span> and <span class="math inline">\(g'\)</span> is continuous, there exists an interval around <span class="math inline">\(\alpha^{-1}\)</span> on which <span class="math inline">\(|g'| \leq \frac12\)</span>, so <span class="math inline">\(g\)</span> is a contraction there (and maps the interval to itself). Therefore, by the contraction mapping theorem, <span class="math inline">\(x_n \to \alpha^{-1}\)</span> as <span class="math inline">\(n \to \infty\)</span>.</p>
+<p>(This is Newton’s method for <span class="math inline">\(f(x) = \frac1x - \alpha\)</span>: a way of computing <span class="math inline">\(\alpha^{-1}\)</span> without division.)</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a8" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A8</strong></p>
+<p><em>Compulsory section, 5 pts.</em> The conversion from degrees Fahrenheit to degrees Celsius is linear: <span class="math inline">\(f(x) = ax + b\)</span> where <span class="math inline">\(x\)</span> is the temperature in Fahrenheit and <span class="math inline">\(f(x)\)</span> is the corresponding temperature in Celsius. Given <span class="math inline">\(f(-40) = -40\)</span> and <span class="math inline">\(f(32) = 0\)</span>, what is <span class="math inline">\(68^\circ\)</span>F in Celsius?</p>
+<div class="exercise-solution" style="display: none;">
+<p>Consider <span class="math inline">\(f\)</span> as the interpolant of the values <span class="math inline">\(\{0, -40\}\)</span> on <span class="math inline">\(X = \{32, -40\}\)</span>. In Newton form, we have <span class="math display">\[
+f(x) = f(32) + \frac{f(32) - f(-40)}{32 - (-40)} (x - 32) = \frac{40}{72} (x - 32).
+\]</span> When <span class="math inline">\(x = 68\)</span>, we have <span class="math inline">\(f(68) = \frac{40}{72} \cdot 36 = 20\)</span>.</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a9" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A9</strong></p>
+<p><em>Compulsory section, 5 pts.</em> Show that approximating the following integral with the composite trapezoid rule on the <span class="math inline">\(n-1\)</span> intervals <span class="math inline">\([k, k+1]\)</span> for <span class="math inline">\(k = 1, \dots, n-1\)</span> gives <span class="math display">\[
+I = \int_1^n \log(x) \,\mathrm{d}x \approx \log n! - \frac12 \log n.
+\]</span></p>
+<div class="exercise-solution" style="display: none;">
+<p>We have <span class="math display">\[
+\begin{align}
+    I &amp;= \sum_{k=1}^{n-1} \int_k^{k+1} \log(x) \,\mathrm{d}x \nonumber\\
+    &amp;\approx \sum_{k=1}^{n-1} \frac{(k+1) - k}{2} \left[ \log k + \log(k+1) \right] \nonumber\\
+    &amp;= \frac12 \left[ (\log 1 + \log 2) + (\log 2 + \log 3) + \dots + (\log(n-1) + \log n) \right] \nonumber\\
+    &amp;= \log 1 + \log 2 + \dots + \log n - \frac12 \log n \nonumber\\
+    &amp;= \log n! - \frac12 \log n. \nonumber
+\end{align}
+\]</span> (Since <span class="math inline">\(I = n \log n - n + 1\)</span>, this is related to Stirling’s approximation of <span class="math inline">\(n!\)</span>.)</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a10" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A10</strong></p>
+<p><em>Compulsory section, 5 pts.</em> The error function is defined as <span class="math display">\[
+\mathrm{erf}(x) = \frac{2}{\sqrt\pi} \int_0^x e^{-t^2} \,\mathrm{d}t.
+\]</span> What is the approximation to <span class="math inline">\(\mathrm{erf}\)</span> if you use the <em>(i)</em> rectangular rule and the <em>(ii)</em> trapezoid rule on the single interval <span class="math inline">\([0, x]\)</span>?</p>
+<div class="exercise-solution" style="display: none;">
+<p><em>(i)</em> <span class="math inline">\(\displaystyle \frac{2}{\sqrt\pi} \int_0^x e^{-t^2} \,\mathrm{d}t \approx \frac{2}{\sqrt\pi} \left[ (x - 0) e^{-0^2} \right] = \frac{2x}{\sqrt\pi}\)</span>.</p>
+<p><em>(ii)</em> <span class="math inline">\(\displaystyle \frac{2}{\sqrt\pi} \int_0^x e^{-t^2} \,\mathrm{d}t \approx \frac{2}{\sqrt\pi} \cdot \frac{x - 0}{2} \left[ e^{-0^2} + e^{-x^2} \right] = \frac{x}{\sqrt\pi} \left( 1 + e^{-x^2} \right)\)</span>.</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a11" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A11</strong></p>
+<p><em>Compulsory section, 5 pts.</em> Recall that Gauss quadrature rules are of the form <span class="math inline">\(\int_{-1}^1 f(x) \,\mathrm{d}x \approx \sum_{j=0}^n w_j f(x_j)\)</span> where <span class="math inline">\(X = \{x_0, \dots, x_n\}\)</span> are the zeros of the Legendre polynomial <span class="math inline">\(P_{n+1}\)</span>. This rule is exact for all polynomials of degree at most <span class="math inline">\(2n+1\)</span>.</p>
+<p>Notice that <span class="math inline">\(P_{n+1}(x) = \prod_{j=0}^n (x - x_j)\)</span> and consider <span class="math inline">\(q(x) := \prod_{j=1}^n (x - x_j)\)</span>. Using the fact that <span class="math inline">\(P_{n+1}\)</span> is orthogonal to <span class="math inline">\(q\)</span>, we have <span class="math display">\[
+0 = \int_{-1}^1 P_{n+1}(x) q(x) \,\mathrm{d}x = \int_{-1}^1 (x - x_0) \prod_{j=1}^n (x - x_j)^2 \,\mathrm{d}x.
+\]</span> Use this to show that <span class="math inline">\(x_0 \in [-1, 1]\)</span>. (The same argument applies to all the roots, so <span class="math inline">\(X \subset [-1, 1]\)</span>.)</p>
+<div class="exercise-solution" style="display: none;">
+<p>If <span class="math inline">\(x_0 \notin [-1, 1]\)</span>, then <span class="math inline">\(x \mapsto x - x_0\)</span> is either positive on the whole interval <span class="math inline">\([-1, 1]\)</span> or negative on the whole interval. Since <span class="math inline">\(\prod_{j=1}^n (x - x_j)^2 \geq 0\)</span> is a polynomial which is not identically zero, we then have <span class="math display">\[
+\left| \int_{-1}^1 (x - x_0) \prod_{j=1}^n (x - x_j)^2 \,\mathrm{d}x \right| &gt; 0,
+\]</span> contradicting the fact that this is zero. As a result, <span class="math inline">\(x_0 \in [-1, 1]\)</span>.</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-a12" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question A12</strong></p>
+<p><em>Compulsory section, 5 pts.</em> Use the polynomial <span class="math inline">\(\ell_X(x)^2\)</span>, where <span class="math inline">\(\ell_X(x) = \prod_{j=0}^n (x - x_j)\)</span> is the node polynomial of the Gauss nodes from Question A11, to show that the <span class="math inline">\(n+1\)</span> point Gauss quadrature rule is <strong>not</strong> exact for all polynomials of degree <span class="math inline">\(2n+2\)</span>.</p>
+<div class="exercise-solution" style="display: none;">
+<p>First note that <span class="math inline">\(\ell_X(x)^2\)</span> is a polynomial of degree <span class="math inline">\(2(n+1) = 2n+2\)</span>. If the Gauss quadrature rule were exact for <span class="math inline">\(\ell_X^2\)</span>, then <span class="math display">\[
+\int_{-1}^1 \ell_X(x)^2 \,\mathrm{d}x = \sum_{j=0}^n w_j \ell_X(x_j)^2 = 0.
+\]</span> However, the integral of a non-negative polynomial that is not identically zero over an interval of positive length is strictly positive: a contradiction.</p>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-b" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question B</strong></p>
+<p><em>Optional section, 30 pts.</em> <strong>Lebesgue Constants.</strong> We define <span class="math inline">\(\|f\|_{L^\infty} := \max_{x \in [a,b]} |f(x)|\)</span> and let <span class="math inline">\(\mathcal P_n\)</span> be the set of all polynomials of degree at most <span class="math inline">\(n\)</span>. We denote by <span class="math inline">\(I_Xf\)</span> the degree <span class="math inline">\(n\)</span> polynomial interpolation of <span class="math inline">\(f \colon [a,b] \to \mathbb R\)</span> on <span class="math inline">\(X = \{x_0 &lt; \dots &lt; x_n\}\)</span>: i.e.&nbsp;we have <span class="math inline">\(I_Xf \in \mathcal P_n\)</span> and <span class="math inline">\(I_Xf(x_j) = f(x_j)\)</span> for all <span class="math inline">\(j = 0, \dots, n\)</span>.</p>
+<ol type="1">
+<li><strong>[2 points]</strong> Write down the formula for <span class="math inline">\(I_Xf\)</span> in terms of Lagrange polynomials.</li>
+</ol>
+<p>The <em>Lebesgue constant for <span class="math inline">\(X\)</span></em> is the smallest number <span class="math inline">\(\Lambda_n = \Lambda_n(X)\)</span> such that <span class="math display">\[
+\| I_Xf \|_{L^\infty} \leq \Lambda_n \| f \|_{L^\infty}. \tag{B.1}
+\]</span></p>
+<ol start="2" type="1">
+<li><strong>[5 points]</strong> Show that <span class="math display">\[
+\| I_Xf \|_{L^\infty} \leq \Big( \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)| \Big) \| f \|_{L^\infty}
+\]</span> and explain why this means that <span class="math inline">\(\Lambda_n \leq \max\limits_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)|\)</span>.</li>
+<li><strong>[3 points]</strong> Use Question 1 to show that <span class="math inline">\(I_X(f + g) = I_Xf + I_Xg\)</span> and <span class="math inline">\(I_X(\alpha f) = \alpha I_Xf\)</span> for all functions <span class="math inline">\(f, g\)</span> and constants <span class="math inline">\(\alpha\)</span>.</li>
+<li><strong>[5 points]</strong> Explain why <span class="math inline">\(I_Xp_n = p_n\)</span> for all polynomials <span class="math inline">\(p_n\)</span> of degree at most <span class="math inline">\(n\)</span>.</li>
+</ol>
+<p>Suppose that <span class="math inline">\(p_n^\star\)</span> is the polynomial of degree <span class="math inline">\(n\)</span> such that <span class="math display">\[
+\| f - p_n^\star \|_{L^\infty} = \min_{p_n \in \mathcal P_n} \| f - p_n \|_{L^\infty},
+\]</span> i.e.&nbsp;<span class="math inline">\(p_n^\star\)</span> is the best polynomial approximation to <span class="math inline">\(f\)</span> in <span class="math inline">\(\mathcal P_n\)</span>. Notice, by the triangle inequality, we have <span class="math display">\[
+\| f - I_Xf \|_{L^\infty} = \| f - p_n^\star + p_n^\star - I_Xf \|_{L^\infty} \leq \| f - p_n^\star \|_{L^\infty} + \| p_n^\star - I_Xf \|_{L^\infty}. \tag{B.4}
+\]</span></p>
+<ol start="5" type="1">
+<li><strong>[10 points]</strong> Use (B.1), (B.4) and Questions 3 and 4 to show that <span class="math display">\[
+\| f - I_Xf \|_{L^\infty} \leq (1 + \Lambda_n) \| f - p_n^\star \|_{L^\infty}. \tag{B.5}
+\]</span></li>
+<li><strong>[5 points]</strong> In the following, we plot the Lebesgue constants for interpolation in <em>(i)</em> equispaced points on <span class="math inline">\([-1, 1]\)</span> (black), and <em>(ii)</em> Chebyshev nodes (red). Which set of constants grows faster as a function of <span class="math inline">\(n\)</span>? Explain your answer with reference to (B.5).</li>
+</ol>
+<p><img src="past-papers/final-2025/B6-lebesgue.png" class="img-fluid" style="width:60.0%" loading="lazy"></p>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li><span class="math inline">\(I_Xf(x) = \sum_{j=0}^n f(x_j) \ell_j(x)\)</span> where <span class="math inline">\(\ell_j\)</span> are the Lagrange polynomials: <span class="math inline">\(\ell_j(x) = \prod_{k \neq j} \frac{x - x_k}{x_j - x_k}\)</span>.</li>
+<li>We have <span class="math display">\[
+\begin{align}
+\| I_Xf \|_{L^\infty} &amp;= \max_{x \in [a,b]} \Big| \sum_{j=0}^n f(x_j) \ell_j(x) \Big| \nonumber\\
+&amp;\leq \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)| \Big( \max_j |f(x_j)| \Big) \nonumber\\
+&amp;\leq \Big( \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)| \Big) \| f \|_{L^\infty}. \nonumber
+\end{align}
+\]</span> Since <span class="math inline">\(C := \max_{x \in [a,b]} \sum_{j=0}^n |\ell_j(x)|\)</span> is a number for which <span class="math inline">\(\| I_Xf \|_{L^\infty} \leq C \| f \|_{L^\infty}\)</span> for all <span class="math inline">\(f\)</span>, and <span class="math inline">\(\Lambda_n\)</span> is the smallest such number, we must have <span class="math inline">\(\Lambda_n \leq C\)</span>. (In fact, <span class="math inline">\(\Lambda_n = C\)</span>: this is the formula used for the plot.)</li>
+<li>We have <span class="math display">\[
+I_X(f + \alpha g) = \sum_{j=0}^n \big[ f(x_j) + \alpha g(x_j) \big] \ell_j = \sum_{j=0}^n f(x_j) \ell_j + \alpha \sum_{j=0}^n g(x_j) \ell_j = I_Xf + \alpha I_Xg,
+\]</span> which contains both statements (take <span class="math inline">\(\alpha = 1\)</span>, or <span class="math inline">\(f = 0\)</span>).</li>
+<li><span class="math inline">\(I_Xp_n\)</span> is a polynomial of degree at most <span class="math inline">\(n\)</span> with <span class="math inline">\(I_Xp_n(x_j) = p_n(x_j)\)</span> for all <span class="math inline">\(j = 0, \dots, n\)</span>. So <span class="math inline">\(I_Xp_n - p_n \in \mathcal P_n\)</span> has <span class="math inline">\(n+1\)</span> distinct zeros and must be the zero polynomial: <span class="math inline">\(I_Xp_n = p_n\)</span>.</li>
+<li>By (B.4), Question 4 (<span class="math inline">\(p_n^\star = I_Xp_n^\star\)</span>), Question 3 and (B.1), <span class="math display">\[
+\begin{align}
+\| f - I_Xf \|_{L^\infty} &amp;\leq \| f - p_n^\star \|_{L^\infty} + \| I_X p_n^\star - I_Xf \|_{L^\infty} \nonumber\\
+&amp;= \| f - p_n^\star \|_{L^\infty} + \| I_X(p_n^\star - f) \|_{L^\infty} \nonumber\\
+&amp;\leq \| f - p_n^\star \|_{L^\infty} + \Lambda_n \| p_n^\star - f \|_{L^\infty} \nonumber\\
+&amp;= (1 + \Lambda_n) \| f - p_n^\star \|_{L^\infty}. \nonumber
+\end{align}
+\]</span></li>
+<li>The constants for equispaced points (black) grow exponentially (a straight line on the semi-log plot), while those for Chebyshev nodes (red) grow very slowly (logarithmically). By (B.5), interpolation in Chebyshev nodes is always nearly as good as the best polynomial approximation, whereas for equispaced points the factor <span class="math inline">\(1 + \Lambda_n\)</span> can be huge: this is consistent with the Runge phenomenon (interpolation in equispaced points can diverge even for smooth functions, while interpolation in Chebyshev points converges).</li>
+</ol>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-c" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question C</strong></p>
+<p><em>Optional section, 30 pts.</em> <strong>Hermite cardinal functions and cubic splines.</strong> In lectures, we saw the <em>Lagrange cardinal polynomials</em> <span class="math inline">\(\ell_j(x)\)</span> (polynomials with <span class="math inline">\(\ell_j(x_k) = \delta_{jk}\)</span>) and the <em>cardinal functions for piecewise linear interpolation</em> (“hat functions”). In this part, we consider the cardinal functions for Hermite interpolation on <span class="math inline">\(\{t_0, t_1, t_2, t_3\}\)</span> where <span class="math inline">\(t_0 = t_1 := 0\)</span> and <span class="math inline">\(t_2 = t_3 := 1\)</span>.</p>
+<p>We define the <em>Hermite cardinal functions</em> <span class="math inline">\(H_0, H_1, K_0, K_1 \colon [0,1] \to \mathbb R\)</span> as the cubic polynomials such that <span class="math display">\[
+\begin{align}
+    H_0(0) = 1, \quad H_0(1) = 0, \quad H'_0(0) = 0, \quad H'_0(1) = 0, \tag{C.1}\\
+    H_1(0) = 0, \quad H_1(1) = 1, \quad H'_1(0) = 0, \quad H'_1(1) = 0, \tag{C.2}\\
+    K_0(0) = 0, \quad K_0(1) = 0, \quad K'_0(0) = 1, \quad K'_0(1) = 0, \tag{C.3}\\
+    K_1(0) = 0, \quad K_1(1) = 0, \quad K'_1(0) = 0, \quad K'_1(1) = 1. \tag{C.4}
+\end{align}
+\]</span></p>
+<ol type="1">
+<li><strong>[4 points]</strong> Explain in words why these conditions uniquely define <span class="math inline">\(H_0, H_1, K_0, K_1\)</span>.</li>
+</ol>
+<p>Hint: to help visualise, here is a plot of these functions (left: <span class="math inline">\(H_0\)</span>, <span class="math inline">\(H_1\)</span>; right: <span class="math inline">\(K_0\)</span>, <span class="math inline">\(K_1\)</span>, together with <span class="math inline">\(x\)</span> and <span class="math inline">\(x - 1\)</span> (dashed), so that we can see that <span class="math inline">\(K_0'(0) = 1\)</span> and <span class="math inline">\(K_1'(1) = 1\)</span>):</p>
+<p><img src="past-papers/final-2025/C1-cardinal.png" class="img-fluid" style="width:80.0%" loading="lazy"></p>
+<ol start="2" type="1">
+<li><strong>[4 points]</strong> Write down the divided difference table for <span class="math inline">\(H_0(t)\)</span>.</li>
+<li><strong>[4 points]</strong> Hence or otherwise show that <span class="math inline">\(H_0(t) = 2t^3 - 3t^2 + 1\)</span>.</li>
+</ol>
+<p>A similar argument (you do not need to prove) gives <span class="math display">\[
+H_1(t) = -2t^3 + 3t^2, \qquad K_0(t) = t^3 - 2t^2 + t, \qquad K_1(t) = t^3 - t^2.
+\]</span></p>
+<p>Let <span class="math inline">\(f \colon [-1, 1] \to \mathbb R\)</span> be some function and <span class="math inline">\(X = \{x_0 &lt; \dots &lt; x_n\}\)</span> be equispaced points with <span class="math inline">\(x_0 = -1\)</span> and <span class="math inline">\(x_n = 1\)</span>. We define <span class="math inline">\(h := \frac2n = x_{i+1} - x_i\)</span>. In this question we will prove that there exists an <span class="math inline">\(S \colon [-1, 1] \to \mathbb R\)</span> such that</p>
+<p><em>(i)</em> <span class="math inline">\(S\)</span> is two times continuously differentiable,<br>
+<em>(ii)</em> <span class="math inline">\(S(x_i) = f(x_i)\)</span> for <span class="math inline">\(i = 0, \dots, n\)</span>,<br>
+<em>(iii)</em> <span class="math inline">\(S\)</span> is a cubic polynomial on each subinterval <span class="math inline">\([x_i, x_{i+1}]\)</span>, and<br>
+<em>(iv)</em> <span class="math inline">\(S'(x_0) = f'(x_0)\)</span> and <span class="math inline">\(S'(x_n) = f'(x_n)\)</span>.</p>
+<p>Such a function is called a <em>cubic spline (with clamped boundary conditions)</em>.</p>
+<ol start="4" type="1">
+<li><strong>[6 points]</strong> Fix an interval <span class="math inline">\([x_i, x_{i+1}]\)</span> for some <span class="math inline">\(i = 0, \dots, n-1\)</span> and consider the change of variables <span class="math inline">\(t = \frac{x - x_i}{h}\)</span>. Show that the function <span class="math display">\[
+S_i(x) := f(x_i) H_0(t) + f(x_{i+1}) H_1(t) + h \big( m_i K_0(t) + m_{i+1} K_1(t) \big) \tag{C.7}
+\]</span> is a cubic polynomial with <span class="math inline">\(S_i(x_i) = f(x_i)\)</span>, <span class="math inline">\(S_i(x_{i+1}) = f(x_{i+1})\)</span>, <span class="math inline">\(S'_i(x_i) = m_i\)</span>, and <span class="math inline">\(S'_i(x_{i+1}) = m_{i+1}\)</span>.</li>
+</ol>
+<p>To obtain a cubic spline <span class="math inline">\(S \colon [-1, 1] \to \mathbb R\)</span>, we define <span class="math inline">\(S(x) = S_i(x)\)</span> if <span class="math inline">\(x \in [x_i, x_{i+1}]\)</span>.</p>
+<ol start="5" type="1">
+<li><strong>[2 points]</strong> Explain why <span class="math inline">\(m_0 = f'(x_0)\)</span> and <span class="math inline">\(m_n = f'(x_n)\)</span>.</li>
+<li><strong>[2 points]</strong> Explain why <span class="math inline">\(S\)</span> and <span class="math inline">\(S'\)</span> are continuous on <span class="math inline">\([-1, 1]\)</span>.</li>
+</ol>
+<p>One can show that <span class="math display">\[
+\begin{align}
+    h^2 S''_i(x_i) &amp;= 6 \big( f(x_{i+1}) - f(x_i) \big) - 2h \big( m_{i+1} + 2m_i \big) \nonumber\\
+    h^2 S''_i(x_{i+1}) &amp;= -6 \big( f(x_{i+1}) - f(x_i) \big) + 2h \big( 2m_{i+1} + m_i \big). \nonumber
+\end{align}
+\]</span> In order to enforce continuity of the second derivatives of <span class="math inline">\(S\)</span>, we require <span class="math inline">\(S''_{i-1}(x_i) = S''_i(x_i)\)</span> for each <span class="math inline">\(i = 1, \dots, n-1\)</span> which is equivalent to <span class="math display">\[
+m_{i-1} + 4m_i + m_{i+1} = 3 \frac{f(x_{i+1}) - f(x_{i-1})}{h} \tag{C.9}
+\]</span> (you do not need to prove this).</p>
+<ol start="7" type="1">
+<li><strong>[4 points]</strong> Show that (C.9) for <span class="math inline">\(i = 1, \dots, n-1\)</span> can be written as <span class="math inline">\(A\mathbf m = \mathbf b\)</span>, where <span class="math inline">\(\mathbf m = (m_1, \dots, m_{n-1})^\top\)</span> and <span class="math display">\[
+A = \begin{pmatrix}
+4 &amp; 1 &amp; &amp; \\
+1 &amp; 4 &amp; \ddots &amp; \\
+&amp; \ddots &amp; \ddots &amp; 1 \\
+&amp; &amp; 1 &amp; 4
+\end{pmatrix}.
+\]</span></li>
+</ol>
+<p>It turns out that <span class="math inline">\(A\)</span> is invertible and so there exists a unique <span class="math inline">\(\mathbf m\)</span> with <span class="math inline">\(A\mathbf m = \mathbf b\)</span>, and so there exists a unique cubic spline satisfying the conditions <em>(i)</em>–<em>(iv)</em>. Moreover, we can compute the cubic spline by using <code>m = A \ b</code> in Julia and evaluating (C.7).</p>
+<ol start="8" type="1">
+<li><strong>[4 points]</strong> For smooth functions <span class="math inline">\(f\)</span>, this cubic spline interpolation converges with rate <span class="math inline">\(O(n^{-4})\)</span>. In the following we compute the cubic spline interpolation of <span class="math inline">\(f(x) = \cos(10x)\)</span> on <span class="math inline">\([-1, 1]\)</span> and plot the approximation errors as a function of <span class="math inline">\(n\)</span> (dots), together with <span class="math inline">\(150 n^{-4}\)</span> (dashed). What scaling do we use for the graph (i.e.&nbsp;linear, log-y, or log-log)?</li>
+</ol>
+<p><img src="past-papers/final-2025/C8-spline-error.png" class="img-fluid" style="width:60.0%" loading="lazy"></p>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li>These polynomials are the solutions to Hermite interpolation problems of the form we saw in lectures: the interpolation set is <span class="math inline">\(\{\{0, 0, 1, 1\}\}\)</span> and we specify the values of the function and of its derivative at these points. In class we saw that there is a unique solution in <span class="math inline">\(\mathcal P_3\)</span> to this problem.</li>
+<li>Using <span class="math inline">\(H_0[0, 0] = H_0'(0) = 0\)</span> and <span class="math inline">\(H_0[1, 1] = H_0'(1) = 0\)</span>: <span class="math display">\[
+\begin{array}{c|cccc}
+t_i &amp; H_0[t_i] &amp; \text{1st} &amp; \text{2nd} &amp; \text{3rd} \\ \hline
+0 &amp; 1 &amp; &amp; &amp; \\
+   &amp; &amp; 0 &amp; &amp; \\
+0 &amp; 1 &amp; &amp; -1 &amp; \\
+   &amp; &amp; -1 &amp; &amp; 2 \\
+1 &amp; 0 &amp; &amp; 1 &amp; \\
+   &amp; &amp; 0 &amp; &amp; \\
+1 &amp; 0 &amp; &amp; &amp;
+\end{array}
+\]</span> (<span class="math inline">\(H_0[0,1] = \frac{0 - 1}{1 - 0} = -1\)</span>, <span class="math inline">\(H_0[0,0,1] = \frac{-1 - 0}{1 - 0} = -1\)</span>, <span class="math inline">\(H_0[0,1,1] = \frac{0 - (-1)}{1 - 0} = 1\)</span>, <span class="math inline">\(H_0[0,0,1,1] = \frac{1 - (-1)}{1 - 0} = 2\)</span>.)</li>
+<li>In Newton form, <span class="math display">\[
+H_0(t) = 1 + 0 \cdot t - t^2 + 2t^2(t - 1) = 2t^3 - 3t^2 + 1.
+\]</span></li>
+<li><span class="math inline">\(S_i\)</span> is a cubic polynomial in <span class="math inline">\(t\)</span>, and <span class="math inline">\(t\)</span> is a linear function of <span class="math inline">\(x\)</span>, so <span class="math inline">\(S_i\)</span> is a cubic polynomial in <span class="math inline">\(x\)</span>. When <span class="math inline">\(x = x_i\)</span> we have <span class="math inline">\(t = 0\)</span>, and when <span class="math inline">\(x = x_{i+1}\)</span> we have <span class="math inline">\(t = 1\)</span>. Moreover, <span class="math inline">\(\frac{\mathrm{d}t}{\mathrm{d}x} = h^{-1}\)</span>. Therefore <span class="math display">\[
+\begin{align}
+S_i(x_i) &amp;= f(x_i) H_0(0) + f(x_{i+1}) H_1(0) + h \big( m_i K_0(0) + m_{i+1} K_1(0) \big) = f(x_i), \nonumber\\
+S_i(x_{i+1}) &amp;= f(x_i) H_0(1) + f(x_{i+1}) H_1(1) + h \big( m_i K_0(1) + m_{i+1} K_1(1) \big) = f(x_{i+1}), \nonumber\\
+S_i'(x_i) &amp;= h^{-1} f(x_i) H_0'(0) + h^{-1} f(x_{i+1}) H_1'(0) + m_i K_0'(0) + m_{i+1} K_1'(0) = m_i, \nonumber\\
+S_i'(x_{i+1}) &amp;= h^{-1} f(x_i) H_0'(1) + h^{-1} f(x_{i+1}) H_1'(1) + m_i K_0'(1) + m_{i+1} K_1'(1) = m_{i+1}, \nonumber
+\end{align}
+\]</span> using (C.1)–(C.4).</li>
+<li>We have <span class="math inline">\(S'(x_0) = S'_0(x_0) = m_0\)</span> and <span class="math inline">\(S'(x_n) = S'_{n-1}(x_n) = m_n\)</span>, and we require <span class="math inline">\(S'(x_0) = f'(x_0)\)</span> and <span class="math inline">\(S'(x_n) = f'(x_n)\)</span>.</li>
+<li>Since each <span class="math inline">\(S_i\)</span> is a polynomial, <span class="math inline">\(S\)</span> and <span class="math inline">\(S'\)</span> are continuous on each interval <span class="math inline">\([x_i, x_{i+1}]\)</span>; we only need continuity across the nodes. We have <span class="math inline">\(S_i(x_{i+1}) = f(x_{i+1}) = S_{i+1}(x_{i+1})\)</span>, so <span class="math inline">\(S\)</span> is continuous, and <span class="math inline">\(S_i'(x_{i+1}) = m_{i+1} = S_{i+1}'(x_{i+1})\)</span>, so <span class="math inline">\(S'\)</span> is continuous.</li>
+<li>Since <span class="math inline">\(m_0 = f'(x_0)\)</span>, the equation (C.9) with <span class="math inline">\(i = 1\)</span> reads <span class="math display">\[
+4m_1 + m_2 = b_1 := 3 \frac{f(x_2) - f(x_0)}{h} - f'(x_0).
+\]</span> For <span class="math inline">\(i = 2, \dots, n-2\)</span>, (C.9) reads <span class="math inline">\(m_{i-1} + 4m_i + m_{i+1} = b_i := 3 \frac{f(x_{i+1}) - f(x_{i-1})}{h}\)</span>, which is row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\mathbf m = \mathbf b\)</span>. Finally, since <span class="math inline">\(m_n = f'(x_n)\)</span>, (C.9) with <span class="math inline">\(i = n-1\)</span> reads <span class="math display">\[
+m_{n-2} + 4m_{n-1} = b_{n-1} := 3 \frac{f(x_n) - f(x_{n-2})}{h} - f'(x_n).
+\]</span> Putting this together, we get <span class="math inline">\(A\mathbf m = \mathbf b\)</span>.</li>
+<li>It is a log-log plot. If <span class="math inline">\(y = Cn^{-4}\)</span>, then <span class="math inline">\(\log y = \log C - 4 \log n\)</span>, which is a straight line (with slope <span class="math inline">\(-4\)</span>) on a log-log plot.</li>
+</ol>
+</div>
+</div>
+<!-- final-2025 -->
+<div id="bank-final-2025-d" class="exercise-box" data-release="now">
+<p><strong>Final (Fall 2025): Question D</strong></p>
+<p><em>Optional section, 30 pts.</em> <strong>Linear systems of equations.</strong></p>
+<ol type="1">
+<li><strong>[6 points]</strong> Find the <span class="math inline">\(LU\)</span> decomposition of <span class="math display">\[
+A = \begin{pmatrix}
+2 &amp; 1 &amp; 0 &amp; 0 \\
+1 &amp; 2 &amp; 1 &amp; 0 \\
+0 &amp; 1 &amp; 2 &amp; 1 \\
+0 &amp; 0 &amp; 1 &amp; 2
+\end{pmatrix}.
+\]</span></li>
+<li><strong>[6 points]</strong> Hence solve <span class="math inline">\(A\mathbf x = \mathbf b\)</span> with <span class="math inline">\(\mathbf b = (12, -24, 8, 26)^\top\)</span>.</li>
+<li><strong>[3 points]</strong> You may have noticed that when <span class="math inline">\(A\)</span> is tridiagonal (as in Question 1), then <span class="math inline">\(L\)</span> and <span class="math inline">\(U\)</span> are bidiagonal, with <span class="math inline">\(L\)</span> only having non-zero entries on the diagonal and lower diagonal and <span class="math inline">\(U\)</span> only having non-zero entries on the diagonal and upper diagonal. Explain why this is true in general.</li>
+<li><strong>[3 points]</strong> If <span class="math inline">\(A \in \mathbb R^{n\times n}\)</span> is a tridiagonal matrix, what is the computational cost of solving <span class="math inline">\(A\mathbf x = \mathbf b\)</span> using the <span class="math inline">\(LU\)</span> decomposition and forwards and backwards substitution?<br>
+</li>
+</ol>
+<ol type="a">
+<li><span class="math inline">\(O(n)\)</span><br>
+</li>
+<li><span class="math inline">\(O(n^2)\)</span><br>
+</li>
+<li><span class="math inline">\(O(n^3)\)</span></li>
+</ol>
+<p>Recall that the SVD of <span class="math inline">\(A \in \mathbb R^{m\times n}\)</span> is <span class="math inline">\(A = P\Sigma Q^\top\)</span> where <span class="math inline">\(P \in \mathbb R^{m\times m}\)</span> is orthogonal (<span class="math inline">\(PP^\top = P^\top P = I\)</span>), <span class="math inline">\(\Sigma \in \mathbb R^{m\times n}\)</span> is diagonal with <em>singular values</em> <span class="math inline">\(\sigma_i := \Sigma_{ii}\)</span>, <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r \geq 0\)</span>, and <span class="math inline">\(r := \min\{m, n\}\)</span>, and <span class="math inline">\(Q \in \mathbb R^{n\times n}\)</span> is orthogonal.</p>
+<ol start="5" type="1">
+<li><strong>[4 points]</strong> What are the singular values of the following matrix? <span class="math display">\[
+\begin{pmatrix}
+1 &amp; 0 \\
+1 &amp; 0 \\
+1 &amp; 0
+\end{pmatrix}
+\]</span></li>
+</ol>
+<p>Recall that <span class="math inline">\(\|A\| := \max_{\mathbf x \neq 0} \frac{|A\mathbf x|}{|\mathbf x|}\)</span> where <span class="math inline">\(|\mathbf x| := \sqrt{\sum_i x_i^2}\)</span>.</p>
+<ol start="6" type="1">
+<li><strong>[4 points]</strong> Use the SVD of <span class="math inline">\(A\)</span>, together with the fact that <span class="math inline">\(|\mathbf u|^2 = \sum_{i=1}^m u_i^2 = \mathbf u^\top \mathbf u\)</span>, to show that <span class="math display">\[
+\|A\|^2 = \max_{\mathbf y \neq 0} \frac{|P\Sigma \mathbf y|^2}{|\mathbf y|^2} = \max_{\mathbf y \neq 0} \frac{\sum_i \sigma_i^2 y_i^2}{\sum_i y_i^2}.
+\]</span></li>
+<li><strong>[2 points]</strong> Hence show that <span class="math inline">\(\|A\| = \sigma_1\)</span>.</li>
+<li><strong>[2 points]</strong> Two matrices <span class="math inline">\(A, B \in \mathbb R^{512\times 512}\)</span> represent the following two grayscale images. Which matrix has singular values which decay faster? Why?</li>
+</ol>
+<p><img src="past-papers/final-2025/D8-images.png" class="img-fluid" style="width:70.0%" loading="lazy"></p>
+<div class="exercise-solution" style="display: none;">
+<ol type="1">
+<li>Gaussian elimination: subtract <span class="math inline">\(\frac12\)</span> row 1 from row 2, then <span class="math inline">\(\frac23\)</span> (new) row 2 from row 3, then <span class="math inline">\(\frac34\)</span> (new) row 3 from row 4. This gives <span class="math display">\[
+A = \begin{pmatrix}
+1 &amp; 0 &amp; 0 &amp; 0 \\
+\frac12 &amp; 1 &amp; 0 &amp; 0 \\
+0 &amp; \frac23 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; \frac34 &amp; 1
+\end{pmatrix}
+\begin{pmatrix}
+2 &amp; 1 &amp; 0 &amp; 0 \\
+0 &amp; \frac32 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; \frac43 &amp; 1 \\
+0 &amp; 0 &amp; 0 &amp; \frac54
+\end{pmatrix}.
+\]</span></li>
+<li>First solve <span class="math inline">\(L\mathbf y = \mathbf b\)</span> by forwards substitution: <span class="math inline">\(y_1 = 12\)</span>, <span class="math inline">\(y_2 = -24 - \frac12 \cdot 12 = -30\)</span>, <span class="math inline">\(y_3 = 8 - \frac23 \cdot (-30) = 28\)</span>, <span class="math inline">\(y_4 = 26 - \frac34 \cdot 28 = 5\)</span>. Then solve <span class="math inline">\(U\mathbf x = \mathbf y\)</span> by backwards substitution: <span class="math inline">\(x_4 = \frac{5}{5/4} = 4\)</span>, <span class="math inline">\(x_3 = \frac{28 - 4}{4/3} = 18\)</span>, <span class="math inline">\(x_2 = \frac{-30 - 18}{3/2} = -32\)</span>, <span class="math inline">\(x_1 = \frac{12 - (-32)}{2} = 22\)</span>. That is, <span class="math inline">\(\mathbf x = (22, -32, 18, 4)^\top\)</span> (check: the second row gives <span class="math inline">\(22 - 64 + 18 = -24\)</span>).</li>
+<li>In step <span class="math inline">\(k\)</span> of Gaussian elimination (without pivoting), suppose that the remaining matrix is still tridiagonal. Then the only non-zero entry below the pivot in column <span class="math inline">\(k\)</span> is in row <span class="math inline">\(k+1\)</span>, so the only non-zero multiplier is <span class="math inline">\(\ell_{k+1,k}\)</span>: column <span class="math inline">\(k\)</span> of <span class="math inline">\(L\)</span> has non-zero entries only on the diagonal and the lower diagonal. Moreover, row <span class="math inline">\(k\)</span> has non-zero entries only in columns <span class="math inline">\(k\)</span> and <span class="math inline">\(k+1\)</span>, so subtracting <span class="math inline">\(\ell_{k+1,k}\)</span> times row <span class="math inline">\(k\)</span> from row <span class="math inline">\(k+1\)</span> only changes the entries <span class="math inline">\((k+1, k)\)</span> (which becomes <span class="math inline">\(0\)</span>) and <span class="math inline">\((k+1, k+1)\)</span>. No new non-zero entries are created (“no fill-in”), so the remaining matrix stays tridiagonal; by induction this holds at every step. Finally, row <span class="math inline">\(k\)</span> of <span class="math inline">\(U\)</span> is row <span class="math inline">\(k\)</span> of the matrix at step <span class="math inline">\(k\)</span>, which has non-zero entries only in columns <span class="math inline">\(k\)</span> and <span class="math inline">\(k+1\)</span>: so <span class="math inline">\(U\)</span> is upper bidiagonal.</li>
+<li><ol type="a">
+<li><span class="math inline">\(O(n)\)</span>. By Question 3, each of the <span class="math inline">\(n-1\)</span> elimination steps only computes one multiplier <span class="math inline">\(\ell_{k+1,k}\)</span> and updates one entry <span class="math inline">\(u_{k+1,k+1}\)</span>: a fixed number of operations per step. Forwards and backwards substitution with bidiagonal <span class="math inline">\(L\)</span> and <span class="math inline">\(U\)</span> also need only a fixed number of operations per row (e.g.&nbsp;<span class="math inline">\(x_k = (y_k - u_{k,k+1} x_{k+1}) / u_{kk}\)</span>). So the total cost is <span class="math inline">\(O(n)\)</span> (compared to <span class="math inline">\(O(n^3)\)</span> for a general dense matrix).</li>
+</ol></li>
+<li>The singular values are the square roots of the eigenvalues of <span class="math inline">\(A^\top A = \begin{pmatrix} 3 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}\)</span>, so <span class="math inline">\(\sigma_1 = \sqrt3\)</span> and <span class="math inline">\(\sigma_2 = 0\)</span>. (Alternatively, <span class="math inline">\(A = P\Sigma Q^\top\)</span> with <span class="math inline">\(Q = I\)</span>, <span class="math inline">\(\Sigma = \begin{pmatrix} \sqrt3 &amp; 0 \\ 0 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}\)</span> and <span class="math inline">\(P\)</span> any orthogonal matrix whose first column is <span class="math inline">\(\frac{1}{\sqrt3}(1, 1, 1)^\top\)</span>.)</li>
+<li>Let <span class="math inline">\(\mathbf x \neq 0\)</span> and <span class="math inline">\(\mathbf y := Q^\top \mathbf x\)</span>. Since <span class="math inline">\(Q\)</span> is orthogonal, <span class="math inline">\(|\mathbf y|^2 = \mathbf x^\top QQ^\top \mathbf x = |\mathbf x|^2\)</span> and, as <span class="math inline">\(\mathbf x\)</span> ranges over all non-zero vectors in <span class="math inline">\(\mathbb R^n\)</span>, so does <span class="math inline">\(\mathbf y\)</span> (since <span class="math inline">\(Q^\top\)</span> is invertible). Since <span class="math inline">\(A\mathbf x = P\Sigma Q^\top \mathbf x = P\Sigma \mathbf y\)</span>, we have <span class="math display">\[
+\|A\|^2 = \max_{\mathbf x \neq 0} \frac{|A\mathbf x|^2}{|\mathbf x|^2} = \max_{\mathbf y \neq 0} \frac{|P\Sigma \mathbf y|^2}{|\mathbf y|^2}.
+\]</span> Since <span class="math inline">\(P\)</span> is orthogonal, <span class="math inline">\(|P\Sigma \mathbf y|^2 = \mathbf y^\top \Sigma^\top P^\top P \Sigma \mathbf y = |\Sigma \mathbf y|^2\)</span> and, since <span class="math inline">\(\Sigma\)</span> is diagonal, <span class="math inline">\((\Sigma \mathbf y)_i = \sigma_i y_i\)</span> for <span class="math inline">\(i \leq r\)</span> (and <span class="math inline">\(0\)</span> otherwise). Therefore <span class="math inline">\(|P\Sigma \mathbf y|^2 = \sum_{i=1}^r \sigma_i^2 y_i^2\)</span>.</li>
+<li>Since <span class="math inline">\(\sigma_i \leq \sigma_1\)</span> for all <span class="math inline">\(i\)</span>, we have <span class="math inline">\(\frac{\sum_i \sigma_i^2 y_i^2}{\sum_i y_i^2} \leq \sigma_1^2\)</span> for all <span class="math inline">\(\mathbf y \neq 0\)</span>, and so <span class="math inline">\(\|A\|^2 \leq \sigma_1^2\)</span>. Moreover, <span class="math inline">\(\mathbf y = \mathbf e_1\)</span> gives exactly <span class="math inline">\(\sigma_1^2\)</span>. So <span class="math inline">\(\|A\| = \sigma_1\)</span>.</li>
+<li>The chessboard <span class="math inline">\(B\)</span>. Each row of the chessboard is one of only two patterns (white-black-white-… or black-white-black-…), so <span class="math inline">\(B\)</span> has rank <span class="math inline">\(2\)</span> and only two non-zero singular values: <span class="math inline">\(\sigma_3 = \sigma_4 = \dots = 0\)</span> (up to small errors from the edges of the squares when the image is resized). The photograph <span class="math inline">\(A\)</span> has a lot of detail (fur, shading, background) which cannot be described by a few rows, so its singular values decay much more slowly. (This is why the SVD can compress the chessboard perfectly with <span class="math inline">\(2\)</span> terms, while we need many more terms to get a good approximation of the photograph.)</li>
 </ol>
 </div>
 </div>

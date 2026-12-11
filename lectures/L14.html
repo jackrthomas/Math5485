@@ -468,6 +468,12 @@ window.Quarto = {
  <span class="menu-text">Midterm study guide</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/final-studyguide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Final study guide</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -539,6 +545,8 @@ window.Quarto = {
                  * Updates dated in the future are hidden until that day (so you can schedule them).
 
                  * Only the newest few scroll (MAX_SCROLLING below); all are listed under "All updates". ── -->
+
+          <span class="banner-item" data-date="2026-12-11">Study guide available</span>
 
           <span class="banner-item" data-date="2026-12-06">Lectures 17, 18: SVD online</span>
 
@@ -1817,7 +1825,7 @@ LU = \begin{pmatrix} -\epsilon &amp; 1 \\ 1 &amp; 0 \end{pmatrix} \begin{pmatrix
 \begin{align}
     \|L_\epsilon\| &amp;\geq |L_\epsilon e_1| = \sqrt{1 + \epsilon^{-2}},
     %
-    \nounumber\\
+    \nonumber\\
     %
     \|L_\epsilon^{-1}\| &amp;\geq |L_\epsilon^{-1}e_1| = \sqrt{1+\epsilon^{-2}}.
 \end{align}
@@ -1879,7 +1887,7 @@ C = \begin{pmatrix} 0 &amp; 6 &amp; -10 \\ 15 &amp; 0 &amp; -6 \\ 5 &amp; 1 &amp
 PL = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ \frac13 &amp; \frac16 &amp; 1 \end{pmatrix}, \qquad
 U = \begin{pmatrix} 15 &amp; 0 &amp; -6 \\ 0 &amp; 6 &amp; -10 \\ 0 &amp; 0 &amp; -\frac13 \end{pmatrix},
 \]</span> which agrees with <code>lu(C)</code> (<code>F.L</code> is <span class="math inline">\(PL\)</span>, <code>F.U</code> is <span class="math inline">\(U\)</span> and <code>F.p</code> is <span class="math inline">\(p\)</span>).</p>
-<p>We have <span class="math inline">\(\det P = -1\)</span> (we swap one pair of rows), <span class="math inline">\(\det L = 1\)</span> (product of the eigenvalues = <span class="math inline">\(1 \cdot 1 \cdot 1\)</span>), and <span class="math inline">\(\det U = 15\cdot 6 \cdot (-\frac13)\)</span> and so <span class="math inline">\(\det C = -30\)</span>.</p>
+<p>We have <span class="math inline">\(\det P = -1\)</span> (we swap one pair of rows), <span class="math inline">\(\det PL = 1\)</span> (product of the eigenvalues = <span class="math inline">\(1 \cdot 1 \cdot 1\)</span>), and <span class="math inline">\(\det U = 15\cdot 6 \cdot (-\frac13)\)</span> and so <span class="math inline">\(\det C = 30\)</span>.</p>
 </div>
 </div>
 <div id="exr-l13-cond-properties" class="theorem exercise">
